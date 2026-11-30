@@ -6,17 +6,20 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "build:work-review": "astro build --config astro.work-review.mjs",
     "preview": "astro preview",
-    "check": "astro check"
+    "check": "astro check",
+    "verify:portfolio": "node scripts/check-portfolio.mjs",
+    "verify:contact": "node scripts/check-contact.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.3",
     "@fontsource-variable/roboto-condensed": "^5.3.0",
     "@fontsource/poppins": "^5.3.0",
     "@tailwindcss/vite": "^4.3.3",
-    "astro": "^7.2.0",
+    "astro": "7.4.13",
     "motion": "^13.1.0",
-    "sharp": "^0.35.3",
+    "sharp": "0.35.5",
     "tailwindcss": "^4.3.3"
   },
   "devDependencies": {

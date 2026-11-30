@@ -1,0 +1,21 @@
+---
+import { getImage, Image } from 'astro:assets'
+import type { Project } from '@/content/selected-projects'
+import { WORK_PAGE } from '@/content/portfolio'
+interface Props { project: Project }
+const { project } = Astro.props
+const studies = await Promise.all(project.studies.map(async study => ({ ...study,
+  images: await Promise.all(study.frames.map(async frame => ({ ...frame,
+    full: (await getImage({src:frame.source,width:Math.min(1600,frame.source.width),format:'webp',quality:88})).src,
+  }))),
+})))
+---
+{studies.map((study,i) => <section class="project-study" aria-label={study.title}>
+  {i > 0 && <header><p class="pf-eyebrow">Related study</p><h2 class="pf-heading">{study.title}</h2>
+    <p class="production-credits"><strong>My roles</strong> {project.roles}</p></header>}
+  <div class="project-frames">{study.images.map((frame,j) => <a class="art-link" href={frame.full}>
+    <Image src={frame.source} alt={frame.alt} widths={[360,640,960]} sizes="(min-width:48rem) 43vw, 88vw" format="webp" loading={!i && !j ? 'eager' : 'lazy'} decoding="async" />
+    <span class="sr-only"> — {WORK_PAGE.enlargeLabel}</span></a>)}</div>
+  <p class="study-note">{study.caption}</p>
+  {i === 0 && <aside class="contribution"><h2 class="pf-eyebrow">My contribution</h2><p class="study-note">{project.focus}</p></aside>}
+</section>)}

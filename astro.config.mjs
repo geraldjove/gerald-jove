@@ -16,7 +16,7 @@ let blanksReported = false
 export default defineConfig({
   site: 'https://geraldjove.com',
   output: 'static',
-  trailingSlash: 'never',
+  trailingSlash: 'ignore',
   /**
    * No UI framework integration. The only interactive parts — the mobile nav
    * toggle and the contact form — are static markup enhanced by small bundled
@@ -26,8 +26,14 @@ export default defineConfig({
    */
   integrations: [
     sitemap({
-      // /thank-you is a post-submit destination, not a page worth ranking.
-      filter: (page) => !page.includes('/thank-you'),
+      // Slashless canonicals are unchanged; accept bookmarked slash URLs as well.
+      serialize: (item) => ({ ...item, url: new URL(item.url).pathname === '/' ? item.url : item.url.replace(/\/$/, '') }),
+      // Index selected projects, not retired footwear notices or utility pages.
+      filter: (page) => {
+        const pathname = new URL(page).pathname.replace(/\/$/, '')
+        return !['/thank-you', '/services'].includes(pathname) &&
+          !/^\/creative-work\/footwear-study-0[123]$/.test(pathname)
+      },
     }),
   ],
   build: {

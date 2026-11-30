@@ -23,11 +23,6 @@
  * Vercel Web Standard signature — no `@vercel/node`, no config.
  */
 
-const FIELD_NAMES = ['name', 'email', 'company', 'timeline', 'message'] as const
-const TIMELINES = new Set(['Now', 'Next quarter', 'Just exploring'])
-const BLOCKED_SENDERS = new Set((process.env.CONTACT_BLOCKED_EMAILS ?? '')
-  .split(',').map((email) => email.trim().toLowerCase()).filter(Boolean))
-
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 
 /** Where a no-JS submission lands. Must stay a real page in the build. */
@@ -62,58 +57,31 @@ function respond(wantsJson: boolean, ok: boolean, status: number, message?: stri
   if (wantsJson) return ok ? new Response(null, { status: 204 }) : json({ error: message }, status)
   // 303 so the browser re-issues as GET and a refresh cannot resubmit the form.
   if (ok) return new Response(null, { status: 303, headers: { location: SUCCESS_PATH } })
-  return new Response(message ?? 'Something went wrong.', {
+  return new Response(message ?? 'Your message didn’t send.', {
     status,
     headers: { 'content-type': 'text/plain; charset=utf-8' },
   })
 }
 
-/**
- * Form field name -> HubSpot contact property.
- *
- * ⚠ CHECKED AGAINST THE REAL PORTAL (247085184, Gerald's personal account,
- * 2026-08-18). Of the five fields the form sends, `email`, `company` and
- * `message` are default contact properties and arrive as-is. Two are NOT:
- *
- *   name      -> HubSpot has no `name` property; it has firstname / lastname.
- *   timeline  -> no default equivalent at all.
- *
- * HubSpot IGNORES a property it does not recognise instead of erroring, so
- * without this map a submission returns 200 with the visitor's name silently
- * discarded. That is the failure `.env.example` warns about, caught by reading
- * the portal's schema rather than by losing a lead.
- *
- * `name` maps to `firstname` WHOLE, not split on a space. The form asks for one
- * full name, and splitting it guesses at which token is the family name — wrong
- * often enough, and for Gerald's own market especially, that a full name in
- * First Name is the better of the two errors. HubSpot still shows the contact
- * under their real name; a custom `name` property would not.
- *
- * `timeline` needs no mapping: a custom contact property of that name now
- * exists in the portal, and its dropdown values match FIELDS in
- * src/content/contact.ts by string equality — Now / Next quarter / Just
- * exploring. Verified live 2026-08-20 by reading a submission back.
- *
- * ⚠ THE PROPERTY EXISTING IS ONLY HALF OF IT. A value is also dropped when the
- * HubSpot FORM does not define the field, even though the contact property
- * does — the submission still answers 204 and nothing reports the loss. That is
- * what happened to `message` until 2026-08-20. All five fields are confirmed
- * arriving as of that date; if a sixth is ever added, add it in BOTH places and
- * confirm by reading the contact back, not by trusting the status code.
- */
-const PROPERTY: Record<string, string> = { name: 'firstname' }
-
+/** HubSpot's existing timeline field is a dropdown, not a free-text deadline.
+ * Keep the optional deadline in the message instead of changing CRM properties.
+ * Older open forms may still send one of the original timeline options. */
 async function submitToHubSpot(cfg: Config, fields: FormData, pageUri: string): Promise<Response> {
-  /* HubSpot takes a flat name/value list. `objectTypeId: '0-1'` is the Contact
-     object; anything mapped to a property the form does not define is ignored
-     rather than rejected, so field names here must match the HubSpot form. */
+  const text = (name: string) => String(fields.get(name) ?? '').trim()
+  const deadline = text('deadline')
+  const message = deadline ? `${text('message')}\n\nProject deadline: ${deadline}` : text('message')
+  const contactFields = [
+    { name: 'firstname', value: text('name') },
+    { name: 'email', value: text('email') },
+    { name: 'message', value: message },
+  ]
+  if (text('company')) contactFields.push({ name: 'company', value: text('company') })
+  const legacyTimeline = text('timeline')
+  if (['Now', 'Next quarter', 'Just exploring'].includes(legacyTimeline)) {
+    contactFields.push({ name: 'timeline', value: legacyTimeline })
+  }
   const payload = {
-    fields: FIELD_NAMES.flatMap((name) => {
-      const value = fields.get(name)
-      return typeof value === 'string' && value.trim()
-        ? [{ objectTypeId: '0-1', name: PROPERTY[name] ?? name, value: value.trim() }]
-        : []
-    }),
+    fields: contactFields.map(field => ({ ...field, objectTypeId: '0-1' })),
     context: { pageUri, pageName: 'Contact — geraldjove.com' },
   }
 
@@ -132,14 +100,14 @@ export async function POST(request: Request): Promise<Response> {
 
   const cfg = config()
   if (!cfg) {
-    return respond(wantsJson, false, 503, 'The contact form is not configured on this deployment.')
+    return respond(wantsJson, false, 503, 'The form is unavailable right now. Please try again later.')
   }
 
   let form: FormData
   try {
     form = await request.formData()
   } catch {
-    return respond(wantsJson, false, 400, 'Malformed request.')
+    return respond(wantsJson, false, 400, 'The form could not read your message. Go back and try again.')
   }
 
   /* Honeypot. Answered as SUCCESS on purpose: a bot that is told it failed
@@ -150,28 +118,14 @@ export async function POST(request: Request): Promise<Response> {
   /* Browser validation is a convenience, never the authority. This also keeps
      native no-JS submissions and direct requests from creating incomplete CRM
      records when the client enhancement is unavailable or bypassed. */
-  if (FIELD_NAMES.some((name) => {
-    const values = form.getAll(name)
-    return values.length > 1 || (values.length === 1 && typeof values[0] !== 'string')
-  })) {
-    return respond(wantsJson, false, 400, 'Malformed request.')
-  }
-
-  const requiredFields = ['name', 'email', 'timeline', 'message'] as const
+  const requiredFields = ['name', 'email', 'message'] as const
   if (requiredFields.some((name) => !String(form.get(name) ?? '').trim())) {
-    return respond(wantsJson, false, 400, 'Complete all required fields.')
+    return respond(wantsJson, false, 400, 'Please fill in each required field.')
   }
 
   const email = String(form.get('email') ?? '').trim()
   if (!EMAIL.test(email)) {
-    return respond(wantsJson, false, 400, 'Enter a valid email address.')
-  }
-
-  if (!TIMELINES.has(String(form.get('timeline')).trim())) {
-    return respond(wantsJson, false, 400, 'Choose a timeline from the list.')
-  }
-  if (BLOCKED_SENDERS.has(email.toLowerCase())) {
-    return respond(wantsJson, false, 400, 'This submission could not be accepted.')
+    return respond(wantsJson, false, 400, 'Check your email address, then try again.')
   }
 
   let res: Response
@@ -179,14 +133,16 @@ export async function POST(request: Request): Promise<Response> {
     res = await submitToHubSpot(cfg, form, request.headers.get('referer') ?? 'https://geraldjove.com/contact')
   } catch (error) {
     console.error('[contact] hubspot unreachable', error)
-    return respond(wantsJson, false, 502, 'Could not send your message right now. Please try again.')
+    return respond(wantsJson, false, 502, 'Your message didn’t send. Please try again.')
   }
 
   if (res.ok) return respond(wantsJson, true, 204)
 
-  /* Avoid logging vendor response bodies; they can include submission values. */
-  console.error('[contact] hubspot', res.status)
-  return respond(wantsJson, false, 502, 'Could not send your message right now. Please try again.')
+  /* HubSpot returns 400 with a per-field breakdown. It is logged for the
+     operator and NOT shown: its wording names HubSpot internals and would leak
+     the vendor and the form guid into visitor-facing copy. */
+  console.error('[contact] hubspot', res.status, await res.text().catch(() => ''))
+  return respond(wantsJson, false, 502, 'Your message didn’t send. Please try again.')
 }
 
 export function GET(): Response {

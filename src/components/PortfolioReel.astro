@@ -1,0 +1,23 @@
+---
+import type { ReelAsset } from '@/content/work-artwork'
+import { HOME_PAGE as copy } from '@/content/portfolio'
+interface Props { asset: ReelAsset; showGuide?: boolean }
+const { asset, showGuide = true } = Astro.props
+---
+<div class="reel-player">
+  <video controls playsinline preload="metadata" width="1920" height="1080" poster={asset.poster} aria-label={copy.selectedReelTitle} aria-describedby={showGuide ? undefined : "reel-description"}>
+    <source src={asset.src} type="video/mp4" />
+    <a href={asset.src}>{copy.reelFallback}</a>
+  </video>
+  {showGuide ? <details>
+    <summary>{copy.reelSummaryLabel}</summary>
+    <p>{copy.reelSummary}</p>
+  </details> : <p class="sr-only" id="reel-description">{copy.reelSummary}</p>}
+</div>
+<style>
+  .reel-player { margin-block: var(--spacing-gutter); }
+  video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: var(--color-ink); }
+  details { margin-top: calc(var(--spacing) * 3); color: var(--color-fg-muted); }
+  summary { cursor: pointer; width: fit-content; }
+  p { max-width: 60ch; margin-top: calc(var(--spacing) * 2); }
+</style>

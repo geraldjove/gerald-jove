@@ -1,0 +1,29 @@
+---
+import type { GetStaticPaths, InferGetStaticPropsType } from 'astro'
+
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import { CREATIVE_WORK, WITHDRAWN_ALBUMS, WITHDRAWN_WORK as copy } from '@/content/creative-work'
+
+// Old inbound links remain useful without bundling the former gallery or images.
+export const getStaticPaths = (() => WITHDRAWN_ALBUMS.map((album) => ({
+  params: { slug: album.slug },
+  props: { album },
+}))) satisfies GetStaticPaths
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>
+const { album } = Astro.props
+---
+
+<BaseLayout title={`${album.title} — ${copy.eyebrow}`} description={copy.description} noindex={true}>
+  <article class="pf-shell pf-withdrawn">
+    <p class="pf-eyebrow">{copy.eyebrow}</p>
+    <h1 class="pf-title">{album.title}</h1>
+    <div class="pf-prose">
+      <p class="pf-lede">{copy.description}</p>
+      <p class="pf-meta">{copy.note}</p>
+    </div>
+    <div class="pf-actions">
+      <a class="pf-button" href={CREATIVE_WORK.href}>{CREATIVE_WORK.back}<span aria-hidden="true">↗</span></a>
+    </div>
+  </article>
+</BaseLayout>

@@ -1,127 +1,69 @@
 ---
-/**
- * /services — built from Figma `6Lgtxs8zSUzruc8zu8tY0T`, frame `33:504`.
- * Four sections, then the shared Footer.
- *
- *   33:285  Services Section              ServiceIntro
- *   33:293  Creative Automation Systems   ServiceDetail
- *   33:431  Managed Ad Creative           ServiceDetail
- *   33:447  3D Product Visuals & CGI Ads  ServiceDetail
- *   33:700  Footer                        the shared Footer, not this frame
- *
- * ⚠ The Figma draws each detail as one tall frame (2069 / 2069 / 2316px) with
- * every block pinned at its own y. Since 2026-08-18 each is ONE 100svh row with
- * the blocks flowing into two balanced columns beside the rail, so those
- * per-node y coordinates no longer describe anything and were removed rather
- * than left here looking authoritative. They are in git history if a 1:1
- * restoration is ever wanted. Full reasoning: `ServiceDetail.astro`.
- *
- * ⚠ "What I don't do" is deliberately absent. The Figma has no such section,
- * and the block that used to live here was written against the old copy
- * document, not the design.
- *
- * ⚠ The three detail titles are ROBOTO CONDENSED at 72.504px, not Poppins. Only
- * the intro h1 `33:287` is Poppins. See the warning in ServiceDetail.astro.
- */
+import { Image } from 'astro:assets'
 import BaseLayout from '@/layouts/BaseLayout.astro'
+import { META, SERVICES_TRANSITION as copy } from '@/content/site'
+import { PORTFOLIO_LINKS as links } from '@/content/portfolio'
+import { artwork, reel } from '@/content/work-artwork'
 
-import ServiceIntro from '@/components/ServiceIntro.astro'
-import ServiceDetail from '@/components/ServiceDetail.astro'
-
-import { META } from '@/content/site'
-import { SERVICE_DETAILS } from '@/content/services'
-
-import railAutomation from '@/assets/img/services-rail-automation.jpg'
-import railManaged from '@/assets/img/services-rail-managed.jpg'
-import rail3d from '@/assets/img/services-rail-3d.jpg'
-
-/**
- * Per-service surface and rail. `rail.x` is a FRAME coordinate; ServiceDetail
- * subtracts the frame's 50px gutter to reach the content box, and derives the
- * text area from whichever side of the rail is left over.
- */
-/**
- * ⚠ AUTHORED 2026-08-18 — the rails are 360 wide here, not the Figma's 413.
- *
- * Reported as "the service containers feel too tight". The arithmetic said the
- * same thing: the content box is 1340px, and a 413px rail plus its 40px
- * clearance was taking 453 of it — 34% — leaving 884-887px to hold two columns
- * of ~422px. Narrowing the rail to 360 and cutting `RAIL_GAP` to 24 in
- * `ServiceDetail.astro` returns 69px per row.
- *
- * ⚠ The right-hand rail's x MOVED WITH ITS WIDTH. `33:808` is drawn at x=977
- * w=413, which ends flush on the content box's right edge at 1390. Narrowing it
- * without re-anchoring would have left it floating 53px short of that edge —
- * the one thing about these rails that reads as broken rather than restyled.
- * 1390 - 360 = 1030.
- *
- * The rails are grain-and-gradient textures with no subject to crop (see
- * MANIFEST.md), so `object-fit: cover` absorbs the narrower box with nothing
- * visible lost. Restore 413 / x=977 to go back to the design.
- */
-const RAIL_W = 360
-
-const SERVICES = [
-  {
-    // 33:293 — Creative Automation Systems
-    surface: 'raised' as const,
-    railImage: railAutomation,
-    rail: { node: '33:807', x: 53, w: RAIL_W, edge: 'left' as const },
-  },
-  {
-    // 33:431 — Managed Ad Creative
-    surface: 'ink' as const,
-    railImage: railManaged,
-    rail: { node: '33:808', x: 1390 - RAIL_W, w: RAIL_W, edge: 'right' as const },
-  },
-  {
-    // 33:447 — 3D Product Visuals & CGI Ads
-    surface: 'raised' as const,
-    railImage: rail3d,
-    rail: { node: '33:809', x: 50, w: RAIL_W, edge: 'left' as const },
-  },
-]
-
-/**
- * Row height in Figma px, shared by all three services so they render at ONE
- * scale — three adjacent sections at three different type sizes would read as
- * a mistake rather than a rhythm.
- *
- * ⚠ MEASURED, NOT DERIVED, and that is a genuine weakness worth knowing about.
- * The old stacked layout could compute its height from Figma y coordinates; a
- * BALANCED two-column layout cannot be known ahead of time, because the height
- * depends on how the copy wraps at the rendered column width. This value came
- * from measuring the built page: at 422px columns the tallest service needs
- * 1463px including the title and its 80px insets, and 1490 leaves that service
- * ~34px of headroom. At the measured 1463 exactly it had **7px**, which is
- * inside the noise of a font-metric or copy change.
- *
- * ⚠ IT CAN GO STALE, AND IT FAILS SILENTLY. `.svc-detail` sets
- * `overflow: hidden`, so if a copy edit pushes a column past this height the
- * overflow is CLIPPED rather than scrolled — a bullet just disappears, and no
- * build gate can see it. After any change to `SERVICE_DETAILS`, re-measure:
- * every `.svc-detail__columns` scrollHeight must stay under its clientHeight.
- */
-const ROW_H = 1490
 ---
-
-{/* AUTHORED 2026-08-18 — footer 33:700 is #242424 in the Figma; requested #161616. */}
-<BaseLayout
-  title={META.services.title}
-  description={META.services.description}
-  footerSurface="ink"
->
-  <ServiceIntro />
-
-  {
-    SERVICE_DETAILS.map((detail, i) => (
-      <ServiceDetail
-        detail={detail}
-        surface={SERVICES[i].surface}
-        rail={SERVICES[i].rail}
-        railImage={SERVICES[i].railImage}
-        rowH={ROW_H}
-      />
-    ))
-  }
+<BaseLayout title={META.services.title} description={META.services.description} noindex footerSurface="ink">
+  <div class="pf-shell services-page">
+    <header class="services-intro">
+      <p class="pf-eyebrow">{copy.eyebrow}</p>
+      <h1 class="pf-title">{copy.title}</h1>
+      <p class="pf-lede">{copy.intro}</p>
+    </header>
+    <div class="service-offerings">
+      {copy.offerings.map(service => {
+        const frames = artwork[service.category]?.[0] ?? []
+        const poster = service.category === 'motion' ? reel.poster : undefined
+        return <section id={service.id} class="service-card" aria-labelledby={`${service.id}-title`}>
+          <div class:list={['service-visual', { 'service-visual--pair': frames.length > 1 && frames[0].source.height > frames[0].source.width }]}>
+            {poster ? <img src={poster} alt="A frame from my motion reel" width="1280" height="720" loading="lazy" decoding="async" /> :
+              frames.slice(0, frames[0].source.height > frames[0].source.width ? 2 : 1).map(frame =>
+                <Image src={frame.source} alt={frame.alt} widths={[360,640,960]} sizes={frame.source.height > frame.source.width ? '(min-width:48rem) 23vw, 44vw' : '(min-width:48rem) 45vw, 90vw'} format="webp" loading="lazy" decoding="async" />)}
+          </div>
+          <div class="service-caption"><h2 class="pf-card-title" id={`${service.id}-title`}>{service.name}</h2>
+            <p>{service.description}</p><a class="pf-link" href={service.href}>{service.label}<span aria-hidden="true">↗</span></a>
+          </div>
+        </section>
+      })}
+    </div>
+    <section class="pf-section" aria-labelledby="process-title">
+      <h2 id="process-title" class="pf-heading">{copy.processHeading}</h2>
+      <ol class="service-steps">{copy.steps.map((step, i) => <li>
+        <span class="step-number" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+        <div><h3>{step.title}</h3><p>{step.body}</p></div>
+      </li>)}</ol>
+    </section>
+    <section class="pf-section pf-contact-strip" aria-labelledby="services-contact">
+      <div><h2 class="pf-heading" id="services-contact">{copy.contactTitle}</h2><p class="pf-section-intro">{copy.contactBody}</p></div>
+      <a class="pf-button" href={links.contact.href}>{links.contact.label}</a>
+    </section>
+  </div>
 </BaseLayout>
+<style>
+  .services-intro, .services-page .pf-section { padding-block: var(--spacing-section-sm); }
+  .services-intro .pf-title { font-size: var(--text-fx-72); margin-block: 1rem; }
+  .service-offerings, .service-steps { display: grid; gap: var(--spacing-gutter); }
+  .service-offerings { margin-bottom: var(--spacing-section-sm); }
+  .service-card { display:flex; flex-direction:column; background:var(--color-raised); border:1px solid var(--studio-line); min-width:0; }
+  .service-visual { display:grid; align-items:stretch; aspect-ratio:4/3; contain:size; min-height:0; flex:none; grid-template-rows:minmax(0,1fr); background:var(--studio-inset); }
+  @media (min-width:64rem) { .service-visual { aspect-ratio:3/2; } }
+  .service-visual--pair { grid-template-columns:repeat(2,minmax(0,1fr)); gap:2px; }
+  .service-visual img { display:block; width:100%; height:100%; min-height:0; min-width:0; object-fit:contain; }
+  .service-caption { padding:clamp(.85rem,2vw,1.5rem); display:flex; flex-direction:column; align-items:flex-start; flex:1; }
+  .service-caption h2 { font-size:clamp(1.25rem,2vw,1.75rem); line-height:1.2; }
+  .service-caption p,.service-steps p { margin-block:.35rem; color:var(--color-fg-muted); line-height:1.55; }
+  .service-caption .pf-link { margin-top:auto; }
+  .step-number { color:var(--color-accent); }
+  .service-steps { padding: 0; margin-top: 1.5rem; list-style: none; }
+  .service-steps li { display: flex; align-items: baseline; gap: 1rem; border-top: 1px solid var(--color-line-strong); padding-top: 1rem; }
+  .step-number { font-family: var(--studio-mono); }
+  .service-steps h3 { font-size: var(--text-h3); }
+  @media (min-width: 48rem) { .service-offerings { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 64rem) {
+    .service-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .service-steps li { display: grid; align-content: start; gap: .5rem; }
+  }
+</style>

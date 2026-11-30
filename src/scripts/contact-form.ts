@@ -14,6 +14,12 @@
  */
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 
+const MISSING_FIELD: Record<string, string> = {
+  name: 'Please enter your name.',
+  email: 'Please enter your email address.',
+  message: 'Tell me a little about your project or the role.',
+}
+
 type Control = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
 
 function init(): void {
@@ -32,7 +38,7 @@ function init(): void {
   const controls = Array.from(
     form.querySelectorAll<Control>('[data-label]'),
   )
-  const submitLabel = submit.textContent?.trim() ?? 'Send Message'
+  const submitLabel = submit.textContent
 
   /**
    * Outcome popups — Figma 33:648 / 33:649, rendered by FormDialog.astro.
@@ -104,13 +110,9 @@ function init(): void {
 
       let message: string | null = null
       if (required && !value) {
-        // Generic wording on purpose: two labels are questions ("When do you
-        // need this?", "What's slowing you down?"), and "<label> is required."
-        // reads as broken English against them. The message is tied to its
-        // field by aria-describedby, so the label already supplies the context.
-        message = control.tagName === 'SELECT' ? 'Please select an option.' : 'This field is required.'
+        message = MISSING_FIELD[control.name] ?? 'Please fill in this field.'
       } else if (control.getAttribute('type') === 'email' && value && !EMAIL.test(value)) {
-        message = 'Enter a valid email address.'
+        message = 'Please enter a valid email address.'
       }
 
       setFieldError(control, message)
@@ -150,7 +152,7 @@ function init(): void {
     data.delete('_next')
 
     submit.disabled = true
-    submit.textContent = submit.dataset.sending ?? 'Sending…'
+    submit.textContent = submit.dataset.sending ?? submitLabel
 
     try {
       const response = await fetch(form.action, {

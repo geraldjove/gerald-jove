@@ -20,36 +20,15 @@
  * for the error slots to push content down instead of overlapping it.
  */
 import { FIELDS, CONTACT, CONTACT_ENDPOINT, DIALOGS } from '@/content/contact'
-import { SITE_URL, AVAILABILITY, BOOKING_HREF } from '@/content/site'
+import { SITE_URL } from '@/content/site'
 import { blankValue } from '@/content/blanks.js'
 import ContactSelectArrow from '@/components/ContactSelectArrow.astro'
 import FormDialog from '@/components/FormDialog.astro'
 
 /** Blank #8. Until Gerald picks a fallback, no contact address is published. */
 const errorFallback = blankValue('contactErrorFallback') ?? CONTACT.error.neutralBody
-
-function protectedFormUrl(raw: string | undefined): string | null {
-  if (!raw?.trim()) return null
-  const url = new URL(raw.trim())
-  const shareHost = /^(?:[a-z0-9]+\.)?share(?:-[a-z]{2}[0-9]+)?\.hsforms\.com$/
-  if (url.protocol !== 'https:' || !shareHost.test(url.hostname)
-    || url.username || url.password || url.port || url.pathname === '/') {
-    throw new Error('PUBLIC_HUBSPOT_PROTECTED_FORM_URL must be an HTTPS HubSpot form share link.')
-  }
-  return url.href
-}
-
-const hostedForm = protectedFormUrl(import.meta.env.PUBLIC_HUBSPOT_PROTECTED_FORM_URL)
 ---
 
-{hostedForm ? (
-  <div class="c-card">
-    <h2 class="c-head">{CONTACT.formHeading}</h2>
-    <p class="c-success-body">Open the secure contact form to send me a message.</p>
-    <a class="c-submit c-hosted-cta" href={hostedForm}>Open Contact Form</a>
-    <p class="c-avail"><a href={BOOKING_HREF}>Book a 20-minute fit call instead</a></p>
-  </div>
-) : (
 <div data-contact-root class="c-root">
   <form
     data-contact-form
@@ -66,7 +45,7 @@ const hostedForm = protectedFormUrl(import.meta.env.PUBLIC_HUBSPOT_PROTECTED_FOR
 
     {
       FIELDS.map((field) => (
-        <div class="c-row">
+        <div class:list={['c-row', { 'c-row--paired': field.name === 'name' || field.name === 'email' }]}>
           <label for={`field-${field.name}`} class="c-label">
             {field.label}
           </label>
@@ -137,6 +116,7 @@ const hostedForm = protectedFormUrl(import.meta.env.PUBLIC_HUBSPOT_PROTECTED_FOR
     <div data-form-error hidden tabindex="-1" role="alert" class="c-alert">
       <p class="c-alert-head">{CONTACT.error.heading}</p>
       <p class="c-alert-body">{errorFallback}</p>
+      <a class="link-arrow" href="#field-name">{CONTACT.error.returnLabel}</a>
     </div>
   </form>
 
@@ -154,21 +134,8 @@ const hostedForm = protectedFormUrl(import.meta.env.PUBLIC_HUBSPOT_PROTECTED_FOR
     </a>
   </div>
 
-  {/* Not in the Figma. AGENTS.md rule 5 requires the availability line under
-      every call to action, and the submit button is this page's CTA. Placed
-      below the card rather than inside it so the card keeps its 539x697. */}
-  <p class="c-avail">{AVAILABILITY.short}</p>
 
-  {/* 33:648 / 33:649. Both live in the markup from the start and are opened by
-      contact-form.ts — a closed <dialog> is display:none, so neither costs a
-      pixel or a tab stop until it is shown. They sit inside [data-contact-root]
-      because that is the element the script scopes all of its queries to. */}
-  <FormDialog
-    kind="success"
-    heading={DIALOGS.success.heading}
-    body={DIALOGS.success.body}
-    action={DIALOGS.success.action}
-  />
+  {/* Success uses the focused inline panel above; only a failure opens a dialog. */}
   <FormDialog
     kind="error"
     heading={DIALOGS.error.heading}
@@ -176,7 +143,6 @@ const hostedForm = protectedFormUrl(import.meta.env.PUBLIC_HUBSPOT_PROTECTED_FOR
     action={DIALOGS.error.action}
   />
 </div>
-)}
 
 <script>
   import '@/scripts/contact-form.ts'
@@ -186,6 +152,18 @@ const hostedForm = protectedFormUrl(import.meta.env.PUBLIC_HUBSPOT_PROTECTED_FOR
   .c-root {
     /* 33:513 — 1.036px, rounded to the nearest device pixel. */
     --c-field-border: 0.0625rem;
+    container-type: inline-size;
+  }
+
+  /* Pair the identity fields only when the card itself has room, regardless of viewport. */
+  @container (min-width: 34rem) {
+    .c-card[data-contact-form]:not([hidden]) {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 1rem;
+    }
+    .c-card > * { grid-column: 1 / -1; }
+    .c-card > .c-row--paired { grid-column: auto; }
   }
 
   /* 33:538 — 539 x 697, 3px accent stroke, 21px radius, page-coloured fill.
@@ -364,11 +342,6 @@ const hostedForm = protectedFormUrl(import.meta.env.PUBLIC_HUBSPOT_PROTECTED_FOR
       transform var(--motion-fast) var(--ease-out-soft);
   }
 
-  .c-hosted-cta {
-    display: grid;
-    place-items: center;
-  }
-
   .c-submit:hover {
     background-color: var(--color-accent-hi);
   }
@@ -422,12 +395,4 @@ const hostedForm = protectedFormUrl(import.meta.env.PUBLIC_HUBSPOT_PROTECTED_FOR
     line-height: 1.4;
   }
 
-  /* Availability line — not a Figma node; see the markup comment above. */
-  .c-avail {
-    margin-top: 1rem;
-    font-family: var(--font-sans);
-    font-size: 0.875rem;
-    line-height: 1.4;
-    color: var(--color-fg-muted);
-  }
 </style>

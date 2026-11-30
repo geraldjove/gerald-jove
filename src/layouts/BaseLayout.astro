@@ -1,8 +1,10 @@
 ---
 import '@/styles/global.css'
+import '@/styles/portfolio.css'
+import '@/styles/studio-frame.css'
 import Nav from '@/components/Nav.astro'
 import Footer from '@/components/Footer.astro'
-import { SITE_URL } from '@/content/site'
+import { SITE_NAME, SITE_URL } from '@/content/site'
 import { blankValue } from '@/content/blanks.js'
 
 interface Props {
@@ -12,15 +14,7 @@ interface Props {
   ogDescription?: string
   /** Set on /thank-you and 404 — pages with no business being indexed. */
   noindex?: boolean
-  /**
-   * Set `false` on the homepage only. The closing frame (8:32) draws its own
-   * footer in the design, and since 2026-08-18 it carries the newsletter block,
-   * so the shared footer under it would be a second one.
-   *
-   * ⚠ Turning this off also removes the three link columns (33:734 / 33:739 /
-   * 33:744) and the copyright line (33:757) from that page. Nothing else on the
-   * site renders them.
-   */
+  /** All portfolio pages share one footer; false is retained for legacy callers. */
   footer?: boolean
   /** Which surface the shared footer is filled with. See Footer.astro. */
   footerSurface?: 'ink' | 'raised'
@@ -63,7 +57,7 @@ const ogImage = blankValue('ogImage')
     {noindex && <meta name="robots" content="noindex, follow" />}
 
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Gerald Jove" />
+    <meta property="og:site_name" content={SITE_NAME} />
     <meta property="og:url" content={canonical} />
     <meta property="og:title" content={socialTitle} />
     <meta property="og:description" content={socialDescription} />
@@ -77,7 +71,7 @@ const ogImage = blankValue('ogImage')
     <link rel="sitemap" href="/sitemap-index.xml" />
   </head>
 
-  <body>
+  <body class="studio">
     <a href="#main" class="skip-link">Skip to content</a>
     <Nav />
     <main id="main">

@@ -1,0 +1,18 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import PortfolioWorkGrid from '@/components/PortfolioWorkGrid.astro'
+import PortfolioReel from '@/components/PortfolioReel.astro'
+import { projects } from '@/content/selected-projects'
+import { reel } from '@/content/work-artwork'
+import { PORTFOLIO_LINKS, WORK_PAGE as copy } from '@/content/portfolio'
+---
+<BaseLayout title={copy.metaTitle} description={copy.description}>
+  <div class="pf-shell">
+    <header class="gallery-intro"><p class="pf-eyebrow">{copy.eyebrow}</p><h1 class="pf-title">{copy.title}</h1><p class="pf-lede">{copy.intro}</p>
+      <p class="work-authorship">{copy.authorship}</p>
+      <p class="asset-credit">{copy.assetCredit}</p></header>
+    <section aria-label={copy.categoriesLabel}><h2 class="sr-only">Selected projects</h2><PortfolioWorkGrid projects={projects} immediate /></section>
+    {reel && <section id="motion" class="pf-section" aria-labelledby="work-reel-title"><header class="pf-section-heading"><div><p class="pf-eyebrow">Motion Design</p><h2 class="pf-heading" id="work-reel-title">{copy.motionTitle}</h2></div><p class="pf-section-intro">{copy.motionIntro}</p></header><PortfolioReel asset={reel} showGuide={false} /></section>}
+    <section class="pf-section pf-contact-strip" aria-labelledby="work-contact-title"><div><h2 id="work-contact-title" class="pf-heading">{copy.contactTitle}</h2><p class="pf-section-intro">{copy.contactBody}</p></div><a class="pf-button" href={PORTFOLIO_LINKS.contact.href}>{PORTFOLIO_LINKS.contact.label}<span aria-hidden="true">↗</span></a></section>
+  </div>
+</BaseLayout>

@@ -1,0 +1,21 @@
+---
+import { Image } from 'astro:assets'
+import type { Project } from '@/content/selected-projects'
+interface Props { projects: Project[]; immediate?: boolean }
+const { projects, immediate = false } = Astro.props
+---
+<div class="project-grid">
+  {projects.map(({category, lead, href},i) => {
+    const pair = lead.frames.length > 1
+    return <a id={category.id} class="project-card" href={href} aria-labelledby={`${category.id}-name`}>
+      <div class:list={['project-mount', { 'project-mount--pair': pair }]}>
+        {lead.frames.slice(0,pair ? 2 : 1).map(frame => <Image src={frame.source} alt={frame.alt}
+          widths={[360,640,960]} sizes={pair ? '(min-width: 48rem) 23vw, 44vw' : '(min-width: 48rem) 45vw, 90vw'}
+          format="webp" loading={immediate && i < 2 ? 'eager' : 'lazy'} decoding="async" />)}
+      </div>
+      <div class="project-caption"><p class="pf-eyebrow">{category.title}</p>
+      <h3 id={`${category.id}-name`}>{lead.title}<span aria-hidden="true"> ↗</span></h3>
+      <p>{lead.caption}</p></div>
+    </a>
+  })}
+</div>

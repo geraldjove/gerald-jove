@@ -1,0 +1,22 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import PortfolioArtStudies from '@/components/PortfolioArtStudies.astro'
+import { projects } from '@/content/selected-projects'
+import { PORTFOLIO_LINKS } from '@/content/portfolio'
+export function getStaticPaths() {
+  return projects.map((project,i) => ({ params: { project: project.slug }, props: { project, next: projects[(i+1)%projects.length] } }))
+}
+const {project,next} = Astro.props
+---
+<BaseLayout title={`${project.lead.title} — ${project.category.title} | Gerald Jove`} description={project.lead.caption}>
+  <article class="pf-shell project-detail">
+    <header class="gallery-intro"><a class="pf-link" href={`/creative-work#${project.category.id}`}>← Back to Work</a>
+      <p class="pf-eyebrow">{project.category.title}</p><h1 class="pf-title">{project.lead.title}</h1>
+      <p class="pf-lede">{project.category.description}</p>
+      <p class="production-credits"><strong>My roles</strong> {project.roles}</p>
+    </header>
+    <PortfolioArtStudies project={project} />
+    <nav class="project-next" aria-label="Project navigation"><a class="pf-link" href={next.href}>Next project: {next.lead.title} →</a>
+    <a class="pf-button" href={PORTFOLIO_LINKS.contact.href}>{PORTFOLIO_LINKS.contact.label}</a></nav>
+  </article>
+</BaseLayout>
