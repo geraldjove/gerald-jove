@@ -1,0 +1,14 @@
+---
+import { CAROUSEL_STUDY as study } from '@/content/portfolio'
+---
+<figure class="workflow">
+  <figcaption><span class="pf-eyebrow">{study.type}</span><strong>{study.name}</strong></figcaption>
+  <ol>{study.steps.map((step, index) => <li><span aria-hidden="true">0{index + 1}</span>{step}</li>)}</ol>
+</figure>
+<style>
+  .workflow { display:grid; align-content:center; gap:1rem; width:100%; margin:0; padding:clamp(1rem,3vw,2.5rem); background:var(--studio-panel); border:1px solid var(--studio-line); }
+  .workflow figcaption strong { display:block; margin-top:.35rem; font-family:var(--font-display); font-size:var(--text-h3); line-height:1.2; }
+  .workflow ol { padding:0; list-style:none; }
+  .workflow li { display:flex; align-items:baseline; gap:1em; border-top:1px solid var(--studio-line); padding-block:.45rem; }
+  .workflow li span { color:var(--color-accent); font-family:var(--studio-mono); }
+</style>

@@ -3,6 +3,8 @@
  * portfolio and master resume. UI labels and anonymous category descriptions
  * are authored, not quotations. Do not add private source documents, phone
  * numbers, client identities, results, or availability claims here.
+ * The one exception is HOME_PAGE.availability, which Gerald approved word for
+ * word on 2026-12-10.
  */
 export const PROFILE = {
   name: 'Gerald Jove',
@@ -13,54 +15,95 @@ export const PROFILE = {
 export const PORTFOLIO_LINKS = {
   work: { label: 'View My Work', href: '/creative-work' },
   about: { label: 'Get to Know Me', href: '/about' },
-  contact: { label: 'Let’s Talk', href: '/contact' },
+  contact: { label: 'Contact', href: '/contact' },
+  /* Gerald's decision, 2026-12-10: a public CV built from the master résumé with
+     phone and email removed (docs/2026-12-10-employer-redesign/build-public-cv.mjs,
+     gitignored). The site shows no email address; the form is the contact route. */
+  cv: { label: 'Download CV', href: '/gerald-jove-cv.pdf' },
 } as const
 
+/* Employer-facing edit. Keep the availability sentence and credits intact. */
 export const HOME_PAGE = {
-  headline: "Hi, I’m Gerald Jove.",
-  offer: "I bring ideas to life in 3D. From the first model to the final render, I create product visuals, advertising and animation for brands and creative teams. With over eight years of experience, I combine artistic skill with technology to make ideas worth seeing.",
+  lede: 'I help teams choose which product details to show. I brief artists, review drafts and build 3D scenes alongside them.',
+  allProjects: 'All projects',
+  workJump: 'Selected work',
+  reelJump: 'Motion reel',
+  moreWork: 'More work',
+  projectLink: 'View project',
+  next: 'Next project',
+  previous: 'Previous project',
+  approach: 'How I work',
+  approachTitle: 'Before I build the scene, I ask what the viewer needs to see.',
+  approachText: 'If the finish matters, I’ll suggest a close-up. If the point is how the lid opens, I’ll show it in motion. That gives the team a reason for each shot and a clear way to review it.',
+  approachLink: 'How I work with artists',
+  availability: 'Open to remote full-time roles from January 2027.',
   metaTitle: 'Gerald Jove — 3D Artist & Creative Technologist',
-  description: '3D product visuals, advertising creative and motion design by Gerald Jove. Helping brands and creative teams bring products to life.',
-  edition: 'Portfolio / 2026',
-  indexLabel: 'Page index',
-  introduction: 'From the first idea to the final image, I bring creative thinking, an eye for detail and the right technology together.',
-  workEyebrow: '01 / Selected work',
-  workTitle: 'Good design starts with a reason.',
-  workIntro: "Created by me, from 3D modeling and texturing to lighting, layout and final rendering.",
-  workLink: 'Explore My Work',
-  reelEyebrow: '02 / Motion & animation',
-  reelTitle: 'Some things are better shown in motion.',
+  description: 'Gerald Jove is a 3D artist and creative technologist in Metro Manila. Explore product renders, motion design and tools he builds for creative teams.',
+  workTitle: 'Selected work',
+  workLink: 'All case studies',
+  reelTitle: 'In motion',
   selectedReelTitle: 'Motion reel',
-  selectedReelIntro: 'From a product reveal to a close-up of how it works, I use motion to show what a still image can’t.',
+  selectedReelIntro: 'Watch how a change of angle, a cut or a shift in light draws your eye to the product.',
   reelSummaryLabel: 'Read a scene guide',
-  reelSummary: 'The reel cuts from a gold drop to a bottle on a teal set. A red character walks through a park. Buildings, screens and titles follow before my name appears.',
+  reelSummary: 'A green spiral rises from a bottle. A can spins in a pink tunnel, then a watch face fills the screen. A phone interface and a red character lead to a keyboard. A key opens onto red stairs. A figure falls through darkness, followed by a view of Earth. Blue lettering spells Gerald Jove beside the title 3D Artist & Creative Technologist and geraldjove.com.',
   reelFallback: 'Open the video file',
-  aboutEyebrow: '03 / About me',
-  aboutTitle: 'Creative by nature. Technical by choice.',
-  aboutIntro: 'I’m Gerald, a 3D artist from the Philippines with over eight years of experience in product visuals, advertising and animation.',
-  currentRole: 'I work with brands and creative teams to turn ideas into finished visuals.',
-  aboutDetail: 'I also build tools that help artists spend less time on repetitive tasks and more time creating.',
-  contactEyebrow: '04 / Contact',
-  contactTitle: 'Your next great visual starts with an idea.',
-  contactIntro: 'Whether you’re launching a product, planning a campaign or building a creative team, I’d love to hear what you’re working on.',
+  toolsTitle: 'Tools I build',
+  toolsIntro: 'When an edit takes longer to set up than to make, I look for a way to give that time back to the artist.',
+  toolsCaseStudyLabel: 'Read my process',
+  closingTitle: 'What is your team working on?',
+  aboutIntro: 'Tell me about the role, who I’d work with and the first project we’d tackle together.',
 } as const
 
 export const WORK_PAGE = {
   metaTitle: '3D Product Visualization & Advertising Portfolio — Gerald Jove',
   description: 'Explore Gerald Jove’s portfolio of 3D product renders, advertising creative, packaging visuals, character design and animation.',
-  eyebrow: 'Selected work / Portfolio',
-  title: 'Good ideas. Great visuals.',
-  intro: 'A collection of my work across 3D product visuals, advertising, packaging, character design and animation.',
-  authorship: "All portfolio artwork shown here was created by me. I handled the 3D modeling, UV mapping, texturing, lighting, scene layout and rendering, from the first model to the final image.",
+  /* No eyebrow since 2026-12-10: the Case studies | Gallery switch (WORK_VIEWS) sits there. */
+  title: 'Selected work',
+  intro: 'Open a project to see the finished frames, why I made each choice and what I contributed.',
+  /* The blanket "All portfolio artwork shown here was created by me…" line was
+     removed 2026-12-10 (audit F3/§5): each project now states its own role. The
+     audit's replacement role note waits on decision G3. */
   assetCredit: "My credits describe the 3D artwork. Existing logos, packaging graphics and product designs belong to their respective owners.",
-  categoriesLabel: 'Work categories',
-  galleryLabel: 'Selected work',
+  caseStudiesTitle: 'Case studies',
+  moreTitle: 'More product renders and ads',
   enlargeLabel: 'View larger image',
-  motionTitle: 'Bring the idea to life.',
+  motionEyebrow: 'Motion Design',
+  motionTitle: 'In motion',
   motionIntro: 'Product animation, camera movement and visual storytelling that reveal more than a single image can.',
-  contactTitle: 'Have something you’d like to bring to life?',
-  contactBody: 'Tell me about your project, and let’s explore what we can create.',
+  contactTitle: HOME_PAGE.closingTitle,
+  roleLabel: 'Role',
 } as const
+
+/* Work → Gallery, 2026-12-10, at Gerald's request ("a portfolio gallery … like an
+   artstation gallery … in the work tab"). "Gallery" is his word. The meta title
+   and description are AUTHORED and await his review; everything else reuses
+   approved Work copy. */
+export const GALLERY_PAGE = {
+  metaTitle: 'Static Ad & 3D Render Gallery — Gerald Jove',
+  description: 'A gallery of static ads, 3D product renders and character work by Gerald Jove.',
+  title: 'Gallery',
+  assetCredit: WORK_PAGE.assetCredit,
+  enlargeLabel: WORK_PAGE.enlargeLabel,
+  close: 'Close',
+  contactTitle: WORK_PAGE.contactTitle,
+  /* Album pages (2026-12-10, "inside the gallery let's have albums"). AUTHORED:
+     the back link mirrors the project pages' "← Back to Work"; the rest await review. */
+  backLabel: '← Back to Gallery',
+  albumCount: '{count} images',
+  moreAlbums: 'More albums',
+  albumMetaTitle: '{album} — Gallery | Gerald Jove',
+  albumDescription: '{album}: static ads and 3D product renders by Gerald Jove.',
+} as const
+
+/** The switch at the top of both Work views. Replaces the "Work" eyebrow there. */
+export const WORK_VIEWS = {
+  label: 'Work views',
+  links: [
+    { id: 'case-studies', label: 'Case studies', href: '/creative-work' },
+    { id: 'gallery', label: 'Gallery', href: '/creative-work/gallery' },
+  ],
+} as const
+export type WorkView = (typeof WORK_VIEWS.links)[number]['id']
 
 export interface PortfolioWorkCategory {
   id: string
@@ -166,45 +209,52 @@ export const ABOUT_PAGE = {
   metaTitle: 'About Gerald Jove — 3D Artist & Creative Technologist',
   description: 'Meet Gerald Jove, a 3D artist with over eight years of experience in creative production, product visuals and creative technology.',
   eyebrow: 'Gerald Jove / 3D Artist & Creative Technologist',
-  title: 'I’m an artist who loves solving problems.',
-  bio: ['I’m Gerald, a 3D artist based in the Philippines with over eight years of experience in creative production.', 'I specialize in product visuals, advertising and animation, combining creative skills with technology to bring ideas to life.', 'I enjoy figuring out how things work, whether that means making a product look more realistic, finding a better way to tell a story or building a tool that makes an artist’s job easier.', 'I care about how the work looks, why it works and how we can make it better.'],
+  title: 'I turn a brief into shots we can build.',
+  lede: 'I’m Gerald, a 3D artist with over eight years in animation and multimedia production. Since February 2025, I’ve worked remotely with a US creative agency. When I brief another artist, I start with what the viewer needs to see. For a hinged gum tin, I used a top view to show the printed lid and an open view to show the depth of the tray.',
+  teamIntro: 'A note like “make it pop” leaves the artist guessing. I’d rather point to the reflection hiding the label, then work with the artist to find a better angle for the light.',
   experienceEyebrow: '01 / Experience',
-  experienceTitle: 'My creative journey',
-  experienceIntro: 'I’ve worked across animation studios, creative agencies and independent projects with teams in the Philippines and overseas. My current agency contract runs alongside my independent freelance practice.',
+  experienceTitle: 'Where I’ve worked',
+  experienceIntro: 'My background spans character animation, product visualization and advertising. My current agency contract is part of my freelance practice.',
   capabilitiesEyebrow: '02 / Expertise',
   capabilitiesTitle: 'What I bring to the team',
   technicalEyebrow: 'Beyond the visuals',
   technicalTitle: 'I build tools, too.',
-  technicalIntro: 'Being an artist has taught me that a lot of creative time goes into repetitive work. That’s why I develop tools that simplify creative tasks.',
-  technicalExamples: 'I use AI-assisted development to build and test solutions using Python, JavaScript and TypeScript. From Maya tools that help artists set up scenes to After Effects tools that automate layer placement, I look for ways to make the creative process easier.',
+  technicalIntro: 'In After Effects, I wanted editors to be able to change a whole carousel without moving each layer by hand.',
+  technicalExamples: 'I use AI-assisted development to build and test tools in Python, JavaScript and TypeScript. I start with a task I can watch an artist do, like setting up a Maya scene or adjusting the spacing in an After Effects layout.',
   toolsEyebrow: '03 / My toolkit',
   toolsTitle: 'The tools behind my work',
-  toolsIntro: 'The right tool depends on the project. These are some of the technologies I work with.',
+  toolsIntro: 'I use these for production, review and AI-assisted development.',
   educationEyebrow: '04 / Education',
-  educationTitle: 'Always learning',
-  contactTitle: 'Great work starts with great collaboration.',
-  contactBody: 'I’m interested in working with people who care about creativity, quality and finding better ways to do things.',
+  educationTitle: 'Education and training',
+  // Employer redesign 2026-12-10: the shared closing line replaces a generic slogan (audit F6).
+  contactTitle: HOME_PAGE.closingTitle,
+  contactBody: 'Tell me what you need from the person joining your team. I can walk you through a relevant piece of work.',
 } as const
 
+// Public tool documentation; no client screenshots or source files are needed.
+export const CAROUSEL_STUDY = {
+  name: 'Radial Carousel for After Effects',
+  type: 'Workflow diagram',
+  problem: 'A small layout change can mean moving every layer in a carousel. Radial Carousel keeps the spacing and motion editable in one panel.',
+  steps: ['Select stills or precomps', 'Set the arc, gap and bend', 'Update the carousel in place'],
+  result: 'For a flatter curve, the editor can change Bend without rebuilding the sequence. Moving anchors keep the end cards from crowding together.',
+  label: 'View on GitHub',
+  href: 'https://github.com/geraldjove/after-effects-radial-carousel/tree/v1.6.5',
+} as const
+
+/* Newest start date first (audit F5, 2026-12-10). The agency contract sits
+   inside the freelance practice, so the practice keeps its own row further down
+   and the `note` says how the two "Present" rows relate. */
 export const EXPERIENCE = [
   {
     dates: 'February 2025–Present',
-    role: 'Freelance 3D Artist',
-    context: 'US-based creative agency · Remote contract',
+    role: '3D Artist (contract)',
+    context: 'US creative agency · Remote',
+    note: 'Part of my freelance practice (since September 2019), which also serves startups and online shops directly.',
     bullets: [
       'I create 3D product visuals and ads, from the first brief to the final image or video.',
       'I review the lighting, packaging and color against the brand’s references.',
-      'I guide artists through revisions and build AI-assisted tools that simplify production.',
-    ],
-  },
-  {
-    dates: 'September 2019–Present',
-    role: 'Freelance Multimedia Artist',
-    context: 'Independent practice · Remote, Philippines',
-    bullets: [
-      'I create 3D product images and animations for startups and online shops.',
-      'I work directly with clients to turn feedback into revisions.',
-      'I adapt the same scene for still ads, short videos and social posts.',
+      'I turn feedback into specific changes, assign tasks and flag anything that could delay delivery.',
     ],
   },
   {
@@ -225,6 +275,16 @@ export const EXPERIENCE = [
       'I took product animations from the first model to the final render for international campaigns.',
       'I used Maya and Nuke to show how medical products work on the inside.',
       'I turned a single scene into short videos, looping GIFs and still images.',
+    ],
+  },
+  {
+    dates: 'September 2019–Present',
+    role: 'Freelance Multimedia Artist',
+    context: 'Independent practice · Remote, Philippines',
+    bullets: [
+      'I create 3D product images and animations for startups and online shops.',
+      'I work directly with clients to turn feedback into revisions.',
+      'I adapt the same scene for still ads, short videos and social posts.',
     ],
   },
   {
@@ -252,19 +312,19 @@ export const EXPERIENCE = [
 export const CAPABILITIES = [
   {
     "title": "3D Product Visualization",
-    "description": "Realistic product visuals built with careful attention to shape, materials, lighting and composition."
+    "description": "I check the model against the product, then use lighting to separate metal, paper and plastic."
   },
   {
     "title": "Motion Design",
-    "description": "Animation that gives products movement, personality and a clearer story."
+    "description": "I plan the camera move around the detail the viewer needs to notice."
   },
   {
     "title": "Creative Direction",
-    "description": "Turning ideas into a clear visual direction and helping artists deliver consistent work."
+    "description": "I give each artist a clear brief and check that the shots work together in the edit."
   },
   {
     "title": "AI-Assisted Production",
-    "description": "Using AI to explore ideas, test creative directions and support production while keeping creative decisions in human hands."
+    "description": "I use AI to preview ideas, then check the labels, shapes and colors against the product myself."
   }
 ] as const
 

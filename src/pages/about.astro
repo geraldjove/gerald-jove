@@ -2,7 +2,8 @@
 import { Image } from 'astro:assets'
 import portrait from '@/assets/img/gerald-jove-closeup.png'
 import BaseLayout from '@/layouts/BaseLayout.astro'
-import { ABOUT_PAGE as copy, CAPABILITIES, EDUCATION, EXPERIENCE, PORTFOLIO_LINKS, PROFILE, TOOLS } from '@/content/portfolio'
+import CarouselWorkflow from '@/components/CarouselWorkflow.astro'
+import { ABOUT_PAGE as copy, CAROUSEL_STUDY as study, CAPABILITIES, EDUCATION, EXPERIENCE, PORTFOLIO_LINKS, PROFILE, TOOLS } from '@/content/portfolio'
 
 // Keep the section labels without the old résumé order's numbers.
 const sectionLabel = (eyebrow: string) => eyebrow.replace(/^\d+ \/ /, '')
@@ -14,7 +15,7 @@ const sectionLabel = (eyebrow: string) => eyebrow.replace(/^\d+ \/ /, '')
         <p class="pf-eyebrow">{copy.eyebrow}</p>
         <h1 id="about-title" class="pf-title">{copy.title}</h1>
         <p class="pf-meta">{PROFILE.location}</p>
-        <p class="pf-lede">{copy.bio[0]} {copy.bio[1]}</p>
+        <p class="pf-lede">{copy.lede}</p>
       </div>
       <div class="about-portrait">
         <Image src={portrait} alt={PROFILE.name} widths={[240, 400, 612]}
@@ -22,10 +23,31 @@ const sectionLabel = (eyebrow: string) => eyebrow.replace(/^\d+ \/ /, '')
       </div>
     </header>
 
+    {/* Experience comes first: employers scan the dates before anything else. */}
+    <section id="experience" class="pf-section" aria-labelledby="experience-title">
+      <p class="pf-eyebrow">{sectionLabel(copy.experienceEyebrow)}</p>
+      <h2 id="experience-title" class="pf-heading">{copy.experienceTitle}</h2>
+      <p class="pf-section-intro">{copy.experienceIntro}</p>
+      <ol class="pf-timeline">
+        {EXPERIENCE.map((experience, index) => <li class="pf-timeline__entry">
+          <p class="pf-timeline__dates">{experience.dates}</p>
+          <div>
+            {/* The two most recent roles start open, so they read without JavaScript. */}
+            <details open={index < 2}>
+              <summary><strong>{experience.role}</strong></summary>
+              <ul class="pf-experience-bullets">{experience.bullets.map(line => <li>{line}</li>)}</ul>
+            </details>
+            <p class="pf-meta">{experience.context}</p>
+            {'note' in experience && <p class="pf-meta">{experience.note}</p>}
+          </div>
+        </li>)}
+      </ol>
+    </section>
+
     <section id="capabilities" class="pf-section" aria-labelledby="capabilities-title">
       <p class="pf-eyebrow">{sectionLabel(copy.capabilitiesEyebrow)}</p>
       <h2 id="capabilities-title" class="pf-heading">{copy.capabilitiesTitle}</h2>
-      <p class="pf-section-intro">{copy.bio[3]}</p>
+      <p class="pf-section-intro">{copy.teamIntro}</p>
       <ul class="strengths">
         {CAPABILITIES.map(capability => <li>
           <h3>{capability.title}</h3><p>{capability.description}</p>
@@ -33,27 +55,12 @@ const sectionLabel = (eyebrow: string) => eyebrow.replace(/^\d+ \/ /, '')
       </ul>
     </section>
 
-    <section id="experience" class="pf-section" aria-labelledby="experience-title">
-      <p class="pf-eyebrow">{sectionLabel(copy.experienceEyebrow)}</p>
-      <h2 id="experience-title" class="pf-heading">{copy.experienceTitle}</h2>
-      <p class="pf-section-intro">{copy.experienceIntro}</p>
-      <ol class="pf-timeline">
-        {EXPERIENCE.map(experience => <li class="pf-timeline__entry">
-          <p class="pf-timeline__dates">{experience.dates}</p>
-          <div>
-            <details>
-              <summary><strong>{experience.role}</strong></summary>
-              <ul class="pf-experience-bullets">{experience.bullets.map(line => <li>{line}</li>)}</ul>
-            </details>
-            <p class="pf-meta">{experience.context}</p>
-          </div>
-        </li>)}
-      </ol>
-    </section>
-
-    <section class="pf-section tech-note" aria-labelledby="technical-title">
-      <header><p class="pf-eyebrow">{copy.technicalEyebrow}</p><h2 id="technical-title" class="pf-heading">{copy.technicalTitle}</h2></header>
-      <div class="pf-prose"><p>{copy.bio[2]}</p><p>{copy.technicalIntro}</p><p>{copy.technicalExamples}</p></div>
+    <section id="creative-technology" class="pf-section tech-note" aria-labelledby="technical-title">
+      <div><p class="pf-eyebrow">{copy.technicalEyebrow}</p><h2 id="technical-title" class="pf-heading">{copy.technicalTitle}</h2>
+        <div class="pf-prose"><p>{copy.technicalExamples}</p><p>{study.problem}</p><p>{study.result}</p></div>
+        <a class="pf-link" href={study.href}>{study.label} ↗</a>
+      </div>
+      <CarouselWorkflow />
     </section>
 
     <div class="pf-section credentials">
@@ -84,11 +91,12 @@ const sectionLabel = (eyebrow: string) => eyebrow.replace(/^\d+ \/ /, '')
   .about-hero, .about-page .pf-section { padding-block: var(--spacing-section-sm); }
   .about-hero, .tech-note, .credentials { display: grid; gap: var(--spacing-gutter); }
   .about-hero { align-items: center; }
-  .about-hero .pf-title { font-size: var(--text-fx-72); margin-block: 1rem; }
+  .tech-note { align-items: start; }
+  .about-hero .pf-title { margin-block: 1rem; }
   .about-hero .pf-lede { margin-top: .75rem; }
   .about-portrait { width:min(100%,12rem); }
   .about-portrait img { display:block; width:100%; height:auto; }
-  .about-page .pf-heading { font-size: var(--text-h2); margin: 0 0 .75rem; }
+  .about-page .pf-heading { margin: 0 0 .75rem; }
   .about-page .pf-eyebrow + .pf-heading { margin-top: .5rem; }
   .about-page .pf-section-intro { max-width: 70ch; }
   .strengths, .pf-timeline, .tool-list, .education-list { margin-top: 1rem; }

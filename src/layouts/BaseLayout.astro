@@ -4,15 +4,16 @@ import '@/styles/portfolio.css'
 import '@/styles/studio-frame.css'
 import Nav from '@/components/Nav.astro'
 import Footer from '@/components/Footer.astro'
-import { SITE_NAME, SITE_URL } from '@/content/site'
-import { blankValue } from '@/content/blanks.js'
+import { getImage } from 'astro:assets'
+import { FOOTER, SITE_NAME } from '@/content/site'
+import { heroProject, projects } from '@/content/selected-projects'
 
 interface Props {
   title: string
   description: string
   ogTitle?: string
   ogDescription?: string
-  /** Set on /thank-you and 404 — pages with no business being indexed. */
+  /** Utility pages and retired studies stay out of search. */
   noindex?: boolean
   /** All portfolio pages share one footer; false is retained for legacy callers. */
   footer?: boolean
@@ -30,18 +31,22 @@ const {
   footerSurface = 'raised',
 } = Astro.props
 
-/**
- * Real per-route canonical. The old SPA had none at all, and a single static
- * canonical would have been worse than none — it would have labelled every
- * route as the homepage.
- */
-const path = Astro.url.pathname.replace(/\/+$/, '')
-const canonical = `${SITE_URL}${path}`
+// Use the production origin configured for the sitemap, never a preview host.
+const path = Astro.url.pathname.replace(/\/+$/, '') || '/'
+const canonical = new URL(path, Astro.site).href
 const socialTitle = ogTitle ?? title
 const socialDescription = ogDescription ?? description
 
-/** Blank #6. While null the og:image tag is omitted rather than pointed at a placeholder. */
-const ogImage = blankValue('ogImage')
+const project = projects.find(entry => entry.href === path)
+/* Share image: a project's lead frame, or Home's cover still everywhere else.
+   Not the reel poster: it shows a client's product (audit decision G2).
+   The width matches a srcset candidate, so the preview reuses a displayed file. */
+const frame = project?.lead.frames[0] ?? heroProject.lead.frames[0]
+const shareWidth = frame.source.height > frame.source.width ? 720 : 1200
+const image = (await getImage({ src: frame.source, width: shareWidth, format: 'webp' })).src
+const imageUrl = new URL(image, Astro.site).href
+const imageAlt = frame.alt
+const schemaType = project ? 'CreativeWork' : path === '/' ? 'WebSite' : path === '/about' ? 'ProfilePage' : null
 ---
 
 <!doctype html>
@@ -61,18 +66,32 @@ const ogImage = blankValue('ogImage')
     <meta property="og:url" content={canonical} />
     <meta property="og:title" content={socialTitle} />
     <meta property="og:description" content={socialDescription} />
-    {ogImage && <meta property="og:image" content={new URL(ogImage, SITE_URL).href} />}
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:type" content="image/webp" />
+    <meta property="og:image:alt" content={imageAlt} />
 
-    <meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'} />
+    <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content={socialTitle} />
     <meta name="twitter:description" content={socialDescription} />
-    {ogImage && <meta name="twitter:image" content={new URL(ogImage, SITE_URL).href} />}
+    <meta name="twitter:image" content={imageUrl} />
+    <meta name="twitter:image:alt" content={imageAlt} />
 
     <link rel="sitemap" href="/sitemap-index.xml" />
   </head>
 
   <body class="studio">
     <a href="#main" class="skip-link">Skip to content</a>
+    {!noindex && schemaType && <div itemscope itemtype={`https://schema.org/${schemaType}`}>
+      <link itemprop="url" href={canonical} />
+      <meta itemprop="name" content={project?.lead.title ?? (path === '/' ? SITE_NAME : title)} />
+      <meta itemprop="description" content={description} />
+      <link itemprop="image" href={imageUrl} />
+      <div itemprop={schemaType === 'ProfilePage' ? 'mainEntity' : 'creator'} itemscope itemtype="https://schema.org/Person">
+        <meta itemprop="name" content={SITE_NAME} />
+        <meta itemprop="jobTitle" content={FOOTER.role} />
+        <link itemprop="url" href={new URL('/about', Astro.site).href} />
+      </div>
+    </div>}
     <Nav />
     <main id="main">
       <slot />

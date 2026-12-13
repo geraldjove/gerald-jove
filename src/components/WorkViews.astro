@@ -1,0 +1,26 @@
+---
+/** Switches between the two Work views. Plain links, so it works without JavaScript. */
+import { WORK_VIEWS, type WorkView } from '@/content/portfolio'
+
+/* On an album page the Gallery link is the current section, not the current page. */
+interface Props { current: WorkView; inSection?: boolean }
+const { current, inSection = false } = Astro.props
+---
+<nav class="work-views" aria-label={WORK_VIEWS.label}>
+  {WORK_VIEWS.links.map(link => (
+    <a href={link.href} aria-current={link.id === current ? (inSection ? 'true' : 'page') : undefined}>{link.label}</a>
+  ))}
+</nav>
+
+<style>
+  .work-views {
+    display: flex; flex-wrap: wrap; gap: 1.75rem; margin-bottom: 1.75rem;
+    border-top: 1px solid var(--studio-line);
+  }
+  .work-views a {
+    display: inline-flex; align-items: center; min-height: 48px; margin-top: -1px;
+    font: var(--label); letter-spacing: .18em; text-transform: uppercase; text-decoration: none;
+    color: var(--studio-soft); border-top: 2px solid transparent;
+  }
+  .work-views a:hover, .work-views a[aria-current] { color: var(--studio-paper); border-top-color: currentColor; }
+</style>

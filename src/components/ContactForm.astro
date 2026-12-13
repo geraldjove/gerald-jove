@@ -61,12 +61,9 @@ const errorFallback = blankValue('contactErrorFallback') ?? CONTACT.error.neutra
                 aria-describedby={`error-${field.name}`}
                 required={field.required}
               >
-                {/* 33:535 draws "Now" in the filled-value colour. Opening on it
-                    would attribute an answer to a visitor who never touched the
-                    control, so the resting state is an empty option instead. */}
                 <option value="">{CONTACT.selectPlaceholder}</option>
-                {field.options?.map((option) => (
-                  <option value={option}>{option}</option>
+                {field.options?.map(({ value, label }) => (
+                  <option value={value}>{label}</option>
                 ))}
               </select>
               <ContactSelectArrow />
@@ -197,7 +194,8 @@ const errorFallback = blankValue('contactErrorFallback') ?? CONTACT.error.neutra
   .c-head {
     font-family: var(--font-sans);
     font-weight: 700;
-    font-size: 2.375rem;
+    /* Employer redesign 2026-12-10: the shared 36 px heading size, not the Figma 38 px. */
+    font-size: var(--text-fx-36);
     line-height: 1;
     min-height: 2.75rem;
     color: var(--color-fg);

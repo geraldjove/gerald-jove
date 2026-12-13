@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets'
 import BaseLayout from '@/layouts/BaseLayout.astro'
+import CarouselWorkflow from '@/components/CarouselWorkflow.astro'
 import { META, SERVICES_TRANSITION as copy } from '@/content/site'
 import { PORTFOLIO_LINKS as links } from '@/content/portfolio'
 import { artwork, reel } from '@/content/work-artwork'
@@ -18,11 +19,11 @@ import { artwork, reel } from '@/content/work-artwork'
         const frames = artwork[service.category]?.[0] ?? []
         const poster = service.category === 'motion' ? reel.poster : undefined
         return <section id={service.id} class="service-card" aria-labelledby={`${service.id}-title`}>
-          <div class:list={['service-visual', { 'service-visual--pair': frames.length > 1 && frames[0].source.height > frames[0].source.width }]}>
-            {poster ? <img src={poster} alt="A frame from my motion reel" width="1280" height="720" loading="lazy" decoding="async" /> :
+          {service.category === 'creative-technology' ? <CarouselWorkflow /> : <div class:list={['service-visual', { 'service-visual--pair': frames.length > 1 && frames[0].source.height > frames[0].source.width }]}>
+            {poster ? <img src={poster} alt="Gerald Jove’s motion reel: a green spiral, a phone interface and a red key opening onto a stairwell." width="1920" height="1080" loading="lazy" decoding="async" /> :
               frames.slice(0, frames[0].source.height > frames[0].source.width ? 2 : 1).map(frame =>
                 <Image src={frame.source} alt={frame.alt} widths={[360,640,960]} sizes={frame.source.height > frame.source.width ? '(min-width:48rem) 23vw, 44vw' : '(min-width:48rem) 45vw, 90vw'} format="webp" loading="lazy" decoding="async" />)}
-          </div>
+          </div>}
           <div class="service-caption"><h2 class="pf-card-title" id={`${service.id}-title`}>{service.name}</h2>
             <p>{service.description}</p><a class="pf-link" href={service.href}>{service.label}<span aria-hidden="true">↗</span></a>
           </div>
@@ -44,7 +45,7 @@ import { artwork, reel } from '@/content/work-artwork'
 </BaseLayout>
 <style>
   .services-intro, .services-page .pf-section { padding-block: var(--spacing-section-sm); }
-  .services-intro .pf-title { font-size: var(--text-fx-72); margin-block: 1rem; }
+  .services-intro .pf-title { margin-block: 1rem; }
   .service-offerings, .service-steps { display: grid; gap: var(--spacing-gutter); }
   .service-offerings { margin-bottom: var(--spacing-section-sm); }
   .service-card { display:flex; flex-direction:column; background:var(--color-raised); border:1px solid var(--studio-line); min-width:0; }

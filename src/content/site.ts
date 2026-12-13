@@ -1,5 +1,5 @@
 /** AUTHORED 2026-11-13: personal portfolio; factual positioning from the supplied resume. */
-import { ABOUT_PAGE, HOME_PAGE } from './portfolio'
+import { ABOUT_PAGE, HOME_PAGE, PORTFOLIO_LINKS } from './portfolio'
 import { CREATIVE_WORK, WORK_CTA } from './creative-work'
 
 // Legacy booking configuration stays in its import-free leaf.
@@ -15,28 +15,41 @@ export const AVAILABILITY = {
 } as const
 
 export const PRIMARY_CTA = WORK_CTA
+// Retained for legacy components; the nav no longer shows a call-to-action pill.
 export const NAV_CTA = { label: 'Let’s Talk', href: '/contact' } as const
 
-// The curated placeholder collection is useful before final media is selected.
-const workLinks = [{ label: CREATIVE_WORK.title, href: CREATIVE_WORK.href }]
+export const SOCIAL_LINKS = {
+  linkedin: { label: 'LinkedIn', href: 'https://www.linkedin.com/in/geraldjove' },
+  // Gerald's decision, 2026-12-10: keep the link; he is posting work there.
+  artstation: { label: 'ArtStation', href: 'https://www.artstation.com/geraldjove' },
+} as const
 
+/* Employer-first navigation (audit §6.1, 2026-12-10). The wordmark links Home;
+   Capabilities (/services, noindex) moved to the footer. Motion and Tools are
+   Home sections, not pages: there is one reel and one tool to show so far. */
 export const NAV_LINKS = [
-  { label: 'Home', href: '/' },
-  ...workLinks,
-  { label: 'Services', href: '/services' },
+  { label: CREATIVE_WORK.title, href: CREATIVE_WORK.href },
   { label: 'About', href: '/about' },
   { label: 'Contact', href: '/contact' },
+  { label: 'CV', href: PORTFOLIO_LINKS.cv.href },
 ] as const
 
 export const FOOTER = {
   role: '3D Artist & Creative Technologist',
-  tagline: 'Creating product visuals, advertising and motion design for brands and creative teams.',
+  tagline: 'Product visualization, motion design and tools for artists.',
   columns: [
-    { heading: 'Explore', links: NAV_LINKS.filter(link => link.href !== '/contact') },
+    { heading: 'Explore', links: [
+      { label: CREATIVE_WORK.title, href: CREATIVE_WORK.href },
+      { label: 'Motion', href: '/creative-work#motion' },
+      { label: 'Tools', href: '/about#creative-technology' },
+      { label: 'About', href: '/about' },
+      { label: 'Capabilities', href: '/services' },
+    ] },
     { heading: 'Get in Touch', links: [
+      { label: 'CV', href: PORTFOLIO_LINKS.cv.href },
       { label: 'Contact', href: '/contact' },
-      { label: 'LinkedIn', href: 'https://www.linkedin.com/in/geraldjove' },
-      { label: 'ArtStation', href: 'https://www.artstation.com/geraldjove' },
+      SOCIAL_LINKS.linkedin,
+      SOCIAL_LINKS.artstation,
     ] },
   ],
   legal: '© 2026 Gerald Jove. All rights reserved.',
@@ -59,7 +72,7 @@ export const NEWSLETTER_ENDPOINT: string | null = null
 export const NEWSLETTER_VISIBLE = false
 
 export const SERVICES_TRANSITION = {
-  "eyebrow": "Creative services",
+  "eyebrow": "Capabilities",
   "title": "See what I can create.",
   "intro": "From product renders to animation, I create visuals from the ground up for brands and creative teams.",
   "offerings": [
@@ -80,19 +93,19 @@ export const SERVICES_TRANSITION = {
       "id": "managed-ad-creative"
     },
     {
-      "name": "Product Animation & Motion Design",
-      "description": "Product reveals, motion and visual storytelling.",
+      "name": "Animation & Character Design",
+      "description": "Character performance, product reveals and camera movement for stories that need more than a still image.",
       "label": "Watch Reel",
       "category": "motion",
       "href": "/creative-work#motion",
       "id": "product-animation"
     },
     {
-      "name": "Creative Direction & Production Support",
-      "description": "Visual concepts, creative feedback and smarter production workflows.",
-      "label": "View Work",
-      "category": "character-design",
-      "href": "/creative-work",
+      "name": "Creative Technology & Automation",
+      "description": "Tools for repetitive production tasks, from arranging layers to revising an animation without rebuilding it.",
+      "label": "Explore the After Effects case study",
+      "category": "creative-technology",
+      "href": "/about#creative-technology",
       "id": "creative-automation-systems"
     }
   ],
@@ -133,8 +146,9 @@ export const META = {
     description: ABOUT_PAGE.description,
   },
   contact: {
-    title: 'Let’s Work Together — Gerald Jove',
-    description: 'Get in touch with Gerald Jove about your next 3D product visualization, advertising campaign, animation or creative opportunity.',
+    // Employer redesign 2026-12-10: reuses the nav label and the approved Contact head and lede.
+    title: 'Contact — Gerald Jove',
+    description: 'Contact Gerald Jove about a role on your creative team, a 3D product campaign or help with a production workflow.',
   },
   thankYou: {
     title: 'Thanks for Reaching Out — Gerald Jove',

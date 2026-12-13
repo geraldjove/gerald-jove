@@ -1,4 +1,5 @@
 import { WORK_CTA } from './creative-work'
+import { INQUIRY_TYPES } from './contact-inquiry-types.js'
 
 /**
  * Contact page copy and form schema.
@@ -34,13 +35,13 @@ export const CONTACT_ENDPOINT = '/api/contact'
 export interface Field {
   name: string
   label: string
-  /** Figma node id of the label text, for traceability. */
-  node: string
+  /** Original Figma label, when the field came from that design. */
+  node?: string
   type: 'text' | 'email' | 'select' | 'textarea'
   required: boolean
   placeholder?: string
   autocomplete?: string
-  options?: string[]
+  options?: { value: string; label: string }[]
 }
 
 export const FIELDS: Field[] = [
@@ -64,7 +65,7 @@ export const FIELDS: Field[] = [
   },
   {
     name: 'company',
-    label: 'Company or brand (optional)',
+    label: 'Company or team (optional)',
     node: '33:521',
     type: 'text',
     required: false,
@@ -72,40 +73,53 @@ export const FIELDS: Field[] = [
     autocomplete: 'organization',
   },
   {
+    name: 'inquiryType',
+    label: 'Inquiry type (optional)',
+    type: 'select',
+    required: false,
+    options: INQUIRY_TYPES,
+  },
+  {
     name: 'deadline',
-    label: 'Project deadline (optional)',
+    label: 'Timing (optional)',
     node: '33:523',
     type: 'text',
     required: false,
-    placeholder: 'When do you need the work?',
+    placeholder: 'Start date or project deadline',
   },
   {
     name: 'message',
-    label: 'Tell me what you’re working on',
+    label: 'Your message',
     node: '33:525',
     type: 'textarea',
     required: true,
-    placeholder: 'Tell me about your product, project, goals or the role you’re hiring for.',
+    placeholder: 'What would you like us to work on together?',
   },
 ]
 
 export const CONTACT = {
   eyebrow: 'Get in touch',
-  h1: { lead: 'Let’s make something ', accent: 'great together.' },
-  body: [
-    'Need product visuals for your next launch? Planning a new ad campaign? Looking for a creative partner for your team?',
-    'Tell me what you have in mind. You don’t need to have everything figured out before reaching out.',
-  ],
+  /* Audit §5 contact head, 2026-12-10. The audit's "Email me at … or use the
+     form." opening is left out: Gerald chose to show no email address. */
+  h1: 'Tell me about the role.',
+  lede: 'What would you want me to take on first? Share the job description or a few lines about your team. For a project, a rough brief is enough.',
+  /* The client sales questions were removed 2026-12-10 (audit F3); nothing replaces them. */
+  body: [] as string[],
   locationLabel: 'Based in:',
-  formHeading: 'Tell me about your project',
-  submitLabel: 'Let’s Get Started',
+  formHeading: 'Send me a note',
+  submitLabel: 'Send Message',
   submittingLabel: 'Sending your message…',
-  selectPlaceholder: 'Choose a timeframe',
+  selectPlaceholder: 'Not specified',
   faqHeading: 'Frequently asked questions',
+  // The job question leads: most visitors are now hiring, not commissioning.
   questions: [
     {
+      question: 'Can I contact you about a job or creative role?',
+      answer: 'Absolutely. Tell me about your team, the role and what you’re looking for.',
+    },
+    {
       question: 'What should I include in my message?',
-      answer: 'A short description of your product, the kind of visuals you need and where you plan to use them. If you have a deadline, include that too.',
+      answer: 'For a role, the team, responsibilities and working hours are helpful. For a project, tell me what you want to show and where the work will appear.',
     },
     {
       question: 'What if I only have a rough idea?',
@@ -113,11 +127,7 @@ export const CONTACT = {
     },
     {
       question: 'Do you use AI in your work?',
-      answer: 'Yes, when it makes sense for the project. I use AI to explore ideas and support production, while I guide the creative direction and review the results.',
-    },
-    {
-      question: 'Can I contact you about a job or creative role?',
-      answer: 'Absolutely. Tell me about your team, the role and what you’re looking for.',
+      answer: 'Yes. I use it to explore ideas and build tools. I check generated visuals against product references before using them.',
     },
   ],
   success: {

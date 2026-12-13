@@ -1,0 +1,114 @@
+---
+/** All projects are visible in reading order until the manual controls are ready. */
+import { Image } from 'astro:assets'
+import { homeFeatures } from '@/content/selected-projects'
+import { HOME_PAGE as copy } from '@/content/portfolio'
+import { widthsFor } from '@/content/work-artwork'
+---
+<section class="features" id="work" aria-labelledby="home-work-title" data-features>
+  <h2 class="pf-eyebrow" id="home-work-title">{copy.workTitle}</h2>
+  <div aria-live="polite" aria-atomic="true" id="project-stage">
+    {homeFeatures.map(({ lead, category, href }, i) => {
+      const frame = lead.frames[0]
+      return <article class="feature" data-feature={category.id}>
+        <div class="scene">
+          <Image src={frame.source} alt={frame.alt} widths={widthsFor(frame)} format="webp"
+            sizes="(min-width: 48rem) 74vw, 100vw" loading="lazy" />
+        </div>
+        <div class="project-info">
+          <p class="number">0{i + 1} / 0{homeFeatures.length} &nbsp; {category.title}</p>
+          <h3>{lead.title.split(' — ')[0]}</h3>
+          <a class="pf-button" href={href}>{copy.projectLink}<span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+    })}
+  </div>
+  <div class="stage-controls" hidden>
+    <button type="button" data-step="-1" aria-label={copy.previous} aria-controls="project-stage">←</button>
+    <button type="button" data-step="1" aria-label={copy.next} aria-controls="project-stage">→</button>
+  </div>
+</section>
+<script>
+  // No timer: the viewer decides when to move. Left/right keys operate the
+  // stage only while focus is inside it, never while browsing the rest of Home.
+  const stage = document.querySelector<HTMLElement>('[data-features]')
+  const controls = stage?.querySelector<HTMLElement>('.stage-controls')
+  if (stage && controls) {
+    const slides = Array.from(stage.querySelectorAll<HTMLElement>('[data-feature]'))
+    let active = 0
+    function step(direction: number) {
+      active = (active + direction + slides.length) % slides.length
+      slides.forEach((slide, index) => { slide.hidden = index !== active })
+    }
+    if (slides.length > 1) {
+      controls.querySelectorAll('button').forEach(button => {
+        button.addEventListener('click', () => step(Number(button.dataset.step)))
+      })
+      stage.addEventListener('keydown', event => {
+        if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
+        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return
+        event.preventDefault()
+        const onProject = slides[active].contains(document.activeElement)
+        step(event.key === 'ArrowRight' ? 1 : -1)
+        if (onProject) slides[active].querySelector('a')?.focus({ preventScroll: true })
+      })
+      step(0)
+      controls.hidden = false
+    }
+  }
+</script>
+<style>
+  .features { position: relative; container: stage / inline-size; --inset: max(10.5vw, 5.5rem); }
+  .features h2 { position: absolute; z-index: 1; left: var(--inset); top: min(9svh, 6rem); }
+  .feature:not([hidden]) {
+    display: flex; align-items: end; position: relative; isolation: isolate; overflow: hidden;
+    min-height: clamp(33rem, 92svh, 72rem); padding: 9rem var(--inset) clamp(4rem, 13vh, 12rem);
+  }
+  .scene { position: absolute; inset: 0 0 0 auto; width: 75%; z-index: -1;
+    mask-image: linear-gradient(90deg, transparent, #000 56%); }
+  .scene img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .scene::after { content: ''; position: absolute; inset: 0;
+    background: linear-gradient(180deg, var(--studio-ink), transparent 30%, transparent 61%, var(--studio-ink)),
+      linear-gradient(90deg, var(--studio-ink), transparent 56%); }
+  [data-feature='campaign-creative'] img { object-position: center 58%; }
+  .number { text-transform: uppercase; font: var(--label); letter-spacing: .2em; }
+  .project-info h3 { max-width: 13ch; margin: .75rem 0 1.75rem; text-wrap: balance;
+    font: 700 var(--stage-title)/.98 var(--font-display); text-transform: uppercase; letter-spacing: -.015em; }
+  @container stage (min-width: 48rem) {
+    .stage-controls:not([hidden]) {
+      display: flex; gap: .75rem; position: absolute; right: var(--nav-edge); bottom: clamp(1rem, 2.5svh, 2rem);
+    }
+  }
+  .stage-controls button { width: var(--square);
+    aspect-ratio: 1; background: var(--glass); backdrop-filter: blur(14px); border: 1px solid var(--glass-line);
+    color: var(--studio-paper); font-size: var(--text-fx-24); cursor: pointer; transition: background .2s, color .2s; }
+  .stage-controls button:hover { color: var(--studio-ink); background: var(--studio-paper); }
+  @media (prefers-reduced-motion: no-preference) {
+    .feature:not([hidden]) .scene img { animation: settle .75s ease-out; }
+    .feature:not([hidden]) .project-info { animation: arrive .45s ease-out; }
+    @keyframes settle { from { transform: scale(1.04); opacity: .55; } }
+    @keyframes arrive { from { transform: translateY(.85rem); opacity: .5; } }
+  }
+  @container stage (max-width: 47.99rem) {
+    .features h2 { top: 2rem; left: var(--nav-edge); }
+    .scene { width: 100%; height: 73%; mask: none; }
+    .scene::after { background: linear-gradient(180deg, var(--studio-ink), transparent 36%, transparent 63%, var(--studio-ink)); }
+    /* Isolate the product between the two text bands of the portrait ad.
+       The project page still shows the complete, uncropped advertisement. */
+    [data-feature='campaign-creative'] .scene { overflow: hidden; }
+    [data-feature='campaign-creative'] .scene img { position: absolute; top: -74%; height: 225%; }
+    [data-feature='campaign-creative'] .scene::after {
+      background: linear-gradient(180deg, var(--studio-ink) 3%, transparent 35%, transparent 80%, var(--studio-ink));
+    }
+    .stage-controls button { position: absolute; bottom: 3rem; height: 48px; }
+    .stage-controls button:first-child { left: var(--nav-edge); }
+    .stage-controls button:last-child { right: var(--nav-edge); }
+    .feature:not([hidden]) { min-height: clamp(37rem, 90svh, 56rem); justify-content: center; text-align: center; padding: 19rem var(--nav-edge) 3rem; }
+    .project-info { width: 100%; }
+    .project-info h3 { margin-inline: auto; }
+  }
+  @container stage (max-width: 19.99rem) {
+    .stage-controls:not([hidden]) { display: flex; justify-content: center; gap: 1rem; padding-bottom: 1.5rem; }
+    .stage-controls button { position: static; }
+  }
+</style>

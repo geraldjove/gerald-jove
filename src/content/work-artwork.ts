@@ -5,6 +5,17 @@ export interface WorkImage {
 }
 export type StudyArtwork = Readonly<Record<string, readonly (readonly WorkImage[])[]>>
 export interface ReelAsset { src: string; poster: string }
+import { getImage } from 'astro:assets'
+
+/** Width ÷ height, so a layout can size each image at its own ratio. */
+export const aspect = ({ source }: WorkImage) => source.width / source.height
+/** srcset candidates: each slot's largest display width needs a file at least
+ *  twice as wide for a 2x screen. Capped at the source; never upscaled. */
+export const widthsFor = ({ source }: WorkImage) =>
+  source.height > source.width ? [360, 720, source.width] : [480, 800, 1200, Math.min(1600, source.width)]
+/** The full-size file an image opens when clicked. */
+export const fullSizeUrl = async ({ source }: WorkImage) =>
+  (await getImage({ src: source, width: Math.min(1600, source.width), format: 'webp', quality: 88 })).src
 import videoUrl from '@/assets/selected-work/selected-motion.mp4?url'
 import posterUrl from '@/assets/selected-work/selected-motion-poster.webp?url'
 export const reel = { src: videoUrl, poster: posterUrl }

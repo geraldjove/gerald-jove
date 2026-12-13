@@ -35,9 +35,12 @@ globalThis.fetch = async (input, init) => {
 const { POST, GET } = await import('../api/contact.ts')
 const fields = { name: 'Local Portfolio Test', email: 'portfolio@example.invalid', company: 'Synthetic', deadline: 'Before the May launch', message: 'Local-only test; no transmission.' }
 function request(values = fields, json = true) {
-  const body = new FormData()
-  for (const [name, value] of Object.entries(values)) body.set(name, value)
-  return new Request('http://127.0.0.1/api/contact', { method: 'POST', body, headers: json ? { Accept: 'application/json' } : {} })
+  // The enhanced fetch sends multipart; a native HTML form sends URL-encoded data.
+  const body = json ? new FormData() : new URLSearchParams()
+  for (const [name, value] of Object.entries(values)) {
+    for (const entry of Array.isArray(value) ? value : [value]) body.append(name, entry)
+  }
+  return new Request('http://127.0.0.1/api/contact', { method: 'POST', body, headers: { Accept: json ? 'application/json' : 'text/html' } })
 }
 let checks = 0
 function equal(actual, expected, name) { assert.deepEqual(actual, expected, name); checks++ }
@@ -68,6 +71,29 @@ equal((await POST(request({ ...minimum, timeline: 'Just exploring' }))).status, 
 equal(latestFields().timeline, 'Just exploring', 'Older valid timeline preserved')
 const native = await POST(request(minimum, false))
 equal([native.status, native.headers.get('location')], [303, '/thank-you'], 'No-JS success redirects locally')
+
+for (const enhanced of [false, true]) {
+  const mode = enhanced ? 'enhanced' : 'native'
+  for (const [inquiryType, label] of [
+    ['', ''], ['employment', 'Employment'], ['freelance', 'Freelance project'], ['creative-technology', 'Creative technology project'],
+  ]) {
+    const previousCalls = calls.length
+    const result = await POST(request({ ...fields, inquiryType }, enhanced))
+    equal([result.status, result.headers.get('location')], enhanced ? [204, null] : [303, '/thank-you'], `${mode}: ${inquiryType || 'blank'} succeeds`)
+    equal(calls.length, previousCalls + 1, `${mode}: forwards exactly once`)
+    const message = `${fields.message}\n\nProject deadline: ${fields.deadline}` + (label ? `\n\nInquiry type: ${label}` : '')
+    equal(latestFields(), { firstname: fields.name, email: fields.email, company, message }, `${mode}: only the existing message carries the inquiry`)
+  }
+  const beforeInvalid = calls.length
+  for (const inquiryType of ['Unlisted', ['employment', 'freelance']]) {
+    const rejected = await POST(request({ ...minimum, inquiryType }, enhanced))
+    equal(rejected.status, 400, `${mode}: invalid or repeated inquiry rejected`)
+    equal(rejected.headers.get('content-type').split(';')[0], enhanced ? 'application/json' : 'text/plain', `${mode}: correct failure format`)
+    const error = enhanced ? (await rejected.json()).error : await rejected.text()
+    equal(error, 'Choose a listed inquiry type or leave it blank.', `${mode}: actionable error without reflecting input`)
+  }
+  equal(calls.length, beforeInvalid, `${mode}: no upstream request for an invalid inquiry`)
+}
 upstreamStatus = 500
 const rejected = await POST(request())
 equal(rejected.status, 502, 'Upstream error becomes safe failure')

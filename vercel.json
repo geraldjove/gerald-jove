@@ -3,6 +3,12 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "www.geraldjove.com" }],
+      "destination": "https://geraldjove.com/:path*",
+      "permanent": true
+    },
+    {
       "source": "/works",
       "destination": "/services",
       "permanent": true

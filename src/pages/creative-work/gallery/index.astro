@@ -1,0 +1,16 @@
+---
+/** Work → Gallery: the album index. Each album page holds its images and the viewer. */
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import WorkViews from '@/components/WorkViews.astro'
+import GalleryAlbums from '@/components/GalleryAlbums.astro'
+import { galleryAlbums } from '@/content/gallery'
+import { GALLERY_PAGE as copy, PORTFOLIO_LINKS } from '@/content/portfolio'
+---
+<BaseLayout title={copy.metaTitle} description={copy.description}>
+  <div class="pf-shell">
+    <header class="gallery-intro"><WorkViews current="gallery" /><h1 class="pf-title">{copy.title}</h1>
+      <p class="asset-credit">{copy.assetCredit}</p></header>
+    <GalleryAlbums albums={galleryAlbums} eager />
+    <section class="pf-section pf-contact-strip" aria-labelledby="gallery-contact-title"><h2 id="gallery-contact-title" class="pf-heading">{copy.contactTitle}</h2><a class="pf-button" href={PORTFOLIO_LINKS.contact.href}>{PORTFOLIO_LINKS.contact.label}</a></section>
+  </div>
+</BaseLayout>

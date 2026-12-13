@@ -1,0 +1,101 @@
+---
+/**
+ * Justified rows of captioned work cards, CSS only.
+ *
+ * Every image keeps its own aspect ratio and every image in a row gets the same
+ * height, so nothing is letterboxed: a card grows in proportion to the sum of
+ * its images' ratios (--R), and each image takes its own ratio's share (--ar).
+ * Rows wrap one card per line before a 9:16 ad would drop below 288 px wide
+ * (--work-row-min-h). Phones stack one image per line. Layout spec: Desmond,
+ * docs/2026-12-10-employer-redesign/desmond-spec.md §3.2 (gitignored).
+ */
+import { Image } from 'astro:assets'
+import type { WorkRow } from '@/content/selected-projects'
+import { aspect, fullSizeUrl, widthsFor } from '@/content/work-artwork'
+import { WORK_PAGE } from '@/content/portfolio'
+import CardTitle from '@/components/CardTitle.astro'
+
+interface Props { rows: readonly WorkRow[]; eager?: boolean }
+const { rows, eager = false } = Astro.props
+
+// `sizes` figures for the 1280 px content width (viewports from 86rem), a 24 px
+// gap and the 40rem height cap a lone card has on tablets.
+const CONTENT_PX = 1280
+const GAP_PX = 24
+const MAX_ROW_PX = 640
+// A no-break space before each "·" so a wrapped role list never starts a line with one.
+const keepSeparators = (text: string) => text.replaceAll(' · ', ' · ')
+const slug = (title: string) => title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+
+const laidOut = await Promise.all(rows.map(async (row, rowIndex) => {
+  const frames = row.flatMap(card => card.frames)
+  const rowHeight = (CONTENT_PX - GAP_PX * (frames.length - 1)) / frames.reduce((sum, frame) => sum + aspect(frame), 0)
+  return Promise.all(row.map(async card => ({
+    ...card,
+    nameId: `${slug(card.title)}-name`,
+    ratio: card.frames.reduce((sum, frame) => sum + aspect(frame), 0),
+    tiles: await Promise.all(card.frames.map(async frame => ({
+      frame,
+      ratio: aspect(frame),
+      full: card.href ? undefined : await fullSizeUrl(frame),
+      sizes: `(min-width: 86rem) ${Math.round(aspect(frame) * rowHeight)}px, (min-width: 48rem) ${Math.round(aspect(frame) * MAX_ROW_PX)}px, calc(100vw - 3rem)`,
+      loading: eager && rowIndex === 0 ? 'eager' as const : 'lazy' as const,
+    }))),
+  })))
+}))
+---
+<div class="work-rows">
+  {laidOut.map(row => <div class="work-row">
+    {row.map(card => {
+      const Card = card.href ? 'a' : 'article'
+      return <Card id={card.id} class="work-card" href={card.href} aria-labelledby={card.href ? card.nameId : undefined}
+        style={`--R:${card.ratio.toFixed(4)};--n:${card.tiles.length}`}>
+        <div class="work-tiles">
+          {card.tiles.map(tile => card.href
+            ? <div class="work-tile" style={`--ar:${tile.ratio.toFixed(4)}`}>
+                <Image src={tile.frame.source} alt={tile.frame.alt} widths={widthsFor(tile.frame)} sizes={tile.sizes}
+                  format="webp" loading={tile.loading} decoding="async" />
+              </div>
+            : <a class="art-link" href={tile.full} style={`--ar:${tile.ratio.toFixed(4)}`}>
+                <Image src={tile.frame.source} alt={tile.frame.alt} widths={widthsFor(tile.frame)} sizes={tile.sizes}
+                  format="webp" loading={tile.loading} decoding="async" />
+                <span class="sr-only"> — {WORK_PAGE.enlargeLabel}</span>
+              </a>)}
+        </div>
+        <div class="work-caption">
+          <p class="pf-eyebrow">{card.eyebrow}</p>
+          <h3 class="pf-card-title" id={card.nameId}><CardTitle title={card.title} arrow={Boolean(card.href)} /></h3>
+          <p class="work-line">{keepSeparators(card.line)}</p>
+        </div>
+      </Card>
+    })}
+  </div>)}
+</div>
+<style>
+  .work-rows { display: grid; gap: var(--work-row-gap); }
+  .work-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: var(--work-row-gap) var(--work-gap); }
+  /* Grow factors are the ratios × 1000. A flex line whose grow factors sum to
+     less than 1 hands out only that fraction of its free space, so a lone 9:16
+     image (0.5625) would fill just 56% of its card. Scaling keeps the shares. */
+  .work-card {
+    --gaps: calc(var(--work-gap) * (var(--n) - 1));
+    flex: calc(var(--R) * 1000) 1 var(--gaps);
+    min-width: min(100%, calc(var(--R) * var(--work-row-min-h) + var(--gaps)));
+    max-width: calc(var(--R) * var(--work-row-max-h) + var(--gaps));
+    scroll-margin-top: 1rem;
+    color: inherit;
+    text-decoration: none;
+  }
+  .work-tiles { display: flex; align-items: flex-start; gap: var(--work-gap); }
+  .work-tile, .art-link { display: block; flex: calc(var(--ar) * 1000) 1 0%; min-width: 0; aspect-ratio: var(--ar); overflow: hidden; background: var(--studio-panel); }
+  .work-tiles img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .work-caption { padding-top: .9rem; }
+  .work-caption .pf-card-title { margin-block: .3rem .35rem; }
+  .work-line { color: var(--color-fg-muted); font: 400 var(--text-small)/var(--text-small--line-height) var(--font-sans); }
+  a.work-card:hover .pf-card-title { color: var(--color-accent-hi); }
+  @media (max-width: 47.99rem) {
+    .work-row, .work-tiles { flex-direction: column; }
+    .work-card { flex: none; width: 100%; min-width: 0; max-width: none; }
+    .work-tile, .art-link { flex: none; width: 100%; }
+  }
+</style>

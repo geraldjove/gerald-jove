@@ -1,6 +1,6 @@
 # geraldjove.com
 
-Personal site for Gerald Jove — 3D artist and creative-automation engineer.
+Portfolio of Gerald Jove — 3D Artist & Creative Technologist.
 
 Built with [Astro](https://astro.build) as a fully static site. Every route ships as real HTML: no
 client-side router, and no framework runtime on any page.
@@ -8,30 +8,33 @@ client-side router, and no framework runtime on any page.
 ## Commands
 
 ```bash
-npm install
+npm ci
 npm run dev      # dev server on :4321
 npm run build    # static output to dist/
 npm run preview  # serve dist/ locally
 npm run check    # astro check (types + template diagnostics)
+npm run verify:contact    # synthetic requests; no live submission
+npm run verify:portfolio  # run after the build
+node scripts/check-seo.mjs
 ```
 
-Node 20.19+ / 22.12+ recommended. Verified on Node v24.18.0.
+Use a current Node.js LTS release (22.18+ for the contact checks).
 
 ## Layout
 
 ```
 src/
-  assets/img/      images, optimised at build time by astro:assets
+  assets/          identity, selected work, gallery and image sources
   components/      .astro components
   content/         page copy as typed modules, plus content collections
     blanks.js      values that are deliberately unfilled — see below
-    work/          case studies (collection)
+    selected-projects.ts, gallery.ts  case studies and album data
     insights/      schema only; no route yet
   layouts/         BaseLayout — meta, canonical, Open Graph
   pages/           one file per route
   scripts/         small bundled enhancement scripts
   styles/global.css  design tokens and component classes
-public/            robots.txt, media, favicon
+public/            public CV, local fonts and licences, robots.txt, favicon
 ```
 
 `src/content.config.ts` defines the collections.
@@ -47,9 +50,10 @@ lists everything still open. See `tasks/PRE-LAUNCH-CHECKLIST.md` (local, not com
 
 ## Interactivity
 
-Only two things are interactive, and both are static HTML enhanced by a small bundled script: the
-mobile nav toggle and the contact form. Both work without JavaScript — the form falls back to a
-native POST that returns to `/thank-you`.
+The homepage project viewer and album lightbox enhance links to project pages and images.
+The 30-second reel on Home and Work uses native controls and `preload="none"`. The contact
+form posts to `/api/contact` with or without JavaScript. Astro preview serves only the static
+site; it does not run the serverless handler or the edge redirects.
 
 No UI framework is installed. Scripts are never inlined into the HTML, because the production
 Content-Security-Policy is `script-src 'self'` with no nonce; an inline script would be silently
@@ -57,9 +61,10 @@ blocked in production while working in dev.
 
 ## Deployment
 
-Vercel, static output. `vercel.json` carries the security headers, the `/works` → `/work` redirect
-and the immutable cache policy for hashed assets. There is no SPA rewrite — every route is a real
-file, which is what keeps `robots.txt`, `sitemap-index.xml` and 404 statuses correct.
+Vercel builds the static pages and serves the contact function. `vercel.json` sets response
+headers, immutable caching for hashed assets, the `/works` → `/services` redirect and the
+`www` → `geraldjove.com` redirect. Check both redirects and the live reel after a release.
+Only publish the redacted CV and web media. Keep source projects, masters and reviews out of Git.
 
 ## Design system
 

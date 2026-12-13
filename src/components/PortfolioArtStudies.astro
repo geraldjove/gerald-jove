@@ -1,21 +1,41 @@
 ---
-import { getImage, Image } from 'astro:assets'
-import type { Project } from '@/content/selected-projects'
+/**
+ * A project's frames in rows of at most two, each image at its own ratio and
+ * both images in a row at the same height, capped at --project-row-max-h so a
+ * whole 9:16 ad fits a 900 px-tall screen. Every image opens its full-size file.
+ */
+import { Image } from 'astro:assets'
 import { WORK_PAGE } from '@/content/portfolio'
-interface Props { project: Project }
-const { project } = Astro.props
-const studies = await Promise.all(project.studies.map(async study => ({ ...study,
-  images: await Promise.all(study.frames.map(async frame => ({ ...frame,
-    full: (await getImage({src:frame.source,width:Math.min(1600,frame.source.width),format:'webp',quality:88})).src,
-  }))),
-})))
+import { aspect, fullSizeUrl, widthsFor, type WorkImage } from '@/content/work-artwork'
+
+interface Props {
+  frames: readonly WorkImage[]
+  eagerFirst?: boolean
+}
+const { frames, eagerFirst = false } = Astro.props
+// The largest a frame is drawn: --project-row-max-h is at most 45rem (720 px).
+const MAX_ROW_PX = 720
+const images = await Promise.all(frames.map(async frame => ({ ...frame, ratio: aspect(frame), full: await fullSizeUrl(frame) })))
+const rows = Array.from({ length: Math.ceil(images.length / 2) }, (_, index) => images.slice(index * 2, index * 2 + 2))
 ---
-{studies.map((study,i) => <section class="project-study" aria-label={study.title}>
-  {i > 0 && <header><p class="pf-eyebrow">Related study</p><h2 class="pf-heading">{study.title}</h2>
-    <p class="production-credits"><strong>My roles</strong> {project.roles}</p></header>}
-  <div class="project-frames">{study.images.map((frame,j) => <a class="art-link" href={frame.full}>
-    <Image src={frame.source} alt={frame.alt} widths={[360,640,960]} sizes="(min-width:48rem) 43vw, 88vw" format="webp" loading={!i && !j ? 'eager' : 'lazy'} decoding="async" />
-    <span class="sr-only"> — {WORK_PAGE.enlargeLabel}</span></a>)}</div>
-  <p class="study-note">{study.caption}</p>
-  {i === 0 && <aside class="contribution"><h2 class="pf-eyebrow">My contribution</h2><p class="study-note">{project.focus}</p></aside>}
-</section>)}
+<div class="frame-rows">
+  {rows.map((row, rowIndex) => <div class="frame-row">
+    {row.map((frame, index) => <a class="art-link" href={frame.full} style={`--ar:${frame.ratio.toFixed(4)}`}>
+      <Image src={frame.source} alt={frame.alt} widths={widthsFor(frame)}
+        sizes={`(min-width: 48rem) ${Math.round(frame.ratio * MAX_ROW_PX)}px, calc(100vw - 3rem)`}
+        format="webp" loading={eagerFirst && rowIndex === 0 && index === 0 ? 'eager' : 'lazy'} decoding="async" />
+      <span class="sr-only"> — {WORK_PAGE.enlargeLabel}</span>
+    </a>)}
+  </div>)}
+</div>
+<style>
+  .frame-rows { display: grid; gap: var(--work-gap); }
+  .frame-row { display: flex; justify-content: center; align-items: flex-start; gap: var(--work-gap); }
+  /* Ratio × 1000: grow factors summing below 1 would leave a lone 9:16 frame short. */
+  .frame-row .art-link { flex: calc(var(--ar) * 1000) 1 0%; min-width: 0; max-width: calc(var(--ar) * var(--project-row-max-h)); }
+  .frame-row img { display: block; width: 100%; height: auto; background: var(--studio-panel); }
+  @media (max-width: 47.99rem) {
+    .frame-row { flex-direction: column; }
+    .frame-row .art-link { flex: none; width: 100%; max-width: none; }
+  }
+</style>

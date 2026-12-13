@@ -2,21 +2,46 @@
 import BaseLayout from '@/layouts/BaseLayout.astro'
 import PortfolioArtStudies from '@/components/PortfolioArtStudies.astro'
 import { projects } from '@/content/selected-projects'
-import { PORTFOLIO_LINKS } from '@/content/portfolio'
+import { PORTFOLIO_LINKS, WORK_PAGE } from '@/content/portfolio'
+
 export function getStaticPaths() {
-  return projects.map((project,i) => ({ params: { project: project.slug }, props: { project, next: projects[(i+1)%projects.length] } }))
+  return projects.map((project, index) => ({
+    params: { project: project.slug },
+    props: { project, next: projects[(index + 1) % projects.length] },
+  }))
 }
-const {project,next} = Astro.props
+const { project, next } = Astro.props
+const { lead, category } = project
 ---
-<BaseLayout title={`${project.lead.title} — ${project.category.title} | Gerald Jove`} description={project.lead.caption}>
+<BaseLayout title={`${lead.title} | Gerald Jove`} description={lead.caption}>
   <article class="pf-shell project-detail">
-    <header class="gallery-intro"><a class="pf-link" href={`/creative-work#${project.category.id}`}>← Back to Work</a>
-      <p class="pf-eyebrow">{project.category.title}</p><h1 class="pf-title">{project.lead.title}</h1>
-      <p class="pf-lede">{project.category.description}</p>
-      <p class="production-credits"><strong>My roles</strong> {project.roles}</p>
+    <header class="gallery-intro">
+      <a class="pf-link" href={`/creative-work#${category.id}`}>← Back to Work</a>
+      <p class="pf-eyebrow">{category.title}</p>
+      <h1 class="pf-title">{lead.title}</h1>
+      <p class="pf-lede">{lead.caption}</p>
+      {/* Audit §5 role strip. Only Role has a per-project fact; Tools and
+          Delivered columns are left out until each project has its own. */}
+      <dl class="role-strip"><div><dt>{WORK_PAGE.roleLabel}</dt><dd>{project.roles.replaceAll(' · ', ' · ')}</dd></div></dl>
     </header>
-    <PortfolioArtStudies project={project} />
+    <section class="project-study" aria-label="Finished artwork">
+      <PortfolioArtStudies frames={lead.frames} eagerFirst />
+      <div class="contribution">
+        <h2 class="pf-eyebrow">My contribution</h2>
+        <p class="study-note">{project.focus}</p>
+        <p class="asset-credit">{WORK_PAGE.assetCredit}</p>
+      </div>
+    </section>
     <nav class="project-next" aria-label="Project navigation"><a class="pf-link" href={next.href}>Next project: {next.lead.title} →</a>
-    <a class="pf-button" href={PORTFOLIO_LINKS.contact.href}>{PORTFOLIO_LINKS.contact.label}</a></nav>
+      <a class="pf-button" href={PORTFOLIO_LINKS.contact.href}>{PORTFOLIO_LINKS.contact.label}</a></nav>
   </article>
 </BaseLayout>
+<style>
+  /* No 20ch cap here: it broke every project title after the em dash and pushed the first frame down. */
+  .project-detail .pf-title { max-width: none; }
+  .role-strip { display: flex; flex-wrap: wrap; margin-top: 1.25rem; border-block: 1px solid var(--color-line-strong); }
+  .role-strip > div { padding-block: .75rem; }
+  .role-strip > div + div { padding-left: 1.5rem; margin-left: 1.5rem; border-left: 1px solid var(--color-line-strong); }
+  .role-strip dt { color: var(--color-fg-subtle); font: 500 .76rem/1.45 var(--studio-mono); letter-spacing: .09em; text-transform: uppercase; }
+  .role-strip dd { margin-top: .25rem; color: var(--color-fg); font-size: var(--text-small); line-height: var(--text-small--line-height); }
+</style>

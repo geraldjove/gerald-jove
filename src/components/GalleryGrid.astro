@@ -1,0 +1,100 @@
+---
+/**
+ * Work → Gallery: a dense grid of square thumbnails, ArtStation-style.
+ *
+ * Each tile is a link to the full, uncropped image, so the grid works without
+ * JavaScript. gallery-lightbox.ts upgrades those links to open in a <dialog>.
+ * The square crop is CSS only (object-fit + each image's own focus point); the
+ * file underneath is the whole image, which the viewer reuses as a placeholder.
+ */
+import { Image } from 'astro:assets'
+import Icon from '@/components/Icon.astro'
+import { CREATIVE_WORK as viewer } from '@/content/creative-work'
+import { GALLERY_PAGE as copy } from '@/content/portfolio'
+import { fullSizeUrl } from '@/content/work-artwork'
+import type { GalleryImage } from '@/content/gallery'
+
+interface Props { images: readonly GalleryImage[] }
+const { images } = Astro.props
+
+/** The widest layout has five columns; its first row loads eagerly. */
+const FIRST_ROW = 5
+/* Rendered tile width at 2 / 3 / 4 / 5 columns inside the 80rem studio shell,
+   rounded UP from measured widths so the chosen srcset file is never too small. */
+const SIZES = '(min-width: 80rem) 16rem, (min-width: 72rem) 19vw, (min-width: 52rem) 23.5vw, (min-width: 36rem) 31vw, calc(50vw - 1.5rem)'
+const THUMB_WIDTHS = [256, 384, 512, 768]
+
+const tiles = await Promise.all(images.map(async image => ({ image, full: await fullSizeUrl(image) })))
+---
+<ul class="gallery-grid" role="list">
+  {tiles.map(({ image, full }, index) => (
+    <li>
+      <a class="gallery-tile" href={full} data-gallery-tile data-label={image.label}>
+        <Image src={image.source} alt={image.alt} widths={THUMB_WIDTHS.filter(width => width <= image.source.width)}
+          sizes={SIZES} format="webp" loading={index < FIRST_ROW ? 'eager' : 'lazy'} decoding="async"
+          style={`object-position: 50% ${image.focus}%`} />
+        <span class="gallery-label" aria-hidden="true">{image.label}</span>
+        <span class="sr-only"> — {copy.enlargeLabel}</span>
+      </a>
+    </li>
+  ))}
+</ul>
+
+<dialog class="lightbox" data-lightbox aria-label={viewer.viewer}>
+  <div class="lightbox-bar">
+    <p class="lightbox-status" data-lightbox-status data-template={viewer.imageStatus} aria-live="polite"></p>
+    <button class="lightbox-button" type="button" data-lightbox-close aria-label={copy.close} autofocus><Icon name="close" /></button>
+  </div>
+  <div class="lightbox-stage" data-lightbox-stage>
+    <p class="lightbox-error" data-lightbox-error hidden>{viewer.imageError}</p>
+  </div>
+  <div class="lightbox-bar">
+    <button class="lightbox-button" type="button" data-lightbox-previous aria-label={viewer.previous}><Icon name="arrow-right" class="lightbox-back" /></button>
+    <p class="lightbox-caption" data-lightbox-caption></p>
+    <button class="lightbox-button" type="button" data-lightbox-next aria-label={viewer.next}><Icon name="arrow-right" /></button>
+  </div>
+</dialog>
+
+<script>
+  import '@/scripts/gallery-lightbox.ts'
+</script>
+
+<style>
+  .gallery-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: .25rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (min-width: 36rem) { .gallery-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (min-width: 52rem) { .gallery-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  @media (min-width: 72rem) { .gallery-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+
+  .gallery-tile { position: relative; display: block; aspect-ratio: 1; overflow: hidden; background: var(--color-inset); }
+  .gallery-tile img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
+  .gallery-label {
+    position: absolute; inset: auto 0 0; padding: 2.5rem .75rem .65rem; opacity: 0; transition: opacity .2s ease;
+    background: linear-gradient(transparent, rgb(0 0 0 / .78)); color: #fff; font: 500 .8rem/1.3 var(--font-display);
+  }
+  .gallery-tile:hover .gallery-label, .gallery-tile:focus-visible .gallery-label { opacity: 1; }
+  .gallery-tile:hover img { transform: scale(1.04); }
+  .gallery-tile:focus-visible { outline: 2px solid var(--color-accent); outline-offset: -2px; }
+  @media (prefers-reduced-motion: reduce) { .gallery-tile img, .gallery-label { transition: none; } .gallery-tile:hover img { transform: none; } }
+
+  .lightbox { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgb(0 0 0 / .94); color: #fff; }
+  .lightbox[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+  .lightbox::backdrop { background: rgb(0 0 0 / .6); }
+  :global(html:has(.lightbox[open])) { overflow: hidden; }
+  .lightbox-bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .5rem clamp(.5rem, 2vw, 1.5rem); }
+  .lightbox-status, .lightbox-caption { margin: 0; font: 500 .8rem/1.3 var(--font-display); color: var(--color-fg-subtle); }
+  .lightbox-caption { text-align: center; }
+  /* One explicit cell: with an auto-sized row the image's max-height: 100% had
+     nothing to resolve against, and a 1920 px ad ran off a 900 px screen. */
+  .lightbox-stage { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; min-height: 0; padding-inline: clamp(.5rem, 2vw, 1.5rem); }
+  .lightbox-stage > :global(*) { grid-area: 1 / 1; }
+  .lightbox-stage :global(img) { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
+  .lightbox-error { margin: 0; color: var(--color-fg-subtle); }
+  .lightbox-button {
+    display: inline-grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--color-line-strong);
+    border-radius: 50%; background: transparent; color: #fff; cursor: pointer;
+  }
+  .lightbox-button:hover { border-color: #fff; }
+  .lightbox-button:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+  /* The svg belongs to Icon.astro, outside this component's style scope. */
+  .lightbox :global(.lightbox-back) { transform: scaleX(-1); }
+</style>

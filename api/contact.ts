@@ -14,14 +14,15 @@
  *   3. The portal id and form guid stop being published in the page source.
  *
  * ⚠ SWAPPING TO KLAVIYO IS A CHANGE TO THIS FILE ONLY. Gerald asked for
- * "HubSpot or Klaviyo" and HubSpot is what shipped: the contact form is a
- * five-field qualification form whose answers want to become a sales
- * conversation, which is a CRM job. Klaviyo is built around email marketing and
+ * "HubSpot or Klaviyo" and HubSpot is what shipped: the contact form starts
+ * a conversation, which is a CRM job. Klaviyo is built around email marketing and
  * ecommerce events. If that call is wrong, replace `submitToHubSpot` — nothing
  * else in the repository knows which vendor is behind this route.
  *
  * Vercel Web Standard signature — no `@vercel/node`, no config.
  */
+
+import { INQUIRY_TYPES } from '../src/content/contact-inquiry-types.js'
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 
@@ -64,12 +65,14 @@ function respond(wantsJson: boolean, ok: boolean, status: number, message?: stri
 }
 
 /** HubSpot's existing timeline field is a dropdown, not a free-text deadline.
- * Keep the optional deadline in the message instead of changing CRM properties.
+ * Keep optional deadline and inquiry details in the existing message property.
  * Older open forms may still send one of the original timeline options. */
-async function submitToHubSpot(cfg: Config, fields: FormData, pageUri: string): Promise<Response> {
+async function submitToHubSpot(cfg: Config, fields: FormData, pageUri: string, inquiryLabel?: string): Promise<Response> {
   const text = (name: string) => String(fields.get(name) ?? '').trim()
   const deadline = text('deadline')
-  const message = deadline ? `${text('message')}\n\nProject deadline: ${deadline}` : text('message')
+  let message = text('message')
+  if (deadline) message += `\n\nProject deadline: ${deadline}`
+  if (inquiryLabel) message += `\n\nInquiry type: ${inquiryLabel}`
   const contactFields = [
     { name: 'firstname', value: text('name') },
     { name: 'email', value: text('email') },
@@ -128,9 +131,15 @@ export async function POST(request: Request): Promise<Response> {
     return respond(wantsJson, false, 400, 'Check your email address, then try again.')
   }
 
+  const inquiryValues = form.getAll('inquiryType')
+  const inquiry = INQUIRY_TYPES.find(({ value }) => value === inquiryValues[0])
+  if (inquiryValues.length > 1 || (inquiryValues[0] && !inquiry)) {
+    return respond(wantsJson, false, 400, 'Choose a listed inquiry type or leave it blank.')
+  }
+
   let res: Response
   try {
-    res = await submitToHubSpot(cfg, form, request.headers.get('referer') ?? 'https://geraldjove.com/contact')
+    res = await submitToHubSpot(cfg, form, request.headers.get('referer') ?? 'https://geraldjove.com/contact', inquiry?.label)
   } catch (error) {
     console.error('[contact] hubspot unreachable', error)
     return respond(wantsJson, false, 502, 'Your message didn’t send. Please try again.')

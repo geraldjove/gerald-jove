@@ -1,0 +1,21 @@
+---
+/**
+ * The text of a work title, set so it breaks at the em dash rather than mid-phrase.
+ *
+ * "Mint Strips — Car Window Ad" used to wrap as "Mint Strips — Car / Window Ad".
+ * The part after " — " is an inline-block, so it moves to the next line as one
+ * unit and still wraps inside itself if it is wider than the column. The arrow
+ * for linked titles is tied to the last word with a no-break space.
+ */
+interface Props { title: string; arrow?: boolean }
+const { title, arrow = false } = Astro.props
+
+const cut = title.indexOf(' — ')
+const lead = cut < 0 ? '' : title.slice(0, cut)
+const tail = cut < 0 ? title : title.slice(cut + 3)
+---
+{lead && <>{lead}{' '}— </>}<span class="title-tail">{tail}{arrow && <span aria-hidden="true">{' '}↗</span>}</span>
+
+<style>
+  .title-tail { display: inline-block; }
+</style>

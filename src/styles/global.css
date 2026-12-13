@@ -1,38 +1,19 @@
-/* ---------------------------------------------------------------------------
-   geraldjove.com — design system
-
-   TWO LAYERS LIVE HERE, AND THEY ARE NOT THE SAME THING.
-
-   1. `--fx-*` / `text-fx-*` / `.fx-*` — the FIGMA layer. Every value is a
-      measured node value from Figma file 6Lgtxs8zSUzruc8zu8tY0T, converted
-      px / 16 → rem, with the node id in a comment. This is what the four
-      rebuilt pages, Nav and Footer are made of.
-   2. Everything else — the LEGACY layer that /thank-you and /404 still use.
-      Those routes are out of scope for the 1:1 rebuild, so every token name
-      they reference is kept. Values were re-pointed onto the new palette so
-      they still pass contrast; names did not change.
-      ⚠ /work and /work/<slug> were the main consumers of this layer and were
-      deleted on 2026-08-18. Much of what follows is now reachable only from two
-      small pages, so it is a pruning candidate — but check both of those pages
-      before removing any token, not just grep for the token name.
-
-   Palette and typefaces changed 2026-08-17 to the Figma's. The design won:
-   #161616 / #242424 / #00aaff, Poppins + Roboto Condensed. Contrast for every
-   pairing is measured in the comments below; the floor is 4.5:1.
-
-   ⚠ Which face goes where is an ENUMERATION, not a rule — see AGENTS.md. The
-   base rule below puts h1–h6 in --font-sans (Roboto Condensed) because that is
-   what carries almost every heading in the design. Poppins is opted into with
-   `font-display`, only on the 19 enumerated nodes.
-
-   Fonts are self-hosted; `font-src` is 'self' and the CSP forbids the Google
-   hosts. Poppins has no variable build, so only the two static weights the
-   design uses are imported. No italic face is loaded — see AGENTS.md.
---------------------------------------------------------------------------- */
-@import '@fontsource/poppins/latin-500.css';
-@import '@fontsource/poppins/latin-700.css';
-@import '@fontsource-variable/roboto-condensed/wght.css';
+/* Self-hosted Latin faces, licenses alongside them in public/fonts. The older
+   --fx-* values below are retained for legacy components, not the studio shell. */
 @import 'tailwindcss';
+
+@font-face {
+  font-family: 'Saira Semi Condensed'; font-style: normal; font-weight: 400; font-display: swap;
+  src: url('/fonts/saira-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Saira Semi Condensed'; font-style: normal; font-weight: 700; font-display: swap;
+  src: url('/fonts/saira-700.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Rubik'; font-style: normal; font-weight: 300 900; font-display: swap;
+  src: url('/fonts/rubik-variable.woff2') format('woff2');
+}
 
 @theme {
   /* --- Colour -------------------------------------------------------------
@@ -77,15 +58,29 @@
      text here at all. If a label ever lands on this disc, it needs ink. */
   --color-portrait-disc: #d9d9d9;
 
-  --studio-ink: #101214;
-  --studio-panel: #191c20;
-  --studio-inset: #23282d;
-  --studio-paper: #f4f6f8;
-  --studio-silver: #c6ccd2;
-  --studio-soft: #a6afb8;
-  --studio-line: #3b434b;
-  --studio-wire: #617384;
-  --studio-mono: ui-monospace, Consolas, monospace;
+  /* Portfolio surfaces. Keep the signature canvas black through the page edge. */
+  --studio-ink: #000;
+  --studio-panel: #0d0f13;
+  --studio-inset: #191c23;
+  --studio-paper: #f8faff;
+  --studio-silver: #bec5d2;
+  --studio-soft: #a3acbc;
+  --studio-line: #30343d;
+  --studio-wire: #697080;
+  --studio-mono: var(--font-sans);
+  --glass: rgb(12 15 22 / .54);
+  --glass-line: rgb(245 249 255 / .46);
+  --label: 550 clamp(.68rem, .7vw + .14rem, .79rem)/1.45 var(--font-sans);
+  --mark-size: clamp(.72rem, 1vw, .98rem);
+  --caption: clamp(.82rem, .91vw, 1rem);
+  --pitch: clamp(1.05rem, 1.37vw, 1.48rem);
+  --stage-title: clamp(2.7rem, 6.5vw, 7.5rem);
+  --page-title: clamp(2.55rem, 5vw, 5.5rem);
+  --section-title: clamp(2.15rem, 3.8vw, 4.5rem);
+  --nav-edge: clamp(1.15rem, 3.55vw, 4.5rem);
+  --nav-pad: clamp(1rem, 2.6vw, 3.25rem);
+  --nav-height: calc(44px + 2 * var(--nav-pad));
+  --square: clamp(2.875rem, 3.9vw, 4rem);
   --studio-cover-size: clamp(2.2rem, 6.55vw, 6.35rem);
   --studio-gutter: clamp(1rem, 3.5vw, 3.75rem);
   --color-accent: #00aaff; /* Figma, sampled — NOT the old #009efa */
@@ -100,8 +95,8 @@
      ⚠ The names read backwards against their content, and that is deliberate
      and long-standing: --font-display is the accent/UI face (Poppins) and
      --font-sans is the workhorse (Roboto Condensed). */
-  --font-display: 'Poppins', ui-sans-serif, system-ui, sans-serif;
-  --font-sans: 'Roboto Condensed Variable', 'Roboto Condensed', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Saira Semi Condensed', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Rubik', ui-sans-serif, system-ui, sans-serif;
 
   /* --- Figma type scale ---------------------------------------------------
      One token per distinct font-size in the design, NAMED BY ITS FIGMA PIXEL
@@ -837,18 +832,19 @@
   .skip-link {
     position: absolute;
     left: 0.75rem;
-    top: -4rem;
+    top: 0;
+    transform: translateY(-110%);
     z-index: 100;
     background: var(--color-accent);
     color: var(--color-accent-ink);
     padding: 0.7rem 1.1rem;
     border-radius: 0 0 0.5rem 0.5rem;
     font-weight: 700;
-    transition: top var(--motion-base) var(--ease-out-soft);
+    transition: transform var(--motion-base) var(--ease-out-soft);
   }
 
   .skip-link:focus {
-    top: 0;
+    transform: none;
   }
 
   /* --- Reveal -------------------------------------------------------------

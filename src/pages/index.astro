@@ -1,67 +1,164 @@
 ---
 import { Image } from 'astro:assets'
-import heroPortrait from '@/assets/img/home-hero-portrait.png'
+import signature from '@/assets/identity/gerald-jove-signature.png'
 import closeup from '@/assets/img/gerald-jove-closeup.png'
 import BaseLayout from '@/layouts/BaseLayout.astro'
 import PortfolioReel from '@/components/PortfolioReel.astro'
+import WorkRows from '@/components/WorkRows.astro'
+import FeaturedProjects from '@/components/FeaturedProjects.astro'
+import CarouselWorkflow from '@/components/CarouselWorkflow.astro'
 import { reel } from '@/content/work-artwork'
-import PortfolioWorkGrid from '@/components/PortfolioWorkGrid.astro'
-import { HOME_PAGE as copy, PORTFOLIO_LINKS, PROFILE } from '@/content/portfolio'
-import { projects } from '@/content/selected-projects'
+import { CAROUSEL_STUDY as study, HOME_PAGE as copy, PORTFOLIO_LINKS as links, PROFILE } from '@/content/portfolio'
+import { homeRows } from '@/content/selected-projects'
 import { WORK_CTA } from '@/content/creative-work'
+import { SOCIAL_LINKS } from '@/content/site'
 ---
-
 <BaseLayout title={copy.metaTitle} description={copy.description}>
+  <div class="hero-frame">
+    <section class="opening" aria-labelledby="home-title">
+      <h1 id="home-title">
+        <Image src={signature} alt={PROFILE.name} widths={[640, 960, 1280, 1672]} sizes="(min-width: 58rem) 70vw, 100vw"
+          format="webp" quality={91} loading="eager" fetchpriority="high" />
+      </h1>
+      <div class="intro">
+        <p class="role">{PROFILE.role}</p>
+        <p class="pitch">{copy.lede}</p>
+        <p class="availability">{copy.availability}</p>
+        <div class="pf-actions">
+          <a class="pf-button" href={WORK_CTA.href}>{copy.allProjects}</a>
+          <a class="pf-link" href={links.cv.href} download>{links.cv.label}<span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+      <a class="jump" href="#work">{copy.workJump}<span aria-hidden="true">↓</span></a>
+      {reel && <a class="reel-jump" href="#reel"><span aria-hidden="true">▷</span>{copy.reelJump}</a>}
+    </section>
+  </div>
+
+  <FeaturedProjects />
   <div class="pf-shell">
-    <section class="feature-cover" aria-labelledby="home-title">
-      <div class="feature-copy">
-        <h1 id="home-title" class="pf-title">{copy.headline}</h1>
-        <p class="artist-role">{PROFILE.role}</p>
-        <p class="pf-lede">{copy.offer}</p>
-        <div class="pf-actions"><a class="pf-button" href={WORK_CTA.href}>{WORK_CTA.label} <span aria-hidden="true">↗</span></a><a class="pf-link" href={PORTFOLIO_LINKS.contact.href}>{PORTFOLIO_LINKS.contact.label}</a></div>
-      </div>
-      <div class="artist-portrait"><Image src={heroPortrait} alt={PROFILE.name} widths={[360,600,900,1200]}
-        sizes="(min-width:80rem) 500px, (min-width:48rem) 38vw, 310px" format="webp" quality={88} loading="eager" fetchpriority="high" /></div>
-    </section>
-
-    <section id="work" class="pf-section" aria-labelledby="home-work-title">
+    <section class="pf-section more" aria-labelledby="home-more">
       <header class="pf-section-heading">
-        <div>
-          <p class="pf-eyebrow">{copy.workEyebrow}</p>
-          <h2 id="home-work-title" class="pf-heading">{copy.workTitle}</h2>
-        </div>
-        <p class="pf-section-intro">{copy.workIntro}</p>
-      </header>
-      <PortfolioWorkGrid projects={projects.slice(0,2)} />
-      <div class="pf-actions pf-actions--after">
+        <h2 id="home-more" class="pf-heading">{copy.moreWork}</h2>
         <a class="pf-link" href={WORK_CTA.href}>{copy.workLink}<span aria-hidden="true">↗</span></a>
-      </div>
+      </header>
+      <WorkRows rows={homeRows} />
     </section>
 
-    {reel && <section id="reel" class="pf-section pf-reel" aria-labelledby="home-reel-title">
-      <header class="pf-section-heading">
-        <div>
-          <p class="pf-eyebrow">{copy.reelEyebrow}</p>
-          <h2 id="home-reel-title" class="pf-heading">{copy.reelTitle}</h2>
-        </div>
+    {reel && <section id="reel" class="pf-section media-split" aria-labelledby="home-reel-title">
+      <div>
+        <h2 id="home-reel-title" class="pf-heading">{copy.reelTitle}</h2>
         <p class="pf-section-intro">{copy.selectedReelIntro}</p>
-      </header>
+      </div>
       <PortfolioReel asset={reel} showGuide={false} />
     </section>}
 
-    <section class="pf-section home-bio" aria-labelledby="home-about-title">
-      <Image src={closeup} alt={PROFILE.name} quality={90} widths={[160,240,400]} sizes="(min-width:48rem) 200px, 112px" format="webp" loading="lazy" />
-      <div><p class="pf-eyebrow">{copy.aboutEyebrow}</p><h2 id="home-about-title" class="pf-heading">{copy.aboutTitle}</h2><p class="pf-section-intro">{copy.aboutIntro}</p>
-      <a class="pf-link" href={PORTFOLIO_LINKS.about.href}>{PORTFOLIO_LINKS.about.label} <span aria-hidden="true">↗</span></a></div>
+    <section class="pf-section approach" aria-labelledby="approach-title">
+      <p class="pf-eyebrow">{copy.approach}</p>
+      <h2 id="approach-title" class="pf-heading">{copy.approachTitle}</h2>
+      <div>
+        <p class="pf-section-intro">{copy.approachText}</p>
+        <a class="pf-link" href="/about#capabilities">{copy.approachLink}<span aria-hidden="true">↗</span></a>
+      </div>
     </section>
 
-    <section class="pf-section pf-contact-strip" aria-labelledby="home-contact-title">
+    <section id="tools" class="pf-section media-split media-split--even" aria-labelledby="home-tools-title">
       <div>
-        <p class="pf-eyebrow">{copy.contactEyebrow}</p>
-        <h2 id="home-contact-title" class="pf-heading">{copy.contactTitle}</h2>
-        <p class="pf-section-intro">{copy.contactIntro}</p>
+        <h2 id="home-tools-title" class="pf-heading">{copy.toolsTitle}</h2>
+        <p class="pf-section-intro">{copy.toolsIntro}</p>
+        {/* The diagram beside this text carries the tool's name. */}
+        <p class="pf-section-intro home-tool-problem">{study.problem}</p>
+        <div class="pf-actions">
+          <a class="pf-link" href={study.href}>{study.label}<span aria-hidden="true">↗</span></a>
+          <a class="pf-link" href="/about#creative-technology">{copy.toolsCaseStudyLabel}</a>
+        </div>
       </div>
-      <a class="pf-button" href={PORTFOLIO_LINKS.contact.href}>{PORTFOLIO_LINKS.contact.label}<span aria-hidden="true">↗</span></a>
+      <CarouselWorkflow />
+    </section>
+
+    <section class="pf-section home-closing" aria-labelledby="home-closing-title">
+      <Image src={closeup} alt={PROFILE.name} quality={90} widths={[160, 320, 480]} sizes="(min-width: 48rem) 10rem, 7rem" format="webp" loading="lazy" />
+      <div>
+        <h2 id="home-closing-title" class="pf-heading">{copy.closingTitle}</h2>
+        <p class="pf-section-intro">{copy.aboutIntro}</p>
+        <p class="pf-meta">{PROFILE.location}</p>
+      </div>
+      <ul class="home-closing__links">
+        <li><a class="pf-button" href={links.contact.href}>{links.contact.label}</a></li>
+        <li><a class="pf-link" href={links.cv.href}>{links.cv.label} <span aria-hidden="true">↓</span></a></li>
+        <li><a class="pf-link" href={SOCIAL_LINKS.linkedin.href} rel="me noopener">{SOCIAL_LINKS.linkedin.label}<span aria-hidden="true">↗</span></a></li>
+        <li><a class="pf-link" href={links.about.href}>{links.about.label}<span aria-hidden="true">↗</span></a></li>
+      </ul>
     </section>
   </div>
 </BaseLayout>
+<style>
+  /* Query the space available in text units: enlarging the type stacks the
+     opening before the copy can cross into the lettering. */
+  .hero-frame { container: hero / inline-size; }
+  .opening {
+    position: relative; display: grid; align-items: center; isolation: isolate;
+    min-height: calc(100svh - var(--nav-height)); overflow-x: clip;
+    grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: center;
+    row-gap: clamp(1.25rem,4vh,2.5rem); padding: 2rem var(--nav-edge);
+  }
+  .opening h1, .intro { grid-column: 1/-1; }
+  .opening h1 { width: min(100vw, 42rem); justify-self: center; }
+  .opening h1 img { display: block; width: 100%; height: auto; transform: rotate(-6deg); }
+  .intro { max-width: 31rem; margin: 1.5rem auto 0; }
+  .role, .pitch { font: 700 var(--pitch)/1.38 var(--font-display); text-transform: uppercase; letter-spacing: .012em; }
+  .pitch { font-weight: 400; color: var(--studio-silver); margin-top: .55rem; }
+  .availability { color: var(--studio-silver); font-size: var(--caption); margin-top: 1rem; }
+  .intro .pf-actions { margin-top: 1.4rem; }
+  .jump, .reel-jump { display: inline-flex; align-items: center; gap: .8rem; width: fit-content;
+    text-transform: uppercase; letter-spacing: .2em; font: var(--label); min-height: 44px; text-decoration: none; }
+  .jump span { font-size: var(--text-fx-18); }
+  .reel-jump span { display: grid; place-items: center; width: 2.5rem; height: 2.5rem;
+    border: 1px solid var(--glass-line); border-radius: 50%; padding-left: .18em; font-size: var(--text-fx-16); }
+  .jump:hover, .reel-jump:hover { color: var(--color-accent); }
+  .more header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; }
+  .approach { display: grid; gap: 1.5rem 5vw; }
+  .approach .pf-eyebrow { grid-column: 1/-1; }
+  .approach .pf-link { margin-top: 1rem; }
+  .home-tool-problem { margin-top: 1rem; }
+  #tools .pf-actions { margin-top: 1rem; }
+  .home-closing { display: grid; gap: 1.5rem; align-items: center; }
+  .home-closing img { display: block; width: 7rem; height: auto; }
+  .home-closing .pf-section-intro { margin-block: .75rem .35rem; }
+  .home-closing__links { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.5rem; padding: 0; list-style: none; }
+  @media (min-width: 48rem) {
+    .approach { grid-template-columns: 1.25fr 1fr; align-items: end; }
+    .home-closing { grid-template-columns: 10rem minmax(0, 1fr) auto; gap: 3rem; }
+    .home-closing img { width: 10rem; }
+    .home-closing__links { flex-direction: column; align-items: flex-start; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .opening h1 img { animation: signature-in 1.05s cubic-bezier(.22,.8,.22,1) both; }
+    @keyframes signature-in { from { opacity: .35; transform: translate(-1.75%, 2%) rotate(-8deg) scale(.975); } }
+  }
+  .jump { justify-self: end; grid-column: 2; grid-row: 3; }
+  .reel-jump { grid-column: 1; grid-row: 3; }
+  .intro .pf-actions { gap: .65rem; justify-content: space-between; }
+  @container hero (max-width: 24rem) {
+    .opening { row-gap: 1rem; padding-block: 1rem; }
+    .intro { margin-top: 1rem; }
+    .jump, .reel-jump { letter-spacing: .08em; gap: .35rem; }
+    .intro .pf-actions { flex-direction: column; align-items: stretch; }
+  }
+  @container hero (max-width: 19rem) {
+    .opening { display: flex; flex-direction: column; align-items: flex-start; }
+    .opening h1 { align-self: center; }
+  }
+  @container hero (min-width: 58rem) {
+    .opening { display: flex; justify-content: end; align-items: end;
+      min-height: max(31rem, calc(100svh - var(--nav-height))); padding-block: 0 clamp(2.75rem,6vh,5rem); }
+    .opening h1 { position: absolute; z-index: -1; top: 43%; left: 1.25%; width: min(59vw, 108svh);
+      max-width: none; transform: translateY(-51%); }
+    .intro { margin: 0 4vw 3.5vh 0; width: min(31vw, 28rem); }
+    .intro .pf-actions { gap: .5rem 1.4rem; justify-content: flex-start; }
+    .jump, .reel-jump { position: absolute; bottom: 5vh; left: var(--nav-edge); }
+    .reel-jump { left: calc(var(--nav-edge) + 13rem); }
+  }
+  @container hero (min-width: 76rem) {
+    .opening h1 { width: min(70vw, 111svh, 104rem); }
+  }
+</style>

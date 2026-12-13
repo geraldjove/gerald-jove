@@ -1,0 +1,54 @@
+---
+/**
+ * Album cards for Work → Gallery: a square cover, the album title and its image
+ * count. Used on the album index and, for the other albums, under each album.
+ * The cover is decorative (alt=""): the title names the album. `compact` fits the
+ * four other albums under an album on one row from 52rem, and two per row below.
+ */
+import { Image } from 'astro:assets'
+import { GALLERY_PAGE as copy } from '@/content/portfolio'
+import type { GalleryAlbum } from '@/content/gallery'
+
+interface Props { albums: readonly GalleryAlbum[]; titleTag?: 'h2' | 'h3'; eager?: boolean; compact?: boolean }
+const { albums, titleTag: Title = 'h2', eager = false, compact = false } = Astro.props
+
+/* Card widths inside the 80rem studio shell, rounded UP from measured widths so the
+   srcset is never too small: 2 columns on phones, then 3 (or 4 when compact). */
+const SIZES = compact
+  ? '(min-width: 80rem) 19.5rem, (min-width: 52rem) calc(24vw - 1rem), calc(50vw - 1.75rem)'
+  : '(min-width: 80rem) 26rem, (min-width: 40rem) calc(32vw - 1rem), calc(50vw - 1.75rem)'
+const COVER_WIDTHS = [320, 480, 640, 832]
+const countLabel = (album: GalleryAlbum) => copy.albumCount.replace('{count}', String(album.images.length))
+---
+<ul class:list={['album-grid', { compact }]} role="list">
+  {albums.map(album => (
+    <li class="album-item">
+      <a class="album-card" href={album.href}>
+        <span class="album-cover">
+          <Image src={album.cover.source} alt="" widths={COVER_WIDTHS.filter(width => width <= album.cover.source.width)}
+            sizes={SIZES} format="webp" loading={eager ? 'eager' : 'lazy'} decoding="async"
+            style={`object-position: 50% ${album.cover.focus}%`} />
+        </span>
+        <Title class="album-title">{album.title}</Title>
+        <span class="album-count">{countLabel(album)}</span>
+      </a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  /* Flex, not grid, so a short last row centres instead of hugging the left edge. */
+  .album-grid { --album-gap: clamp(1rem, 2vw, 1.25rem); list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--album-gap); }
+  .album-item { flex: 0 1 calc((100% - var(--album-gap)) / 2); min-width: 0; }
+  @media (min-width: 40rem) { .album-grid:not(.compact) .album-item { flex-basis: calc((100% - 2 * var(--album-gap)) / 3); } }
+  @media (min-width: 52rem) { .compact .album-item { flex-basis: calc((100% - 3 * var(--album-gap)) / 4); } }
+  .album-card { display: block; color: inherit; text-decoration: none; }
+  .album-cover { display: block; aspect-ratio: 1; overflow: hidden; background: var(--color-inset); }
+  .album-cover img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
+  .album-title { margin: .75rem 0 .15rem; font: 600 clamp(1rem, .95rem + .3vw, 1.2rem)/1.25 var(--font-display); color: var(--color-fg); }
+  .album-count { color: var(--color-fg-subtle); font: 500 .8rem/1.3 var(--font-display); }
+  .album-card:hover img { transform: scale(1.04); }
+  .album-card:hover .album-title { text-decoration: underline; text-decoration-color: var(--color-accent); }
+  .album-card:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }
+  @media (prefers-reduced-motion: reduce) { .album-cover img { transition: none; } .album-card:hover img { transform: none; } }
+</style>
