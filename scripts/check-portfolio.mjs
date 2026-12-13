@@ -19,7 +19,10 @@ const pages = new Map(await Promise.all(htmlFiles.map(async file => [file, await
 // Astro preview doesn't apply Vercel rules. Protect the intended config locally;
 // actual edge status, path and query preservation must be rechecked after release.
 const { redirects } = JSON.parse(await readFile(path.join(root, 'vercel.json'), 'utf8'))
-assert.deepEqual(redirects[0], { source: '/:path*', has: [{ type: 'host', value: 'www.geraldjove.com' }], destination: 'https://geraldjove.com/:path*', permanent: true })
+// The production wildcard redirected deep links but returned 200 at the bare www origin.
+const wwwOnly = [{ type: 'host', value: 'www.geraldjove.com' }]
+assert.deepEqual(redirects[0], { source: '/', has: wwwOnly, destination: 'https://geraldjove.com/', permanent: true })
+assert.deepEqual(redirects[1], { source: '/:path*', has: wwwOnly, destination: 'https://geraldjove.com/:path*', permanent: true })
 assert.ok(redirects.some(rule => rule.source === '/works' && rule.destination === '/services' && rule.permanent))
 const approvedFiles = new Set(['/logo.png'])
 // The public CV (Gerald's decision, 2026-12-10) is the only PDF the site may link.
