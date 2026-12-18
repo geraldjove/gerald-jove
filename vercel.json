@@ -18,6 +18,51 @@
       "source": "/works",
       "destination": "/services",
       "permanent": true
+    },
+    {
+      "source": "/creative-work/projects/two-flavors-two-moods",
+      "destination": "/creative-work",
+      "permanent": false
+    },
+    {
+      "source": "/creative-work/projects/the-product-lineup",
+      "destination": "/creative-work",
+      "permanent": false
+    },
+    {
+      "source": "/creative-work/projects/inside-and-out",
+      "destination": "/creative-work",
+      "permanent": false
+    },
+    {
+      "source": "/creative-work/projects/same-characters-different-worlds",
+      "destination": "/creative-work",
+      "permanent": false
+    },
+    {
+      "source": "/creative-work/gallery/beverages",
+      "destination": "/creative-work/gallery",
+      "permanent": false
+    },
+    {
+      "source": "/creative-work/gallery/supplements-and-snacks",
+      "destination": "/creative-work/gallery",
+      "permanent": false
+    },
+    {
+      "source": "/creative-work/gallery/energy-strips-and-pouches",
+      "destination": "/creative-work/gallery",
+      "permanent": false
+    },
+    {
+      "source": "/creative-work/gallery/gummy-mascots",
+      "destination": "/creative-work/gallery",
+      "permanent": false
+    },
+    {
+      "source": "/creative-work/gallery/vape-pens",
+      "destination": "/creative-work/gallery",
+      "permanent": false
     }
   ],
   "headers": [

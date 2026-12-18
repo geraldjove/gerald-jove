@@ -3,6 +3,7 @@ import { readdir, readFile, stat } from 'node:fs/promises'
 import path from 'node:path'
 
 // Run after `npm run build`. These checks do not contact any external service.
+// 2026-12-18: Work shows Vicion Multimedia Production studies, not agency work.
 const root = process.cwd()
 const dist = path.join(root, 'dist')
 async function files(directory) {
@@ -13,31 +14,46 @@ async function files(directory) {
   }))
   return nested.flat()
 }
+const BRANDS = ['golden-coop', 'wingtill', 'cozy-bowl', 'palmlull', 'fizzwren']
+const MOCKUP_BRANDS = ['golden-coop', 'wingtill', 'cozy-bowl', 'palmlull']
+const FILMS = ['golden-coop', 'wingtill']
 const htmlFiles = (await files(dist)).filter(file => file.endsWith('.html'))
-assert.equal(htmlFiles.length, 20, 'Expected all 20 portfolio and utility pages')
+// Home, About, Contact, Capabilities, thank-you, 404, Work, 3 withdrawn notices, 5 projects, Gallery, 5 albums.
+assert.equal(htmlFiles.length, 21, 'Expected all 21 portfolio and utility pages')
 const pages = new Map(await Promise.all(htmlFiles.map(async file => [file, await readFile(file, 'utf8')])))
 // Astro preview doesn't apply Vercel rules. Protect the intended config locally;
 // actual edge status, path and query preservation must be rechecked after release.
 const { redirects } = JSON.parse(await readFile(path.join(root, 'vercel.json'), 'utf8'))
-// The production wildcard redirected deep links but returned 200 at the bare www origin.
 const wwwOnly = [{ type: 'host', value: 'www.geraldjove.com' }]
 assert.deepEqual(redirects[0], { source: '/', has: wwwOnly, destination: 'https://geraldjove.com/', permanent: true })
 assert.deepEqual(redirects[1], { source: '/:path*', has: wwwOnly, destination: 'https://geraldjove.com/:path*', permanent: true })
 assert.ok(redirects.some(rule => rule.source === '/works' && rule.destination === '/services' && rule.permanent))
+// The withdrawn agency case studies and albums send old links to their Work views.
+const retiredProjects = ['two-flavors-two-moods', 'the-product-lineup', 'inside-and-out', 'same-characters-different-worlds']
+const retiredAlbums = ['beverages', 'supplements-and-snacks', 'energy-strips-and-pouches', 'gummy-mascots', 'vape-pens']
+for (const slug of retiredProjects) assert.ok(redirects.some(rule => rule.source === `/creative-work/projects/${slug}` && rule.destination === '/creative-work'), `Redirect for retired project ${slug}`)
+for (const slug of retiredAlbums) assert.ok(redirects.some(rule => rule.source === `/creative-work/gallery/${slug}` && rule.destination === '/creative-work/gallery'), `Redirect for retired album ${slug}`)
+
 const approvedFiles = new Set(['/logo.png'])
 // The public CV (Gerald's decision, 2026-12-10) is the only PDF the site may link.
-// It is built from the private master résumé with phone and email removed.
 const PUBLIC_CV = '/gerald-jove-cv.pdf'
-const projectSlugs = ['two-flavors-two-moods','the-product-lineup','inside-and-out','same-characters-different-worlds']
-const framesPerProject = { 'two-flavors-two-moods': 2, 'the-product-lineup': 1, 'inside-and-out': 3, 'same-characters-different-worlds': 4 }
+const brand = `(?:${BRANDS.join('|')})`
+const adName = new RegExp(`^${brand}-ad-(?:0[1-9]|10)$`)
+const workName = new RegExp(`^(?:(?:${MOCKUP_BRANDS.join('|')})-mockup-[1-4]|(?:golden-coop|wingtill|palmlull)-site-(?:desktop|mobile)|fizzwren-(?:render|wire|ad-wide))$`)
+const filmName = new RegExp(`^(?:${FILMS.join('|')})-film(?:-poster|\\.en)?$`)
+const framesPerProject = { 'golden-coop': 8, wingtill: 8, 'cozy-bowl': 6, palmlull: 8, fizzwren: 5 }
+const adsPerAlbum = { 'golden-coop': 10, wingtill: 10, 'cozy-bowl': 10, palmlull: 10, fizzwren: 7 }
 const enlargementNames = html => Array.from(html.matchAll(/<a\b[^>]*class="art-link"[^>]*href="([^"]+)"/g), match => path.basename(match[1]).split('.')[0])
-const approvedStill = /^(?:work-(?:campaign-creative|product-cgi|character-design)-[12]-[12]|work-packaging-materials-(?:1-[12]|2-1))$/
-const seenStills = new Set()
-// Work → Gallery (Gerald's request, 2026-12-10): neutral names only, never source filenames.
-const galleryStill = /^gallery-\d{2}$/
-const GALLERY_COUNT = 39
+const seenWork = new Set()
+const seenAds = new Set()
+const GALLERY_COUNT = 47
 const ALBUM_COUNT = 5
-const seenGallery = new Set()
+// Nothing from the agency set may survive in any rendered page.
+const retired = /work-(?:campaign-creative|product-cgi|packaging-materials|character-design)|gallery-\d{2}\b|selected-motion|home-proof-product-cutaway|two-flavors-two-moods|the-product-lineup|inside-and-out|same-characters-different-worlds/
+// Gerald's studio created these brands: say so, so employers never read them as client work.
+const DISCLOSURE = 'These are self-initiated studies from my studio.'
+// Gerald's decision, 2026-12-18: no AI wording about the work itself on Home, Work, projects or Gallery.
+const aiWording = /AI[- ]assisted imagery|AI[- ]generated|computer[- ]generated|image generation/i
 let checks = 0
 function check(condition, label) { assert.ok(condition, label); checks++ }
 function routeFile(url) {
@@ -47,22 +63,24 @@ for (const [file, html] of pages) {
   const relative = path.relative(dist, file)
   check((html.match(/<h1(?:\s|>)/g) ?? []).length === 1, `${relative}: one h1`)
   check(!/<script\b(?![^>]*\bsrc=)[^>]*>/i.test(html), `${relative}: no inline scripts`)
-  for (const [, kind, tag] of html.matchAll(/<(img|video|source|iframe)\b([^>]*)>/gi)) {
+  check(!retired.test(html), `${relative}: no retired agency media or routes`)
+  for (const [, kind, tag] of html.matchAll(/<(img|video|source|iframe|track)\b([^>]*)>/gi)) {
     check(kind !== 'iframe', `${relative}: no external embeds`)
     const attr = key => tag.match(new RegExp(`\\s${key}="([^"]+)"`))?.[1]
     // Decorative images may have an empty alt; Astro writes alt="" as a bare alt.
     if (kind === 'img') check(Boolean(attr('alt') || /\salt(?:="")?(?=[\s>\/])/.test(tag)) && Boolean(attr('width') && attr('height')), `${relative}: image dimensions and alt`)
     // The poster can load immediately; keep the video opt-in.
-    if (kind === 'video') check(/\bcontrols\b/.test(tag) && !/\bautoplay\b/.test(tag) && attr('poster') && attr('preload') === 'none', `${relative}: user-controlled video with a poster, nothing preloaded`)
-    const urls = [attr('src'),attr('poster'), ...(attr('srcset') ?? '').split(',').map(e => e.trim().split(/\s+/)[0])].filter(Boolean)
+    if (kind === 'video') check(/\bcontrols\b/.test(tag) && !/\bautoplay\b/.test(tag) && attr('poster') && attr('preload') === 'none' && attr('aria-label') && attr('aria-describedby'), `${relative}: user-controlled, labelled and described video with a poster, nothing preloaded`)
+    if (kind === 'track') check(attr('kind') === 'captions' && attr('srclang') === 'en', `${relative}: English captions track`)
+    const urls = [attr('src'), attr('poster'), ...(attr('srcset') ?? '').split(',').map(e => e.trim().split(/\s+/)[0])].filter(Boolean)
     for (const url of urls) {
-      const name = path.basename(url).split('.')[0]
+      const name = path.basename(url).split('.')[0] + (url.includes('.en.') ? '.en' : '')
       const signature = relative === 'index.html' && name === 'gerald-jove-signature'
-      const ok = signature || approvedStill.test(name) || galleryStill.test(name) || ['gerald-jove-closeup','selected-motion-poster','selected-motion'].includes(name)
-      check(ok && url.startsWith('/_astro/') && /\.(webp|mp4)$/.test(url), `${relative}: approved optimized media only: ${url}`)
-      check((await stat(path.join(dist,url.slice(1))).catch(() => null))?.isFile(), `${relative}: media exists`)
-      if (approvedStill.test(name)) seenStills.add(name)
-      if (galleryStill.test(name)) { seenGallery.add(name); check(relative.startsWith(path.join('creative-work','gallery') + path.sep), `${relative}: gallery images stay in the gallery`) }
+      const ok = signature || name === 'gerald-jove-closeup' || adName.test(name) || workName.test(name) || filmName.test(name)
+      check(ok && url.startsWith('/_astro/') && /\.(webp|mp4|vtt)$/.test(url), `${relative}: approved optimized media only: ${url}`)
+      check((await stat(path.join(dist, url.slice(1))).catch(() => null))?.isFile(), `${relative}: media exists`)
+      if (workName.test(name)) seenWork.add(name)
+      if (adName.test(name)) seenAds.add(name)
       approvedFiles.add(url)
     }
   }
@@ -95,63 +113,74 @@ for (const [file, html] of pages) {
     }
   }
 }
+const page = route => pages.get(path.join(dist, route, 'index.html')) ?? ''
 const home = pages.get(path.join(dist, 'index.html')) ?? ''
-const work = pages.get(path.join(dist, 'creative-work/index.html')) ?? ''
-check(seenStills.size === 15, 'All 15 separately cleared stills are in use')
+const work = page('creative-work')
+const describedBy = (html, film) => html.includes(`aria-describedby="${film}-film-description"`) && html.includes(`id="${film}-film-description"`)
 // The signature is the loading priority, not the first project below the fold.
 check(/<h1\b[^>]*>\s*<img\b(?=[^>]*gerald-jove-signature)(?=[^>]*alt="Gerald Jove")(?=[^>]*fetchpriority="high")[^>]*>/.test(home), 'Home: priority signature with public name')
 check(home.includes('3D Artist &amp; Creative Technologist') && home.includes('Open to remote full-time roles from January 2027.'), 'Home role and approved availability line')
-check((home.match(/data-feature="/g) ?? []).length === 3 && (home.match(/class="work-card"/g) ?? []).length === 3, 'Three project features and three additional studies')
-check(home.includes('data-feature="product-cgi"') && /<img\b(?=[^>]*work-product-cgi-1-1)[^>]*>/.test(home), 'Product still on the first project stage')
+check((home.match(/data-feature="/g) ?? []).length === 5 && (home.match(/class="grid-card"/g) ?? []).length === 3 && !/class="work-card"/.test(home), 'Five brand features and an even row of three websites')
+check(home.includes('data-feature="golden-coop"') && /<img\b(?=[^>]*golden-coop-mockup-4)[^>]*>/.test(home), 'Golden Coop counter on the first project stage')
 for (const step of ['-1', '1']) check(home.includes(`data-step="${step}"`), `Manual project step ${step}`)
-for (const href of ['/creative-work/projects/two-flavors-two-moods','/creative-work/projects/the-product-lineup','/creative-work/projects/inside-and-out','/creative-work#coffee-pouches','/creative-work#mint-strips','/creative-work#snack-bar']) check(home.includes(`href="${href}"`), `Home features ${href}`)
-// Decision G2 is open: the character work stays on Work but is not promoted on Home.
-check(!home.includes('work-character-design') && !home.includes('same-characters-different-worlds'), 'Home: no character work')
-check((home.match(/selected-motion-poster/g) ?? []).length === 1, 'Home shows the reel poster once')
+for (const href of [...BRANDS.map(id => `/creative-work/projects/${id}`), '/creative-work#golden-coop-site', '/creative-work#wingtill-site', '/creative-work#palmlull-site']) check(home.includes(`href="${href}"`), `Home features ${href}`)
+check((home.match(/golden-coop-film-poster/g) ?? []).length === 1 && describedBy(home, 'golden-coop'), 'Home shows the Golden Coop film once, described for screen readers')
 check([home, work, ...Array.from(pages.entries()).filter(([file]) => file.includes(`${path.sep}projects${path.sep}`)).map(([, html]) => html)]
   .every(html => !/class="(?:project-mount|project-card)"/.test(html)), 'No fixed 16:9 work mounts (they letterboxed every image)')
-check([home,work].every(html => !html.includes('Read a scene guide') && html.includes('aria-describedby="reel-description"') && html.includes('id="reel-description"')), 'Both reels keep accessible descriptions without a visible scene guide')
-check((home.match(/href="\/creative-work\/projects\/the-product-lineup"/g) ?? []).length === 1, 'Product Lineup appears once on Home')
-for (const html of [home,pages.get(path.join(dist,'about/index.html')) ?? '']) check(/<img\b(?=[^>]*gerald-jove-closeup)(?=[^>]*alt="Gerald Jove")[^>]*>/.test(html), 'Both About sections use the supplied close-up')
+check([home, work].every(html => !html.includes('Read a scene guide')), 'No visible scene guide')
+check(FILMS.every(film => describedBy(work, film)) && (work.match(/<video\b/g) ?? []).length === 2, 'Work shows both films, each described')
+for (const html of [home, page('about')]) check(/<img\b(?=[^>]*gerald-jove-closeup)(?=[^>]*alt="Gerald Jove")[^>]*>/.test(html), 'Both About sections use the supplied close-up')
 check(!home.includes('class="cover-index"'), 'Home: no page index')
-check([home,work].every(html => /<video\b/.test(html)), 'Home and Work both embed the selected reel')
-for (const id of ['campaign-creative', 'product-cgi', 'packaging-materials', 'character-design','motion']) check(work.includes(`id="${id}"`), `Work: deep link ${id}`)
-const enlargedStills = enlargementNames(work)
-check(enlargedStills.length === 5, 'Five additional stills open from the Work index')
-for (const slug of projectSlugs) {
+for (const id of [...BRANDS, 'motion', 'golden-coop-site', 'wingtill-site', 'palmlull-site']) check(work.includes(`id="${id}"`), `Work: deep link ${id}`)
+check(work.includes(DISCLOSURE), 'Work: self-initiated, not client work')
+for (const [file, html] of pages) {
+  const relative = path.relative(dist, file)
+  if (relative === 'index.html' || relative.startsWith('creative-work')) check(!aiWording.test(html), `${relative}: no AI wording about the work`)
+}
+const enlargedOnWork = enlargementNames(work)
+check(enlargedOnWork.length === 6, 'Three sites (desktop and phone) open from Work')
+const enlarged = [...enlargedOnWork]
+for (const slug of BRANDS) {
   const url = '/creative-work/projects/' + slug
   check(work.includes(`href="${url}"`), `Work: linked project ${slug}`)
   // Role lists bind each "·" to the word before it with a no-break space.
-  const detail = pages.get(path.join(dist,url.slice(1),'index.html'))?.replaceAll(' ', ' ')
-  check(detail && detail.includes('UV Mapping · Texturing · Lighting · Scene Layout · Rendering') && (detail.includes('Rigging · Posing') === (slug === 'same-characters-different-worlds')), `Project: discipline-specific production credits for ${slug}`)
+  const detail = page(url.slice(1)).replaceAll(' ', ' ')
+  check(detail.includes('Creative Direction') && detail.includes('Made with'), `Project: role and tools for ${slug}`)
+  // Gerald's decision, 2026-12-18: project pages have no My contribution section.
+  check(!/My contribution|class="contribution"/.test(detail), `Project: no contribution section for ${slug}`)
+  check(!/I (?:modeled|modelled|rigged|rendered|textured|designed|drew|built|animated|made)\b|by myself|on my own/.test(detail), `Project: no hands-on production claim for ${slug}`)
   const frames = enlargementNames(detail)
   check(frames.length === framesPerProject[slug] && detail.includes('Project navigation'), `Project: frames and onward navigation for ${slug}`)
-  enlargedStills.push(...frames)
+  check(detail.includes(`href="/creative-work/gallery/${slug}"`) && detail.includes(`See all ${adsPerAlbum[slug]} ads`), `Project: links to all ${adsPerAlbum[slug]} ${slug} ads`)
+  check(/<video\b/.test(detail) === FILMS.includes(slug) && (!FILMS.includes(slug) || describedBy(detail, slug)), `Project: film where one exists for ${slug}`)
+  enlarged.push(...frames)
 }
-check(enlargedStills.length === 15 && new Set(enlargedStills).size === 15 && enlargedStills.every(name => seenStills.has(name)), 'All 15 cleared stills enlarge under one relevant project or sample')
-// Work → Gallery albums (2026-12-10): the index lists albums; each album page holds its images.
-const galleryIndex = pages.get(path.join(dist, 'creative-work/gallery/index.html')) ?? ''
+check(enlarged.every(name => adName.test(name) || workName.test(name)), 'Every enlargement is an approved Vicion still')
+check(seenWork.size === 16 + 6 + 3, 'All 16 mockups, 6 site shots and 3 Fizzwren frames are in use')
+// Work → Gallery: the index lists albums; each album page holds its ads.
+const galleryIndex = page('creative-work/gallery')
 const albumLinks = Array.from(galleryIndex.matchAll(/<a\b[^>]*class="album-card"[^>]*href="(\/creative-work\/gallery\/[a-z0-9-]+)"/g), match => match[1])
-check(albumLinks.length === ALBUM_COUNT && new Set(albumLinks).size === ALBUM_COUNT, `Gallery index links ${ALBUM_COUNT} albums`)
+check(albumLinks.length === ALBUM_COUNT && new Set(albumLinks).size === ALBUM_COUNT && BRANDS.every(id => albumLinks.includes(`/creative-work/gallery/${id}`)), `Gallery index links ${ALBUM_COUNT} brand albums`)
 check(!/class="gallery-tile"/.test(galleryIndex), 'Gallery index shows albums, not loose images')
 const albumPages = albumLinks.map(href => [href, pages.get(routeFile(new URL(href, 'https://portfolio.invalid'))) ?? ''])
 const imagesInAlbums = []
 for (const [href, album] of albumPages) {
   const tiles = Array.from(album.matchAll(/<a\b[^>]*class="gallery-tile"[^>]*>([\s\S]*?)<\/a>/g))
   const links = tiles.map(([tile]) => path.basename(tile.match(/href="([^"]+)"/)?.[1] ?? '').split('.')[0])
-  check(tiles.length > 0 && new Set(links).size === tiles.length && links.every(name => galleryStill.test(name)), `${href}: every tile opens its own full-size image without JavaScript`)
+  const albumSlug = href.split('/').at(-1)
+  check(tiles.length === adsPerAlbum[albumSlug] && new Set(links).size === tiles.length && links.every(name => adName.test(name) && name.startsWith(albumSlug)), `${href}: all of its own ads, each opening full size without JavaScript`)
   check(tiles.every(([, inner]) => /<img\b[^>]*\salt="[^"]+"/.test(inner)), `${href}: every image has descriptive alt text`)
   check(/<dialog\b[^>]*data-lightbox/.test(album) && /<script\b[^>]*type="module"[^>]*src="\/_astro\//.test(album), `${href}: viewer is a dialog driven by a bundled module`)
   const onward = Array.from(album.matchAll(/class="album-card"[^>]*href="([^"]+)"/g), match => match[1])
   check(onward.length === ALBUM_COUNT - 1 && !onward.includes(href) && onward.every(link => albumLinks.includes(link)), `${href}: links on to every other album`)
   imagesInAlbums.push(...links)
 }
-check(imagesInAlbums.length === GALLERY_COUNT && new Set(imagesInAlbums).size === GALLERY_COUNT && seenGallery.size === GALLERY_COUNT, `All ${GALLERY_COUNT} gallery images sit in exactly one album`)
+check(imagesInAlbums.length === GALLERY_COUNT && new Set(imagesInAlbums).size === GALLERY_COUNT && seenAds.size === GALLERY_COUNT, `All ${GALLERY_COUNT} ads sit in exactly one album`)
 for (const [html, active, state] of [[work, '/creative-work', 'page'], [galleryIndex, '/creative-work/gallery', 'page'], ...albumPages.map(([, html]) => [html, '/creative-work/gallery', 'true'])]) {
   const views = html.match(/<nav\b[^>]*aria-label="Work views"[^>]*>[\s\S]*?<\/nav>/)?.[0] ?? ''
   check(views.includes('href="/creative-work"') && views.includes('href="/creative-work/gallery"') && views.includes(`href="${active}" aria-current="${state}"`) && (views.match(/aria-current=/g) ?? []).length === 1, `Work views switch marks ${active} as the current ${state === 'page' ? 'page' : 'section'}`)
 }
-const contact = pages.get(path.join(dist, 'contact/index.html')) ?? ''
+const contact = page('contact')
 check(/action="\/api\/contact"/.test(contact), 'Contact keeps same-origin endpoint')
 check(/method="POST"/i.test(contact), 'Contact keeps native POST')
 check(/<select\b[^>]*name="inquiryType"[^>]*>/.test(contact) && !/<select\b(?=[^>]*name="inquiryType")(?=[^>]*\brequired\b)[^>]*>/.test(contact), 'Optional native inquiry selector')
@@ -174,29 +203,32 @@ for (const file of builtFiles.filter(file => file.endsWith('.css'))) {
   }
 }
 // getImage() generates enlargement URLs in href, not srcset. Validate those too.
-for (const html of pages.values()) for (const [,url] of html.matchAll(/href="(\/_astro\/[^"/]+\.webp)"/g)) {
+for (const html of pages.values()) for (const [, url] of html.matchAll(/href="(\/_astro\/[^"/]+\.webp)"/g)) {
   const name = path.basename(url).split('.')[0]
-  check(approvedStill.test(name) || galleryStill.test(name), `Approved full-size project or gallery image: ${url}`)
+  check(adName.test(name) || workName.test(name), `Approved full-size Vicion still: ${url}`)
   approvedFiles.add(url)
 }
-for (const file of builtFiles.filter(file => /\.(?:mp4|webm|png|jpe?g|webp|pdf)$/i.test(file))) {
+for (const file of builtFiles.filter(file => /\.(?:mp4|webm|vtt|png|jpe?g|webp|pdf)$/i.test(file))) {
   const url = '/' + path.relative(dist, file).split(path.sep).join('/')
-  check(approvedFiles.has(url), `No unreferenced or uncleared media: ${url}`)
+  check(approvedFiles.has(url), `No unreferenced or unapproved media: ${url}`)
 }
-const about = pages.get(path.join(dist, 'about/index.html')) ?? ''
+const about = page('about')
 check(about.includes('id="creative-technology"') && about.includes('https://github.com/geraldjove/after-effects-radial-carousel/tree/v1.6.5'), 'About links the documented creative technology example')
-const capabilities = pages.get(path.join(dist, 'services/index.html')) ?? ''
-// A stale build can still have valid media names. Compare the actual files too.
-for (const name of ['selected-motion.mp4', 'selected-motion-poster.webp']) {
-  const [stem, ext] = name.split('.')
-  const urls = [...approvedFiles].filter(url => url.startsWith(`/_astro/${stem}.`) && url.endsWith(`.${ext}`))
-  check(urls.length === 1, `One compiled ${name}`)
-  const [url] = urls
-  const source = await readFile(path.join(root, 'src/assets/selected-work', name))
-  check(source.equals(await readFile(path.join(dist, url.slice(1)))), `Compiled ${name} matches the source`)
-  const attribute = ext === 'mp4' ? 'src' : 'poster'
-  check([home, work].every(html => html.includes(`${attribute}="${url}"`)), `Both players use ${name}`)
-  if (ext === 'webp') check(capabilities.includes(`src="${url}"`), 'Capabilities uses the same reel cover')
+const capabilities = page('services')
+// A stale build can still have valid media names. Compare the actual film files too.
+for (const film of FILMS) {
+  for (const [name, attribute] of [[`${film}-film.mp4`, 'src'], [`${film}-film-poster.webp`, 'poster'], [`${film}-film.en.vtt`, 'src']]) {
+    const stem = name.slice(0, name.lastIndexOf('.'))
+    const ext = name.slice(name.lastIndexOf('.') + 1)
+    const urls = [...approvedFiles].filter(url => url.startsWith(`/_astro/${stem}.`) && url.endsWith(`.${ext}`))
+    check(urls.length === 1, `One compiled ${name}`)
+    const [url] = urls
+    const source = await readFile(path.join(root, 'src/assets/film', name))
+    check(source.equals(await readFile(path.join(dist, url.slice(1)))), `Compiled ${name} matches the source`)
+    const players = film === 'golden-coop' ? [home, work, page('creative-work/projects/golden-coop')] : [work, page('creative-work/projects/wingtill')]
+    check(players.every(html => html.includes(`${attribute}="${url}"`)), `Every ${film} player uses ${name}`)
+    if (name === 'golden-coop-film-poster.webp') check(capabilities.includes(`src="${url}"`), 'Capabilities uses the Golden Coop film cover')
+  }
 }
 check(capabilities.includes('href="/about#creative-technology"') && capabilities.includes('Radial Carousel for After Effects'), 'Capabilities shows the documented workflow and links its case study')
 check(/Feb(?:ruary)? 2025/.test(about), 'Current role uses the supplied February 2025 date')
@@ -207,5 +239,6 @@ check(xml.includes('https://geraldjove.com/creative-work</loc>'), 'Sitemap inclu
 check(xml.includes('https://geraldjove.com/creative-work/gallery</loc>'), 'Sitemap includes the Work gallery')
 for (const href of albumLinks) check(xml.includes('https://geraldjove.com' + href + '</loc>'), `Sitemap includes album ${href}`)
 check(!/https:\/\/geraldjove\.com\/(?:creative-work\/footwear-study-|thank-you|services)/.test(xml), 'Sitemap excludes withdrawn and utility routes')
-for (const slug of projectSlugs) check(xml.includes('/creative-work/projects/' + slug), `Sitemap includes project: ${slug}`)
-console.log(JSON.stringify({ result:'PASS', pages:htmlFiles.length, assertions:checks, clearedStills:seenStills.size, galleryImages:seenGallery.size, galleryAlbums:albumLinks.length, scope:'Rendered routes, media allowlist, navigation, sitemap and contact markup; not live delivery' },null,2))
+check(!retired.test(xml), 'Sitemap lists no retired agency routes')
+for (const slug of BRANDS) check(xml.includes('/creative-work/projects/' + slug + '</loc>'), `Sitemap includes project: ${slug}`)
+console.log(JSON.stringify({ result: 'PASS', pages: htmlFiles.length, assertions: checks, workStills: seenWork.size, galleryAds: seenAds.size, galleryAlbums: albumLinks.length, films: FILMS.length, scope: 'Rendered routes, media allowlist, disclosure, navigation, sitemap and contact markup; not live delivery' }, null, 2))

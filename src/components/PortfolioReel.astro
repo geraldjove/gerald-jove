@@ -3,17 +3,20 @@ import type { ReelAsset } from '@/content/work-artwork'
 import { HOME_PAGE as copy } from '@/content/portfolio'
 interface Props { asset: ReelAsset; showGuide?: boolean }
 const { asset, showGuide = true } = Astro.props
+// Unique per film, so a page can hold more than one player.
+const descriptionId = `${asset.id}-description`
 ---
 <div class="reel-player">
   {/* Load the cover first. Let the visitor decide when to download the video. */}
-  <video controls playsinline preload="none" width="1920" height="1080" poster={asset.poster} aria-label={copy.selectedReelTitle} aria-describedby={showGuide ? undefined : "reel-description"}>
+  <video controls playsinline preload="none" width="1920" height="1080" poster={asset.poster} aria-label={asset.label} aria-describedby={showGuide ? undefined : descriptionId}>
     <source src={asset.src} type="video/mp4" />
+    <track kind="captions" src={asset.captions} srclang="en" label="English" />
     <a href={asset.src}>{copy.reelFallback}</a>
   </video>
   {showGuide ? <details>
     <summary>{copy.reelSummaryLabel}</summary>
-    <p>{copy.reelSummary}</p>
-  </details> : <p class="sr-only" id="reel-description">{copy.reelSummary}</p>}
+    <p>{asset.summary}</p>
+  </details> : <p class="sr-only" id={descriptionId}>{asset.summary}</p>}
 </div>
 <style>
   .reel-player { margin-block: var(--spacing-gutter); }

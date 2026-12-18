@@ -80,22 +80,22 @@ export const SERVICES_TRANSITION = {
       "name": "3D Product Visualization",
       "description": "Realistic product renders, from the first model to the final image.",
       "label": "View 3D Work",
-      "category": "product-cgi",
-      "href": "/creative-work/projects/the-product-lineup",
+      "category": "fizzwren",
+      "href": "/creative-work/projects/fizzwren",
       "id": "3d-product-visuals"
     },
     {
       "name": "Advertising Creative",
       "description": "Product-focused visuals built for campaigns and digital ads.",
       "label": "View Ads",
-      "category": "campaign-creative",
-      "href": "/creative-work/projects/two-flavors-two-moods",
+      "category": "golden-coop",
+      "href": "/creative-work/gallery/golden-coop",
       "id": "managed-ad-creative"
     },
     {
       "name": "Animation & Character Design",
       "description": "Character performance, product reveals and camera movement for stories that need more than a still image.",
-      "label": "Watch Reel",
+      "label": "Watch the Films",
       "category": "motion",
       "href": "/creative-work#motion",
       "id": "product-animation"

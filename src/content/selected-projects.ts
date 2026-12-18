@@ -1,106 +1,103 @@
 import { WORK_CATEGORIES } from './portfolio'
-import { artwork, type WorkImage } from './work-artwork'
+import { artwork, films, type ReelAsset, type WorkImage } from './work-artwork'
 
-// The cleared stills are filed by discipline, not by project. Sharing a
-// folder is not evidence that two products belong to the same campaign.
-const [[blueGummies, orangeGummies], [mintStrips, snackBar]] = artwork['campaign-creative']
-const [[energyCans, hydrationPouch], [coffeePouches, printedLid]] = artwork['product-cgi']
-const [[tinLineup, liftedLid], [hydrationSticks]] = artwork['packaging-materials']
-const [[balloons, boxing], [characterGroup, expressions]] = artwork['character-design']
-
-const productionRoles = '3D Modeling · UV Mapping · Texturing · Lighting · Scene Layout · Rendering'
+/*
+ * Case studies: Vicion Multimedia Production, December 2026 (replaced the agency
+ * work on 2026-12-18). Gerald's recorded role is creative direction: he set each
+ * brief, chose the name and the finish to aim for, reviewed every round and
+ * approved the finals. Write only claims the project records support; never say
+ * he modelled, drew, rendered or built a piece himself.
+ */
+const ROLE = 'Creative Direction'
 
 interface Study {
   title: string
   caption: string
   frames: readonly WorkImage[]
 }
+interface Featured {
+  slug: string
+  lead: Study
+  tools: string
+  /** The brand's live site, where one was built. */
+  site?: string
+  film?: ReelAsset
+}
 
-// Keep the original slugs and category IDs for inbound links.
-const featured: Record<string, { slug: string; lead: Study; focus: string }> = {
-  'campaign-creative': {
-    slug: 'two-flavors-two-moods',
+const rows = (id: string) => artwork[id] ?? []
+const frames = (id: string) => rows(id).flat()
+
+// Slugs double as Work anchors and gallery album slugs.
+const featured: Record<string, Featured> = {
+  'golden-coop': {
+    slug: 'golden-coop',
     lead: {
-      title: 'Creatine Gummies — Product Advertising',
-      caption: 'A blue raspberry pouch sits among dumbbells and a towel. For the orange flavor, the pack stands beside the gummies themselves.',
-      frames: [blueGummies, orangeGummies],
+      title: 'Golden Coop — Identity, Ads, Film & Ordering Site',
+      caption: 'A fried-chicken counter for students after class and families at Sunday lunch. Kiko, a rooster with a chef’s hat for a comb, greets you at the door.',
+      frames: frames('golden-coop'),
     },
-    focus: 'I modeled, textured and lit the products for both ads. I used cool blue for the gym scene and warm orange for the second flavor, keeping the pouch at the center of each composition.',
+    tools: 'Illustrator · Photoshop · After Effects · Next.js · Licensed stock photography',
+    site: 'https://golden-coop.netlify.app',
+    film: films['golden-coop'],
   },
-  'product-cgi': {
-    slug: 'the-product-lineup',
+  wingtill: {
+    slug: 'wingtill',
     lead: {
-      title: 'Energy Drink Cans — Product Visualization',
-      caption: 'Staggered rows of cans show how the same illustrated label reads in different colors.',
-      frames: [energyCans],
+      title: 'Wingtill — Identity, Ads, Film & Landing Page',
+      caption: 'A digital wallet for families sending money home and shops taking QR payments. Every screen shows who you are paying and how much before you tap Send.',
+      frames: frames('wingtill'),
     },
-    focus: 'I modeled the can, mapped the label around its curved surface and lit the metal tops. I arranged the cans in rows so the colors and flavor names are visible across the front.',
+    tools: 'Illustrator · Photoshop · After Effects · Next.js · Licensed stock photography',
+    site: 'https://wingtill.netlify.app',
+    film: films.wingtill,
   },
-  'packaging-materials': {
-    slug: 'inside-and-out',
+  'cozy-bowl': {
+    slug: 'cozy-bowl',
     lead: {
-      title: 'Hinged Gum Tins — Packaging CGI',
-      caption: 'Open and closed views of a hinged tin show its printed lid, rounded rim and bare metal interior.',
-      frames: [tinLineup, liftedLid, printedLid],
+      title: 'Cozy Bowl — Identity, Packaging & Ads',
+      caption: 'Instant mami and pancit for late study nights and for family abroad. One curl above the bowl reads as a noodle and as a trail of steam.',
+      frames: frames('cozy-bowl'),
     },
-    focus: 'I modeled and textured the tin and lit it both open and closed. With the patterned lid raised, its shadow shows the depth of the metal tray; from above, the print is visible across the lid.',
+    tools: 'Illustrator · Photoshop · Licensed stock photography',
   },
-  'character-design': {
-    slug: 'same-characters-different-worlds',
+  palmlull: {
+    slug: 'palmlull',
     lead: {
-      title: 'Gummy Characters — 3D Design and Posing',
-      caption: 'A cast of gummy characters hangs from balloons, steps into a boxing ring and poses for a group portrait.',
-      frames: [balloons, boxing, characterGroup, expressions],
+      title: 'Palmlull — Identity, Ads & Storefront',
+      caption: 'Black basics for people who move between the street and the mall. A Manila street awning became the orange cut in the hem.',
+      frames: frames('palmlull'),
     },
-    focus: 'I designed, modeled and rigged the characters, then posed and lit them for each scene. The orange character hangs on in the balloon scene and raises its gloves in the ring. The close-up gives the eyebrows and mouths room to carry the expressions.',
+    tools: 'Illustrator · Photoshop · Next.js · Licensed stock photography',
+    site: 'https://palmlull.netlify.app',
+  },
+  fizzwren: {
+    slug: 'fizzwren',
+    lead: {
+      title: 'Fizzwren — Identity, Blender Renders & Ads',
+      caption: 'Sparkling water in calamansi, mango and pomelo, sold in a tall, slim can. A small, loud wren gives the brand its name and its mark.',
+      frames: frames('fizzwren'),
+    },
+    tools: 'Blender · Illustrator · Photoshop',
   },
 }
 
 export const projects = WORK_CATEGORIES.filter(category => category.kind === 'image').map(category => {
   const project = featured[category.id]
   if (!project) throw new Error(`Missing featured project for ${category.id}`)
-  const roles = category.id === 'character-design'
-    ? `Character Design · Rigging · Posing · ${productionRoles}` : productionRoles
-  return { ...project, category, roles, href: `/creative-work/projects/${project.slug}` }
+  return {
+    ...project,
+    category,
+    roles: ROLE,
+    href: `/creative-work/projects/${project.slug}`,
+    album: `/creative-work/gallery/${project.slug}`,
+  }
 })
 export type Project = typeof projects[number]
 
-// Standalone examples on Work, not supporting frames for the case studies.
-// `id` is the Work page anchor that Home's cards link to.
-const additionalStudies = {
-  mint: {
-    id: 'mint-strips',
-    category: 'campaign-creative',
-    title: 'Mint Strips — Car Window Ad',
-    caption: 'A hand holds the small carton against open sky, away from the dark edge of the car window.',
-    frames: [mintStrips],
-  },
-  snack: {
-    id: 'snack-bar',
-    category: 'campaign-creative',
-    title: 'Snack Bar — Track Ad',
-    caption: 'The runner holds the wrapper close to the camera, with the blue lanes behind her.',
-    frames: [snackBar],
-  },
-  hydration: {
-    id: 'hydration-drink-mix',
-    category: 'packaging-materials',
-    title: 'Hydration Drink Mix — Packaging Renders',
-    caption: 'The first view pairs the pouch with individual sticks. The second arranges the sticks in diagonal rows by color.',
-    frames: [hydrationPouch, hydrationSticks],
-  },
-  coffee: {
-    id: 'coffee-pouches',
-    category: 'product-cgi',
-    title: 'Coffee Gummy Pouches — Product Render',
-    caption: 'Two pouches face forward on a gray surface. Light catches the folds along their sealed edges.',
-    frames: [coffeePouches],
-  },
-} as const
-
 /**
- * One captioned card in a justified row (WorkRows.astro). With `href` the whole
- * card is one link; without it, each image opens its full-size file.
+ * One captioned card. In WorkRows.astro: with `href` the whole card is one
+ * link; without it, each image opens its full-size file. CardGrid.astro always
+ * links the card and shows its first frame.
  */
 export interface WorkCard {
   id?: string
@@ -112,39 +109,67 @@ export interface WorkCard {
 }
 export type WorkRow = readonly WorkCard[]
 
-const categoryTitle = (id: string) => WORK_CATEGORIES.find(category => category.id === id)?.title ?? ''
-const project = (id: string) => projects.find(entry => entry.category.id === id)!
-
-function projectCard(id: string, frames?: readonly WorkImage[], anchor = false): WorkCard {
+const project = (id: string) => {
+  const match = projects.find(entry => entry.category.id === id)
+  if (!match) throw new Error(`Unknown project ${id}`)
+  return match
+}
+/**
+ * A project's lead 4:5 ad, linking to its page. Two wide mockups can't share a
+ * row above the 32rem minimum row height, so Work pairs portrait ads instead;
+ * the landscape lead frame stays on Home's stage and the project page.
+ */
+function projectCard(id: string): WorkCard {
   const { category, lead, roles, href } = project(id)
-  return { id: anchor ? category.id : undefined, eyebrow: category.title, title: lead.title, line: `Role · ${roles}`, href, frames: frames ?? lead.frames }
-}
-function studyCard(study: typeof additionalStudies[keyof typeof additionalStudies], linkToWork: boolean): WorkCard {
-  return {
-    id: linkToWork ? undefined : study.id,
-    eyebrow: categoryTitle(study.category),
-    title: study.title,
-    line: study.caption,
-    href: linkToWork ? `/creative-work#${study.id}` : undefined,
-    frames: study.frames,
-  }
+  const cover = rows(id)[1]?.[0]
+  if (!cover || cover.source.height <= cover.source.width) throw new Error(`Expected a portrait lead ad for ${id}`)
+  return { id: category.id, eyebrow: category.title, title: lead.title, line: `Role · ${roles}`, href, frames: [cover] }
 }
 
-/** The first feature is also the default social card. Home never shows character work. */
-export const heroProject = project('product-cgi')
-export const homeFeatures = [heroProject, project('packaging-materials'), project('campaign-creative')]
+/** The last row of each site-building brand holds its desktop and phone shots. */
+const siteFrames = (id: string) => {
+  const last = rows(id).at(-1) ?? []
+  if (last.length !== 2) throw new Error(`Expected a desktop and phone shot for ${id}`)
+  return last
+}
 
-/** The remaining three studies link directly to their full frames on Work. */
-export const homeRows: readonly WorkRow[] = [
-  [studyCard(additionalStudies.coffee, true), studyCard(additionalStudies.mint, true), studyCard(additionalStudies.snack, true)],
+// The three websites: full frames on Work, one linked card each on Home.
+interface SiteStudy { id: string; title: string; line: string; frames: readonly WorkImage[] }
+const sites: readonly SiteStudy[] = [
+  {
+    id: 'golden-coop-site', title: 'Golden Coop — Ordering Site',
+    line: 'Menu, cart and store finder, opening on the holiday bucket.',
+    frames: siteFrames('golden-coop'),
+  },
+  {
+    id: 'wingtill-site', title: 'Wingtill — Landing Page',
+    line: 'One page for the app: three-tap transfers, early bill payment and a scam check.',
+    frames: siteFrames('wingtill'),
+  },
+  {
+    id: 'palmlull-site', title: 'Palmlull — Storefront',
+    line: 'Collection, product pages, lookbook, bag and checkout screens.',
+    frames: siteFrames('palmlull'),
+  },
 ]
+const SITE_EYEBROW = 'Website'
+
+/** The first feature is also the default social card. */
+export const heroProject = project('golden-coop')
+export const homeFeatures = projects
+
+/** Home's More work: one even row of the three sites, each linking to its frames on Work. */
+export const homeMore: readonly WorkCard[] = sites.map(site => ({
+  eyebrow: SITE_EYEBROW, title: site.title, line: site.line,
+  href: `/creative-work#${site.id}`, frames: site.frames.slice(0, 1),
+}))
 
 export const workCaseStudyRows: readonly WorkRow[] = [
-  [projectCard('campaign-creative', undefined, true), projectCard('product-cgi', undefined, true)],
-  [projectCard('packaging-materials', [tinLineup], true), projectCard('character-design', [balloons, boxing], true)],
+  [projectCard('golden-coop'), projectCard('wingtill'), projectCard('cozy-bowl')],
+  [projectCard('palmlull'), projectCard('fizzwren')],
 ]
 
-export const workMoreRows: readonly WorkRow[] = [
-  [studyCard(additionalStudies.mint, false), studyCard(additionalStudies.snack, false), studyCard(additionalStudies.coffee, false)],
-  [studyCard(additionalStudies.hydration, false)],
-]
+/** A desktop and phone pair is too wide to share a row, so each site gets its own. */
+export const workMoreRows: readonly WorkRow[] = sites.map(site => [
+  { id: site.id, eyebrow: SITE_EYEBROW, title: site.title, line: site.line, frames: site.frames },
+])

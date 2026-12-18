@@ -1,27 +1,23 @@
 /**
- * Work → Gallery: static ads and 3D renders beyond the case studies.
+ * Work → Gallery: the approved feed ads from Vicion Multimedia Production at their
+ * 1080 × 1350 delivery size: ten per brand, and the seven Fizzwren ads published
+ * on vicion.io (numbers 1, 2, 3, 4, 6, 8 and 10 of its set).
  *
- * Gerald's choices, 2026-12-10: agency ads, agency 3D renders and cannabis/THC
- * work; earlier-employer work left out. Ads built on other companies' marks and
- * self-promotion with prices were excluded during curation. Clearance is the
- * same open question as the 15 stills (release decisions G1 and G2): this file
- * makes the gallery buildable, not publishable.
+ * Replaced the agency gallery on 2026-12-18 at Gerald's request. These brands were
+ * created by the studio, so albums are named by brand. That differs from the old
+ * product-type albums, which existed to keep client names out of this public repo.
+ * Rule 4 still applies to any client work.
  *
- * Albums group the images by product type, never by brand: rule 4 keeps client
- * names out of this public repository. Cannabis work sits in its own two albums
- * (Gummy Mascots, Vape Pens) plus one beverage, so decision G2 can remove it cleanly.
- *
- * Images are imported locally from the private source folder under neutral
- * names (see README → Work gallery). File numbers are stable IDs in import order;
- * the album order below sets display order. `focus` is
- * the vertical crop point, in percent, of the square thumbnail; the lightbox
- * always shows the whole image. Never put client or brand names in this file.
+ * Files come from the local, gitignored importer
+ * (docs/2026-12-18-vicion-portfolio/import-vicion.py) as `<brand>-ad-NN.jpg`, where NN
+ * is the ad number in the brand's approved set. The album order below sets display
+ * order. `label` is the ad's own headline, shown over the tile on hover. `focus` is
+ * the vertical crop point, in percent, of the square thumbnail; the lightbox always
+ * shows the whole ad.
  */
-import { WORK_CATEGORIES } from '@/content/portfolio'
 import type { WorkImage } from '@/content/work-artwork'
 
-type CategoryId = 'campaign-creative' | 'product-cgi' | 'packaging-materials' | 'character-design'
-interface GalleryEntry { file: string; category: CategoryId; focus: number; alt: string }
+interface GalleryEntry { file: string; label: string; focus: number; alt: string }
 interface AlbumEntry { slug: string; title: string; cover: string; images: readonly GalleryEntry[] }
 export interface GalleryImage extends WorkImage { file: string; label: string; focus: number }
 export interface GalleryAlbum { slug: string; title: string; href: string; cover: GalleryImage; images: readonly GalleryImage[] }
@@ -30,82 +26,84 @@ const sources = import.meta.glob<ImageMetadata>('/src/assets/gallery/*.jpg', { e
 
 const albumEntries: readonly AlbumEntry[] = [
   {
-    slug: 'beverages', title: 'Beverages', cover: 'gallery-39',
+    slug: 'golden-coop', title: 'Golden Coop', cover: 'golden-coop-ad-09',
     images: [
-      { file: 'gallery-39', category: 'campaign-creative', focus: 30, alt: "A bottle of a focus drink stands inside a rock arch at sunrise, under the line Make your morning magic." },
-      { file: 'gallery-03', category: 'campaign-creative', focus: 35, alt: "A red boxing glove grips an energy drink can beside the drink's ingredient figures." },
-      { file: 'gallery-04', category: 'campaign-creative', focus: 50, alt: "A green sculpted brain floats above a bottle of a focus drink on a pink-to-yellow gradient." },
-      { file: 'gallery-06', category: 'campaign-creative', focus: 30, alt: "A green fortune cookie cracks open beside a supplement bottle in a Black Friday ad." },
-      { file: 'gallery-12', category: 'campaign-creative', focus: 35, alt: "A green billboard shows a focus-drink bottle and the line Your sign to lock in. Literally." },
-      { file: 'gallery-19', category: 'product-cgi', focus: 50, alt: "A red energy drink can with an illustrated skull label on a white background." },
-      { file: 'gallery-22', category: 'campaign-creative', focus: 20, alt: "A bottle of a focus drink under a ring of numbers set like a clock dial." },
-      { file: 'gallery-25', category: 'campaign-creative', focus: 20, alt: "Hydration sachets in four flavors lined up under the headline Last night happened." },
-      { file: 'gallery-24', category: 'product-cgi', focus: 50, alt: "Hydration sachets in four flavors fanned out on a white surface." },
-      { file: 'gallery-30', category: 'campaign-creative', focus: 50, alt: "A blue hand holds up a bottled drink against a teal background." },
+      { file: 'golden-coop-ad-01', label: 'Hear that crunch?', focus: 30, alt: 'Golden Coop ad: crispy chicken and rice on a plate under the headline Hear that crunch?' },
+      { file: 'golden-coop-ad-02', label: 'Sulit Meal', focus: 30, alt: 'Golden Coop ad: chicken, rice, fries and an iced drink beside a ₱99 badge, under the headline Sulit Meal.' },
+      { file: 'golden-coop-ad-03', label: 'Pull up a chair.', focus: 35, alt: 'Golden Coop ad: three people share Sunday lunch at a home table, under the headline Pull up a chair.' },
+      { file: 'golden-coop-ad-04', label: 'Share the crunch.', focus: 35, alt: 'Golden Coop ad: three friends laugh behind a bucket of fried chicken, under the headline Share the crunch.' },
+      { file: 'golden-coop-ad-05', label: 'Meet Kiko!', focus: 30, alt: 'Golden Coop ad: Kiko, a rooster drawn in teal and orange, says I saved you a seat! under the headline Meet Kiko!' },
+      { file: 'golden-coop-ad-06', label: 'Payday pair', focus: 30, alt: 'Golden Coop ad: two Sulit Meals at ₱99 each and a ₱198 badge, under the headline Payday pair and the line Treat a friend every 15th and 30th.' },
+      { file: 'golden-coop-ad-07', label: 'Dinner at your door.', focus: 35, alt: 'Golden Coop ad: a phone shows one Sulit Meal in a delivery cart with a ₱99 subtotal, beside the headline Dinner at your door.' },
+      { file: 'golden-coop-ad-08', label: 'Spicy Garlic', focus: 35, alt: 'Golden Coop ad: chicken topped with toasted garlic and chili, under a New on the menu tag and the headline Spicy Garlic.' },
+      { file: 'golden-coop-ad-09', label: 'Noche Buena', focus: 35, alt: 'Golden Coop ad: a bucket piled with fried chicken and a ₱599 badge, under the headline Noche Buena, 8-piece family bucket.' },
+      { file: 'golden-coop-ad-10', label: 'That first bite? Ang sarap!', focus: 35, alt: 'Golden Coop ad: a smiling woman in a round portrait above the quote That first bite? Ang sarap!, signed Mia.' },
     ],
   },
   {
-    slug: 'supplements-and-snacks', title: 'Supplements & Snacks', cover: 'gallery-07',
+    slug: 'wingtill', title: 'Wingtill', cover: 'wingtill-ad-01',
     images: [
-      { file: 'gallery-07', category: 'campaign-creative', focus: 30, alt: "A silver gum tin on a pink and yellow background under the headline Build a better jawline." },
-      { file: 'gallery-05', category: 'campaign-creative', focus: 60, alt: "A smiling runner holds out a chocolate protein bar on a running track, above the line You plan your training. Don’t wing your snack." },
-      { file: 'gallery-11', category: 'product-cgi', focus: 50, alt: "Three amber gummies with a sugar-dusted surface on a pale grey background." },
-      { file: 'gallery-15', category: 'campaign-creative', focus: 30, alt: "A single orange creatine gummy on a cream background under the line Creatine. But it's candy." },
-      { file: 'gallery-17', category: 'campaign-creative', focus: 25, alt: "A silver gum tin balanced on a red apple, with a sales headline above it." },
-      { file: 'gallery-27', category: 'campaign-creative', focus: 25, alt: "A glitter-covered hand holds a piece of gum against a black background." },
-      { file: 'gallery-31', category: 'campaign-creative', focus: 20, alt: "Two pouches of coffee gummies on a cream background under the line This is not candy." },
-      { file: 'gallery-33', category: 'campaign-creative', focus: 20, alt: "A purple pouch of grape creatine gummies beside grapes, under a headline about a new grape obsession." },
-      { file: 'gallery-36', category: 'product-cgi', focus: 50, alt: "Pale gum pieces scattered on a dark navy surface." },
+      { file: 'wingtill-ad-01', label: 'Send in 3 taps', focus: 30, alt: 'Wingtill ad: a phone confirms PHP 350.00 sent to Mama, beside the headline Send in 3 taps and the steps Select, Review, Send.' },
+      { file: 'wingtill-ad-02', label: 'Pay bills early.', focus: 30, alt: 'Wingtill ad: a phone shows a PHP 480 water bill paid on the 12th, due the 15th, beside the headline Pay bills early.' },
+      { file: 'wingtill-ad-03', label: 'For Nanay', focus: 35, alt: 'Wingtill ad: two women hug beside a card reading To Nanay, PHP 3,000, under the headline For Nanay.' },
+      { file: 'wingtill-ad-04', label: 'At the palengke', focus: 35, alt: 'Wingtill ad: a market vendor smiles beside a Wingtill QR stand, under the headline At the palengke.' },
+      { file: 'wingtill-ad-05', label: 'Save for a camera', focus: 30, alt: 'Wingtill ad: a vintage camera above a savings bar at PHP 3,000 of PHP 5,000, under the headline Save for a camera.' },
+      { file: 'wingtill-ad-06', label: 'Sure it’s them?', focus: 30, alt: 'Wingtill ad: a phone shows a Check first screen for a transfer to Nico, beside the headline Sure it’s them? and a scam check tip.' },
+      { file: 'wingtill-ad-07', label: '10% back', focus: 30, alt: 'Wingtill ad: a QR stand beside Spend PHP 200 and Cashback PHP 20, under the headline 10% back.' },
+      { file: 'wingtill-ad-08', label: 'Split the bill', focus: 30, alt: 'Wingtill ad: three pizzas beside a PHP 900 bill split into three shares of PHP 300, under the headline Split the bill.' },
+      { file: 'wingtill-ad-09', label: 'Allowance day', focus: 30, alt: 'Wingtill ad: a Wingtill debit card and a PHP 350 college allowance confirmation, under the headline Allowance day.' },
+      { file: 'wingtill-ad-10', label: 'No more pila', focus: 30, alt: 'Wingtill ad: a billboard reading Check the name before you send, under the headline No more pila.' },
     ],
   },
   {
-    slug: 'energy-strips-and-pouches', title: 'Energy Strips & Pouches', cover: 'gallery-01',
+    slug: 'cozy-bowl', title: 'Cozy Bowl', cover: 'cozy-bowl-ad-01',
     images: [
-      { file: 'gallery-01', category: 'campaign-creative', focus: 50, alt: "A woman holds a pack of energy mint strips up to her yellow sunglasses, the pack reflected in both lenses." },
-      { file: 'gallery-08', category: 'campaign-creative', focus: 25, alt: "A runner sits on a red track holding a pack of energy strips." },
-      { file: 'gallery-13', category: 'campaign-creative', focus: 20, alt: "A blue sculpted brain rests on a tin of performance pouches against a deep blue background." },
-      { file: 'gallery-20', category: 'campaign-creative', focus: 35, alt: "A hand holds up a blue pack of mint strips against a bright blue background, below a line about fresh thinking." },
-      { file: 'gallery-40', category: 'campaign-creative', focus: 30, alt: "A laughing woman holds up a green pack of spearmint energy strips against a blue sky." },
+      { file: 'cozy-bowl-ad-01', label: 'Mami weather', focus: 30, alt: 'Cozy Bowl ad: a bowl of garlic mami by a rainy window beside a pack, under the headline Mami weather.' },
+      { file: 'cozy-bowl-ad-02', label: 'Mami or pancit?', focus: 30, alt: 'Cozy Bowl ad: four packs, Garlic Mami, Ginger Mami, Toasted Pancit and Mushroom Pancit, under the headline Mami or pancit?' },
+      { file: 'cozy-bowl-ad-03', label: 'Just around the corner', focus: 30, alt: 'Cozy Bowl ad: four packs on a store shelf above a Cozy Bowl shelf strip, under the headline Just around the corner.' },
+      { file: 'cozy-bowl-ad-04', label: 'One more chapter?', focus: 35, alt: 'Cozy Bowl ad: a Garlic Mami cup beside an open book in warm light, under the headline One more chapter?' },
+      { file: 'cozy-bowl-ad-05', label: 'Make it your own', focus: 35, alt: 'Cozy Bowl ad: noodles topped with boiled egg halves and malunggay leaves, under the headline Make it your own.' },
+      { file: 'cozy-bowl-ad-06', label: 'Lasang bahay', focus: 40, alt: 'Cozy Bowl ad: a bowl of mami by a rain-streaked window, beside the headline Lasang bahay and the line Tastes like home, in just 3 minutes.' },
+      { file: 'cozy-bowl-ad-07', label: 'Buy 5. Get 1 free.', focus: 35, alt: 'Cozy Bowl ad: five packs plus one free pack, under the headline Buy 5. Get 1 free.' },
+      { file: 'cozy-bowl-ad-08', label: 'Kumusta ka?', focus: 40, alt: 'Cozy Bowl ad: a Garlic Mami cup against a rainy window under the words Kumusta ka?' },
+      { file: 'cozy-bowl-ad-09', label: 'A box full of home', focus: 35, alt: 'Cozy Bowl ad: a shipping carton of 24 assorted packs, under the headline A box full of home.' },
+      { file: 'cozy-bowl-ad-10', label: 'Mami in 3 minutes', focus: 35, alt: 'Cozy Bowl ad: a bowl of mami with egg inside a kitchen-timer ring, under the headline Mami in 3 minutes.' },
     ],
   },
   {
-    slug: 'gummy-mascots', title: 'Gummy Mascots', cover: 'gallery-02',
+    slug: 'palmlull', title: 'Palmlull', cover: 'palmlull-ad-01',
     images: [
-      { file: 'gallery-02', category: 'character-design', focus: 50, alt: "A red cartoon gummy character grins inside a dark green circle." },
-      { file: 'gallery-09', category: 'character-design', focus: 25, alt: "Three cartoon gummy characters relax on a sofa in a neon-lit lounge beside packs of gummies." },
-      { file: 'gallery-16', category: 'character-design', focus: 50, alt: "A red gummy character model in a T-pose, with white gloves and blue shoes, on a black background." },
-      { file: 'gallery-28', category: 'product-cgi', focus: 50, alt: "Three red sugar-coated gummies, close up, on a white background." },
-      { file: 'gallery-35', category: 'packaging-materials', focus: 45, alt: "Gummy packs and loose gummies float against a bright green background." },
+      { file: 'palmlull-ad-01', label: 'City Shade', focus: 25, alt: 'Palmlull ad: a man in a black tee leans on a concrete wall, above the words Lookbook 01, City Shade, Sa lilim ng Maynila.' },
+      { file: 'palmlull-ad-02', label: '3 tees for ₱999', focus: 35, alt: 'Palmlull ad: three black tees with orange cut-hem prints, under the headline 3 tees for ₱999.' },
+      { file: 'palmlull-ad-03', label: 'Mira', focus: 30, alt: 'Palmlull ad: a smiling woman in a black crew tee beside the words City Basics, Mira, in the black crew tee.' },
+      { file: 'palmlull-ad-04', label: 'Manila afternoons', focus: 35, alt: 'Palmlull ad: a man in an oversized black tee beside the tee’s back print, under the headline Manila afternoons.' },
+      { file: 'palmlull-ad-05', label: 'Rain shell', focus: 25, alt: 'Palmlull ad: a woman in a black hooded rain shell by a concrete wall, above the words Outerwear, Rain shell.' },
+      { file: 'palmlull-ad-06', label: 'First day fit', focus: 40, alt: 'Palmlull ad: a washed black tee laid flat with a backpack and a notebook, under the headline First day fit.' },
+      { file: 'palmlull-ad-07', label: 'Pasko na.', focus: 40, alt: 'Palmlull ad: a gift box and a kraft Palmlull bag beside the headline Pasko na. and the line Tees, boxed and ready to give.' },
+      { file: 'palmlull-ad-08', label: 'Shaped by Manila', focus: 40, alt: 'Palmlull ad: close-ups of black fabric with an orange cut-hem print, under the headline Shaped by Manila.' },
+      { file: 'palmlull-ad-09', label: 'Drops online in 24 hours', focus: 30, alt: 'Palmlull ad: a woman in a black tee beside a Palmlull hang tag, above the line Drops online in 24 hours.' },
+      { file: 'palmlull-ad-10', label: 'Now open', focus: 40, alt: 'Palmlull ad: a lit Palmlull sign over a store entrance, under the headline Now open and the line City Shade is here.' },
     ],
   },
   {
-    slug: 'vape-pens', title: 'Vape Pens', cover: 'gallery-10',
+    slug: 'fizzwren', title: 'Fizzwren', cover: 'fizzwren-ad-02',
     images: [
-      { file: 'gallery-10', category: 'campaign-creative', focus: 20, alt: "A black vape case stands in a pile of strawberries under a bold red headline." },
-      { file: 'gallery-14', category: 'campaign-creative', focus: 40, alt: "A black vape case floats above the shadow of a passing airplane on a grey background." },
-      { file: 'gallery-18', category: 'campaign-creative', focus: 20, alt: "A black vape case rises from strawberries and smoke under the headline Straight Gasss." },
-      { file: 'gallery-21', category: 'campaign-creative', focus: 50, alt: "A white disposable vape in a mesh bag of green apples beside the headline Green Apple Puffs." },
-      { file: 'gallery-23', category: 'campaign-creative', focus: 50, alt: "A vape case sits under two switches labelled stress off and munchies on." },
-      { file: 'gallery-26', category: 'campaign-creative', focus: 50, alt: "A black vape case and two pods in front of a large grey number 2." },
-      { file: 'gallery-32', category: 'campaign-creative', focus: 35, alt: "A vape pack glows inside a purple ring styled like an incoming phone call." },
-      { file: 'gallery-34', category: 'campaign-creative', focus: 30, alt: "A black vape case wrapped in orange smoke and flame under the line big clouds, bigger hits." },
-      { file: 'gallery-37', category: 'campaign-creative', focus: 20, alt: "A vape case floats above clouds under the headline Dead pen? Never again." },
-      { file: 'gallery-38', category: 'campaign-creative', focus: 50, alt: "A vape pod stands in for the dash between a large 9 and 5 on a red background." },
+      { file: 'fizzwren-ad-01', label: 'A little bird told me.', focus: 35, alt: 'Fizzwren ad: a lime-green calamansi can beaded with condensation, under the headline A little bird told me. and a Serve cold sticker.' },
+      { file: 'fizzwren-ad-02', label: 'Calamansi, mango or pomelo?', focus: 45, alt: 'Fizzwren ad: calamansi, mango and pomelo cans side by side under the headline Calamansi, mango or pomelo?' },
+      { file: 'fizzwren-ad-03', label: 'Hear that?', focus: 50, alt: 'Fizzwren ad: a close-up of an opened can, its pull tab raised and bubbles rising, under the headline Hear that?' },
+      { file: 'fizzwren-ad-04', label: 'Calamansi on ice.', focus: 45, alt: 'Fizzwren ad: a calamansi can falling between clear ice cubes on violet, under the headline Calamansi on ice.' },
+      { file: 'fizzwren-ad-06', label: 'Tiny bird. Big bubbles.', focus: 45, alt: 'Fizzwren ad: an orange mango can beside the wren mark, between the words Tiny bird. Big bubbles.' },
+      { file: 'fizzwren-ad-08', label: 'Merienda na.', focus: 50, alt: 'Fizzwren ad: a mango can beside two pandesal on a plate and a clock at three, under the headline Merienda na.' },
+      { file: 'fizzwren-ad-10', label: 'Meet pomelo.', focus: 40, alt: 'Fizzwren ad: a pink pomelo can with lime slices and a New flavour badge, above the words Meet pomelo.' },
     ],
   },
 ]
 
-const categoryTitle = (id: CategoryId) => {
-  const category = WORK_CATEGORIES.find(entry => entry.id === id)
-  if (!category) throw new Error(`Gallery: unknown category ${id}`)
-  return category.title
-}
-
-const toImage = ({ file, category, focus, alt }: GalleryEntry): GalleryImage => {
+const toImage = ({ file, label, focus, alt }: GalleryEntry): GalleryImage => {
   const source = sources[`/src/assets/gallery/${file}.jpg`]
   if (!source) throw new Error(`Gallery: missing src/assets/gallery/${file}.jpg — rerun the local import`)
-  if (!alt.trim() || focus < 0 || focus > 100) throw new Error(`Gallery: ${file} needs alt text and a 0–100 focus`)
-  return { source, file, alt, label: categoryTitle(category), focus }
+  if (!alt.trim() || !label.trim() || focus < 0 || focus > 100) throw new Error(`Gallery: ${file} needs alt text, a label and a 0–100 focus`)
+  return { source, file, alt, label, focus }
 }
 
 /** Fails the build, rather than the page, if albums and imported files disagree. */

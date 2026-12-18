@@ -1,7 +1,9 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro'
 import PortfolioArtStudies from '@/components/PortfolioArtStudies.astro'
+import PortfolioReel from '@/components/PortfolioReel.astro'
 import { projects } from '@/content/selected-projects'
+import { galleryAlbums } from '@/content/gallery'
 import { PORTFOLIO_LINKS, WORK_PAGE } from '@/content/portfolio'
 
 export function getStaticPaths() {
@@ -12,6 +14,10 @@ export function getStaticPaths() {
 }
 const { project, next } = Astro.props
 const { lead, category } = project
+const album = galleryAlbums.find(entry => entry.href === project.album)
+if (!album) throw new Error(`No gallery album for ${project.slug}`)
+// A no-break space before each "·" so a wrapped list never starts a line with one.
+const keepSeparators = (text: string) => text.replaceAll(' · ', ' · ')
 ---
 <BaseLayout title={`${lead.title} | Gerald Jove`} description={lead.caption}>
   <article class="pf-shell project-detail">
@@ -20,17 +26,21 @@ const { lead, category } = project
       <p class="pf-eyebrow">{category.title}</p>
       <h1 class="pf-title">{lead.title}</h1>
       <p class="pf-lede">{lead.caption}</p>
-      {/* Audit §5 role strip. Only Role has a per-project fact; Tools and
-          Delivered columns are left out until each project has its own. */}
-      <dl class="role-strip"><div><dt>{WORK_PAGE.roleLabel}</dt><dd>{project.roles.replaceAll(' · ', ' · ')}</dd></div></dl>
+      <dl class="role-strip">
+        <div><dt>{WORK_PAGE.roleLabel}</dt><dd>{keepSeparators(project.roles)}</dd></div>
+        <div><dt>{WORK_PAGE.toolsLabel}</dt><dd>{keepSeparators(project.tools)}</dd></div>
+      </dl>
+      <div class="pf-actions project-links">
+        <a class="pf-link" href={project.album}>{WORK_PAGE.adsLabel.replace('{count}', String(album.images.length))}<span aria-hidden="true">→</span></a>
+        {project.site && <a class="pf-link" href={project.site} rel="noopener">{WORK_PAGE.siteLabel}<span aria-hidden="true">↗</span></a>}
+      </div>
     </header>
     <section class="project-study" aria-label="Finished artwork">
       <PortfolioArtStudies frames={lead.frames} eagerFirst />
-      <div class="contribution">
-        <h2 class="pf-eyebrow">My contribution</h2>
-        <p class="study-note">{project.focus}</p>
-        <p class="asset-credit">{WORK_PAGE.assetCredit}</p>
-      </div>
+      {project.film && <section class="project-film" aria-labelledby="project-film-title">
+        <h2 class="pf-eyebrow" id="project-film-title">{WORK_PAGE.filmTitle}</h2>
+        <PortfolioReel asset={project.film} showGuide={false} />
+      </section>}
     </section>
     <nav class="project-next" aria-label="Project navigation"><a class="pf-link" href={next.href}>Next project: {next.lead.title} →</a>
       <a class="pf-button" href={PORTFOLIO_LINKS.contact.href}>{PORTFOLIO_LINKS.contact.label}</a></nav>
@@ -44,4 +54,10 @@ const { lead, category } = project
   .role-strip > div + div { padding-left: 1.5rem; margin-left: 1.5rem; border-left: 1px solid var(--color-line-strong); }
   .role-strip dt { color: var(--color-fg-subtle); font: 500 .76rem/1.45 var(--studio-mono); letter-spacing: .09em; text-transform: uppercase; }
   .role-strip dd { margin-top: .25rem; color: var(--color-fg); font-size: var(--text-small); line-height: var(--text-small--line-height); }
+  .project-links { margin-top: 1rem; }
+  .project-film { margin-top: var(--work-gap); }
+  @media (max-width: 47.99rem) {
+    .role-strip > div + div { padding-left: 0; margin-left: 0; border-left: 0; border-top: 1px solid var(--color-line-strong); }
+    .role-strip { flex-direction: column; }
+  }
 </style>

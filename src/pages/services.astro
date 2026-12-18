@@ -4,7 +4,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro'
 import CarouselWorkflow from '@/components/CarouselWorkflow.astro'
 import { META, SERVICES_TRANSITION as copy } from '@/content/site'
 import { PORTFOLIO_LINKS as links } from '@/content/portfolio'
-import { artwork, reel } from '@/content/work-artwork'
+import { reel, serviceFrames } from '@/content/work-artwork'
 
 ---
 <BaseLayout title={META.services.title} description={META.services.description} noindex footerSurface="ink">
@@ -16,11 +16,11 @@ import { artwork, reel } from '@/content/work-artwork'
     </header>
     <div class="service-offerings">
       {copy.offerings.map(service => {
-        const frames = artwork[service.category]?.[0] ?? []
+        const frames = serviceFrames[service.category] ?? []
         const poster = service.category === 'motion' ? reel.poster : undefined
         return <section id={service.id} class="service-card" aria-labelledby={`${service.id}-title`}>
           {service.category === 'creative-technology' ? <CarouselWorkflow /> : <div class:list={['service-visual', { 'service-visual--pair': frames.length > 1 && frames[0].source.height > frames[0].source.width }]}>
-            {poster ? <img src={poster} alt="Gerald Jove’s motion reel: a green spiral, a phone interface and a red key opening onto a stairwell." width="1920" height="1080" loading="lazy" decoding="async" /> :
+            {poster ? <img src={poster} alt={reel.posterAlt} width="1920" height="1080" loading="lazy" decoding="async" /> :
               frames.slice(0, frames[0].source.height > frames[0].source.width ? 2 : 1).map(frame =>
                 <Image src={frame.source} alt={frame.alt} widths={[360,640,960]} sizes={frame.source.height > frame.source.width ? '(min-width:48rem) 23vw, 44vw' : '(min-width:48rem) 45vw, 90vw'} format="webp" loading="lazy" decoding="async" />)}
           </div>}

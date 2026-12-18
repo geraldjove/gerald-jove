@@ -51,13 +51,25 @@ lists everything still open. See `tasks/PRE-LAUNCH-CHECKLIST.md` (local, not com
 ## Interactivity
 
 The homepage project viewer and album lightbox enhance links to project pages and images.
-The 30-second reel on Home and Work uses native controls and `preload="none"`. The contact
+The two 30-second films (Home, Work and their project pages) use native controls,
+`preload="none"` and an English captions track. The contact
 form posts to `/api/contact` with or without JavaScript. Astro preview serves only the static
 site; it does not run the serverless handler or the edge redirects.
 
 No UI framework is installed. Scripts are never inlined into the HTML, because the production
 Content-Security-Policy is `script-src 'self'` with no nonce; an inline script would be silently
 blocked in production while working in dev.
+
+## Work media
+
+Work, Gallery and the films show self-initiated studies from Vicion Multimedia Production,
+the studio Gerald directs. None of the brands is a client. `src/content/work-artwork.ts` and
+`src/content/gallery.ts` hold the media, alt text and album order;
+`src/content/selected-projects.ts` holds the case studies and the role and tools lines. The
+images in `src/assets/work`, `src/assets/gallery` and `src/assets/film` are web-size copies
+made by a local importer that stays out of Git. Only these derivatives belong in the
+repository, never full-size masters or stock source files. Copy states Gerald's role as
+creative direction. Do not claim hands-on production he did not do.
 
 ## Deployment
 

@@ -5,6 +5,10 @@
  * numbers, client identities, results, or availability claims here.
  * The one exception is HOME_PAGE.availability, which Gerald approved word for
  * word on 2026-12-10.
+ *
+ * 2026-12-18: Work, Gallery and the films now show Vicion Multimedia Production
+ * studies (Gerald's studio), not agency work. Copy credits his recorded role,
+ * creative direction; never claim hands-on production he did not do.
  */
 export const PROFILE = {
   name: 'Gerald Jove',
@@ -27,7 +31,7 @@ export const HOME_PAGE = {
   lede: 'I help teams choose which product details to show. I brief artists, review drafts and build 3D scenes alongside them.',
   allProjects: 'All projects',
   workJump: 'Selected work',
-  reelJump: 'Motion reel',
+  reelJump: 'Brand film',
   moreWork: 'More work',
   projectLink: 'View project',
   next: 'Next project',
@@ -38,14 +42,12 @@ export const HOME_PAGE = {
   approachLink: 'How I work with artists',
   availability: 'Open to remote full-time roles from January 2027.',
   metaTitle: 'Gerald Jove — 3D Artist & Creative Technologist',
-  description: 'Gerald Jove is a 3D artist and creative technologist in Metro Manila. Explore product renders, motion design and tools he builds for creative teams.',
+  description: 'Gerald Jove is a 3D artist and creative technologist in Metro Manila. See brand studies, ads and films from his studio, and the tools he builds for creative teams.',
   workTitle: 'Selected work',
   workLink: 'All case studies',
   reelTitle: 'In motion',
-  selectedReelTitle: 'Motion reel',
-  selectedReelIntro: 'Watch how a change of angle, a cut or a shift in light draws your eye to the product.',
+  selectedReelIntro: 'Golden Coop’s Sulit Meal in 30 seconds: the crunch, the price, the mascot and one clear next step.',
   reelSummaryLabel: 'Read a scene guide',
-  reelSummary: 'A green spiral rises from a bottle. A can spins in a pink tunnel, then a watch face fills the screen. A phone interface and a red character lead to a keyboard. A key opens onto red stairs. A figure falls through darkness, followed by a view of Earth. Blue lettering spells Gerald Jove beside the title 3D Artist & Creative Technologist and geraldjove.com.',
   reelFallback: 'Open the video file',
   toolsTitle: 'Tools I build',
   toolsIntro: 'When an edit takes longer to set up than to make, I look for a way to give that time back to the artist.',
@@ -55,23 +57,26 @@ export const HOME_PAGE = {
 } as const
 
 export const WORK_PAGE = {
-  metaTitle: '3D Product Visualization & Advertising Portfolio — Gerald Jove',
-  description: 'Explore Gerald Jove’s portfolio of 3D product renders, advertising creative, packaging visuals, character design and animation.',
+  metaTitle: 'Brand, Ad & Motion Portfolio — Gerald Jove',
+  description: 'Brand identities, feed ads, product renders, websites and films from Vicion Multimedia Production, the studio Gerald Jove runs.',
   /* No eyebrow since 2026-12-10: the Case studies | Gallery switch (WORK_VIEWS) sits there. */
   title: 'Selected work',
-  intro: 'Open a project to see the finished frames, why I made each choice and what I contributed.',
-  /* The blanket "All portfolio artwork shown here was created by me…" line was
-     removed 2026-12-10 (audit F3/§5): each project now states its own role. The
-     audit's replacement role note waits on decision G3. */
-  assetCredit: "My credits describe the 3D artwork. Existing logos, packaging graphics and product designs belong to their respective owners.",
+  intro: 'Five brands from my studio, Vicion Multimedia Production. Open a project to see the finished work and the calls I made along the way.',
+  /* 2026-12-18: the agency credit line went with the agency work. These lines
+     keep employers from reading the studio's own brands as client work. */
+  assetCredit: 'These are self-initiated studies from my studio. The studio created every brand shown here; none of them is a client.',
   caseStudiesTitle: 'Case studies',
-  moreTitle: 'More product renders and ads',
+  moreTitle: 'Websites',
   enlargeLabel: 'View larger image',
   motionEyebrow: 'Motion Design',
   motionTitle: 'In motion',
-  motionIntro: 'Product animation, camera movement and visual storytelling that reveal more than a single image can.',
+  motionIntro: 'Two 30-second films with voice-over and captions. Each takes one idea from the brand’s ads and gives it a beginning, a middle and an end.',
   contactTitle: HOME_PAGE.closingTitle,
   roleLabel: 'Role',
+  toolsLabel: 'Made with',
+  filmTitle: 'The film',
+  siteLabel: 'Visit the live site',
+  adsLabel: 'See all {count} ads',
 } as const
 
 /* Work → Gallery, 2026-12-10, at Gerald's request ("a portfolio gallery … like an
@@ -79,8 +84,8 @@ export const WORK_PAGE = {
    and description are AUTHORED and await his review; everything else reuses
    approved Work copy. */
 export const GALLERY_PAGE = {
-  metaTitle: 'Static Ad & 3D Render Gallery — Gerald Jove',
-  description: 'A gallery of static ads, 3D product renders and character work by Gerald Jove.',
+  metaTitle: 'Ad Gallery — Gerald Jove',
+  description: 'Feed ads for five brands from Vicion Multimedia Production, Gerald Jove’s studio.',
   title: 'Gallery',
   assetCredit: WORK_PAGE.assetCredit,
   enlargeLabel: WORK_PAGE.enlargeLabel,
@@ -89,10 +94,10 @@ export const GALLERY_PAGE = {
   /* Album pages (2026-12-10, "inside the gallery let's have albums"). AUTHORED:
      the back link mirrors the project pages' "← Back to Work"; the rest await review. */
   backLabel: '← Back to Gallery',
-  albumCount: '{count} images',
+  albumCount: '{count} ads',
   moreAlbums: 'More albums',
   albumMetaTitle: '{album} — Gallery | Gerald Jove',
-  albumDescription: '{album}: static ads and 3D product renders by Gerald Jove.',
+  albumDescription: '{album}: feed ads from Vicion Multimedia Production, Gerald Jove’s studio.',
 } as const
 
 /** The switch at the top of both Work views. Replaces the "Work" eyebrow there. */
@@ -107,96 +112,23 @@ export type WorkView = (typeof WORK_VIEWS.links)[number]['id']
 
 export interface PortfolioWorkCategory {
   id: string
+  /** The eyebrow above a project: what the brand sells. */
   title: string
-  description: string
-  headline: string
-  teaser: string
   kind: 'image' | 'video'
-  studies?: readonly { title: string; caption: string }[]
 }
 
-/** Editorial order only: these numbers are not project counts or results. */
+/**
+ * Editorial order only: these numbers are not project counts or results.
+ * Image entries are the four Vicion Multimedia Production brand studies; each id
+ * is also the project slug, the Work anchor and the gallery album slug.
+ */
 export const WORK_CATEGORIES: readonly PortfolioWorkCategory[] = [
-  {
-    "id": "campaign-creative",
-    "title": "Advertising Creative",
-    "headline": "Made to catch the eye.",
-    "description": "I create ads that put the product first. The goal is to make the message clear, even when someone only has a few seconds to look.",
-    "teaser": "Product-focused visuals made for digital campaigns.",
-    "kind": "image",
-    "studies": [
-      {
-        "title": "Two Flavors, Two Moods",
-        "caption": "Two flavors, two distinct looks. Blue creates a cool, bold feel, while warm orange draws attention to the product."
-      },
-      {
-        "title": "From the Car to the Track",
-        "caption": "Two different products, two different creative directions. I built each visual around its own product, using a car-window scene for one and a track setting for the other. Both images were created by me, from 3D modeling and texturing to lighting, layout and rendering."
-      }
-    ]
-  },
-  {
-    "id": "product-cgi",
-    "title": "3D Product Visuals",
-    "headline": "Every detail makes a difference.",
-    "description": "I use 3D to bring out the shape, texture and finish of a product with full control over the lighting and camera.",
-    "teaser": "Realistic renders that bring products to life.",
-    "kind": "image",
-    "studies": [
-      {
-        "title": "The Product Lineup",
-        "caption": "A consistent look across different products makes it easier to compare their shapes and packaging."
-      },
-      {
-        "title": "Soft Meets Solid",
-        "caption": "Soft folds, sharp edges and realistic reflections highlight the difference between flexible packaging and a solid tin."
-      }
-    ]
-  },
-  {
-    "id": "packaging-materials",
-    "title": "Packaging Visuals",
-    "headline": "More than what’s on the label.",
-    "description": "I bring attention to the small details that make packaging feel real, from the printed artwork to the materials beneath it.",
-    "teaser": "A closer look at every shape, texture and finish.",
-    "kind": "image",
-    "studies": [
-      {
-        "title": "Inside and Out",
-        "caption": "A closer look at the packaging, from the artwork on the lid to the finish inside."
-      },
-      {
-        "title": "Repetition as Design",
-        "caption": "A single product shape becomes a bold visual pattern through careful placement and composition."
-      }
-    ]
-  },
-  {
-    "id": "character-design",
-    "title": "Character Design",
-    "headline": "Built with personality.",
-    "description": "I designed and built these characters from the ground up, then brought them into different worlds while keeping their personalities and visual identity consistent.",
-    "teaser": "Expressive characters built to tell a story.",
-    "kind": "image",
-    "studies": [
-      {
-        "title": "Same Characters, Different Worlds",
-        "caption": "Characters I designed, modeled and rigged, brought to life across different scenes through lighting, posing and rendering."
-      },
-      {
-        "title": "Expressions That Tell a Story",
-        "caption": "I designed, modeled and rigged these characters, then used poses, expressions, lighting and composition to give them personality."
-      }
-    ]
-  },
-  {
-    "id": "motion",
-    "title": "Motion Design",
-    "headline": "Bring the idea to life.",
-    "description": "Product animation, camera movement and visual storytelling that reveal more than a single image can.",
-    "teaser": "Product animation, camera movement and visual storytelling that reveal more than a single image can.",
-    "kind": "video"
-  }
+  { id: 'golden-coop', title: 'Fried chicken & rice', kind: 'image' },
+  { id: 'wingtill', title: 'Digital wallet', kind: 'image' },
+  { id: 'cozy-bowl', title: 'Instant noodles', kind: 'image' },
+  { id: 'palmlull', title: 'Streetwear', kind: 'image' },
+  { id: 'fizzwren', title: 'Sparkling water', kind: 'image' },
+  { id: 'motion', title: 'Motion Design', kind: 'video' },
 ]
 
 export const MEDIA_COPY = {

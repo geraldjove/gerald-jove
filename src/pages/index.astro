@@ -4,12 +4,12 @@ import signature from '@/assets/identity/gerald-jove-signature.png'
 import closeup from '@/assets/img/gerald-jove-closeup.png'
 import BaseLayout from '@/layouts/BaseLayout.astro'
 import PortfolioReel from '@/components/PortfolioReel.astro'
-import WorkRows from '@/components/WorkRows.astro'
+import CardGrid from '@/components/CardGrid.astro'
 import FeaturedProjects from '@/components/FeaturedProjects.astro'
 import CarouselWorkflow from '@/components/CarouselWorkflow.astro'
 import { reel } from '@/content/work-artwork'
 import { CAROUSEL_STUDY as study, HOME_PAGE as copy, PORTFOLIO_LINKS as links, PROFILE } from '@/content/portfolio'
-import { homeRows } from '@/content/selected-projects'
+import { homeMore } from '@/content/selected-projects'
 import { WORK_CTA } from '@/content/creative-work'
 import { SOCIAL_LINKS } from '@/content/site'
 ---
@@ -41,7 +41,7 @@ import { SOCIAL_LINKS } from '@/content/site'
         <h2 id="home-more" class="pf-heading">{copy.moreWork}</h2>
         <a class="pf-link" href={WORK_CTA.href}>{copy.workLink}<span aria-hidden="true">↗</span></a>
       </header>
-      <WorkRows rows={homeRows} />
+      <CardGrid cards={homeMore} label={copy.moreWork} />
     </section>
 
     {reel && <section id="reel" class="pf-section media-split" aria-labelledby="home-reel-title">

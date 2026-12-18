@@ -1,0 +1,59 @@
+---
+/**
+ * An even row of linked cards with one image each, CSS only (Home → More work).
+ *
+ * Unlike WorkRows, every card is the same width and every image the same
+ * aspect ratio, so three wide screenshots sit side by side instead of each
+ * taking a full row. 16:10 matches the site screenshots exactly; other sources
+ * are cropped from the centre. On phones the row scrolls sideways with snap
+ * points, so the cards never stack into a tall pile.
+ */
+import { Image } from 'astro:assets'
+import type { WorkCard } from '@/content/selected-projects'
+import { widthsFor } from '@/content/work-artwork'
+import CardTitle from '@/components/CardTitle.astro'
+interface Props { cards: readonly WorkCard[]; label: string }
+const { cards, label } = Astro.props
+// A no-break space before each "·" so a wrapped line never starts with one.
+const keepSeparators = (text: string) => text.replaceAll(' · ', ' · ')
+const slug = (title: string) => title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+---
+<ul class="card-grid" aria-label={label}>
+  {cards.map(card => {
+    const [frame] = card.frames
+    const nameId = `${slug(card.title)}-card`
+    return <li>
+      <a class="grid-card" href={card.href} aria-labelledby={nameId}>
+        <div class="grid-media">
+          <Image src={frame.source} alt={frame.alt} widths={widthsFor(frame)}
+            sizes="(min-width: 86rem) 411px, (min-width: 48rem) 31vw, 80vw" format="webp" loading="lazy" decoding="async" />
+        </div>
+        <p class="pf-eyebrow">{card.eyebrow}</p>
+        <h3 class="pf-card-title" id={nameId}><CardTitle title={card.title} arrow /></h3>
+        <p class="grid-line">{keepSeparators(card.line)}</p>
+      </a>
+    </li>
+  })}
+</ul>
+<style>
+  .card-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--work-gap); margin: 0; padding: 0; list-style: none; }
+  .grid-card { display: flex; flex-direction: column; height: 100%; color: inherit; text-decoration: none; }
+  .grid-media { aspect-ratio: 16 / 10; overflow: hidden; margin-bottom: .9rem; background: var(--studio-panel); border: 1px solid var(--studio-line); }
+  .grid-media img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+  .grid-card .pf-card-title { margin-block: .3rem .35rem; }
+  .grid-line { color: var(--color-fg-muted); font: 400 var(--text-small)/var(--text-small--line-height) var(--font-sans); }
+  .grid-card:hover .pf-card-title, .grid-card:focus-visible .pf-card-title { color: var(--color-accent-hi); }
+  .grid-card:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .grid-media img { transition: transform .5s ease; }
+    .grid-card:hover .grid-media img { transform: scale(1.03); }
+  }
+  @media (max-width: 47.99rem) {
+    .card-grid {
+      grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 80%;
+      overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+      padding-bottom: .75rem; scrollbar-width: thin;
+    }
+    .card-grid > li { scroll-snap-align: start; }
+  }
+</style>

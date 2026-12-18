@@ -4,8 +4,9 @@ import WorkRows from '@/components/WorkRows.astro'
 import WorkViews from '@/components/WorkViews.astro'
 import PortfolioReel from '@/components/PortfolioReel.astro'
 import { workCaseStudyRows, workMoreRows } from '@/content/selected-projects'
-import { reel } from '@/content/work-artwork'
+import { films } from '@/content/work-artwork'
 import { PORTFOLIO_LINKS, WORK_PAGE as copy } from '@/content/portfolio'
+const motion = Object.values(films)
 ---
 <BaseLayout title={copy.metaTitle} description={copy.description}>
   <div class="pf-shell">
@@ -15,9 +16,9 @@ import { PORTFOLIO_LINKS, WORK_PAGE as copy } from '@/content/portfolio'
       <header class="pf-section-heading"><h2 id="case-studies-title" class="pf-heading">{copy.caseStudiesTitle}</h2></header>
       <WorkRows rows={workCaseStudyRows} eager />
     </section>
-    {reel && <section id="motion" class="pf-section media-split" aria-labelledby="work-reel-title">
+    {motion.length > 0 && <section id="motion" class="pf-section media-split" aria-labelledby="work-reel-title">
       <div><p class="pf-eyebrow">{copy.motionEyebrow}</p><h2 class="pf-heading" id="work-reel-title">{copy.motionTitle}</h2><p class="pf-section-intro">{copy.motionIntro}</p></div>
-      <PortfolioReel asset={reel} showGuide={false} />
+      <div class="film-stack">{motion.map(film => <PortfolioReel asset={film} showGuide={false} />)}</div>
     </section>}
     <section class="pf-section" aria-labelledby="additional-studies-title">
       <header class="pf-section-heading"><h2 id="additional-studies-title" class="pf-heading">{copy.moreTitle}</h2></header>
@@ -26,3 +27,7 @@ import { PORTFOLIO_LINKS, WORK_PAGE as copy } from '@/content/portfolio'
     <section class="pf-section pf-contact-strip" aria-labelledby="work-contact-title"><h2 id="work-contact-title" class="pf-heading">{copy.contactTitle}</h2><a class="pf-button" href={PORTFOLIO_LINKS.contact.href}>{PORTFOLIO_LINKS.contact.label}</a></section>
   </div>
 </BaseLayout>
+<style>
+  .film-stack { display: grid; gap: var(--work-gap); }
+  .film-stack :global(.reel-player) { margin-block: 0; }
+</style>
