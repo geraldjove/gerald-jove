@@ -9,10 +9,12 @@ import { artwork, films, type ReelAsset, type WorkImage } from './work-artwork'
  * Write only claims the project records support; never say
  * he modelled, drew, rendered or built a piece himself.
  */
-const ROLE = 'Creative Direction'
+// Gerald, 2026-12-31: case studies combine "hands on creative" with "ai assisted tools".
+const AI_ROLE = 'AI-Assisted Production'
+const ROLE = `Creative Direction · ${AI_ROLE}`
 // Gerald, 2026-12-31: "yes I modelled them myself", about the can, sachet, box and bottle.
 // "Pack" keeps the credit to those models; noodles, ice and sets are not his models.
-const PACK_ROLE = `${ROLE} · 3D Pack Modeling`
+const PACK_ROLE = `Creative Direction · 3D Pack Modeling · ${AI_ROLE}`
 
 interface Study {
   title: string

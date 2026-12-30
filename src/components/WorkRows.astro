@@ -14,6 +14,7 @@ import type { WorkRow } from '@/content/selected-projects'
 import { aspect, fullSizeUrl, widthsFor } from '@/content/work-artwork'
 import { WORK_PAGE } from '@/content/portfolio'
 import CardTitle from '@/components/CardTitle.astro'
+import KeepTogether from '@/components/KeepTogether.astro'
 
 interface Props { rows: readonly WorkRow[]; eager?: boolean }
 const { rows, eager = false } = Astro.props
@@ -65,7 +66,7 @@ const laidOut = await Promise.all(rows.map(async (row, rowIndex) => {
         <div class="work-caption">
           <p class="pf-eyebrow">{card.eyebrow}</p>
           <h3 class="pf-card-title" id={card.nameId}><CardTitle title={card.title} arrow={Boolean(card.href)} /></h3>
-          <p class="work-line">{keepSeparators(card.line)}</p>
+          <p class="work-line"><KeepTogether text={keepSeparators(card.line)} /></p>
         </div>
       </Card>
     })}

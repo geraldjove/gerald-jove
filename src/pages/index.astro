@@ -4,6 +4,7 @@ import signature from '@/assets/identity/gerald-jove-signature.png'
 import closeup from '@/assets/img/gerald-jove-closeup.png'
 import BaseLayout from '@/layouts/BaseLayout.astro'
 import PortfolioReel from '@/components/PortfolioReel.astro'
+import KeepTogether from '@/components/KeepTogether.astro'
 import CardGrid from '@/components/CardGrid.astro'
 import FeaturedProjects from '@/components/FeaturedProjects.astro'
 import CarouselWorkflow from '@/components/CarouselWorkflow.astro'
@@ -22,7 +23,7 @@ import { SOCIAL_LINKS } from '@/content/site'
       </h1>
       <div class="intro">
         <p class="role">{PROFILE.role}</p>
-        <p class="pitch">{copy.lede}</p>
+        <p class="pitch"><KeepTogether text={copy.lede} /></p>
         <p class="availability">{copy.availability}</p>
         <div class="pf-actions">
           <a class="pf-button" href={WORK_CTA.href}>{copy.allProjects}</a>

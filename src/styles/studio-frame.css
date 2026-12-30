@@ -71,6 +71,8 @@
 
 .asset-credit { max-width:75ch; margin-top:.35rem; color:var(--color-fg-subtle); font-size:.94rem; line-height:1.55; }
 .studio .pf-tools dt,.studio .pf-timeline__dates { color:var(--color-accent); }
+/* KeepTogether.astro */
+.keep { white-space:nowrap; }
 .gallery-intro .pf-title { max-width:22ch; }
 .gallery-intro .pf-link { margin-bottom:.5rem; }
 .project-detail .gallery-intro { padding-bottom:1.25rem; }

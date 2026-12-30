@@ -127,7 +127,7 @@ export const CONTACT = {
     },
     {
       question: 'Do you use AI in your work?',
-      answer: 'Yes. I use it to explore ideas and build tools. I check generated visuals against product references before using them.',
+      answer: 'Yes. I combine hands-on 3D and creative direction with AI-assisted production, and I use AI to build tools. I check generated visuals against product references before using them.',
     },
   ],
   success: {

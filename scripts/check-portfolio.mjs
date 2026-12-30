@@ -24,7 +24,8 @@ const ALL_FILMS = [...FILMS, ...SILENT_FILMS]
 const htmlFiles = (await files(dist)).filter(file => file.endsWith('.html'))
 // Home, About, Contact, Capabilities, thank-you, 404, Work, 3 withdrawn notices, 9 projects, Gallery, 9 albums.
 assert.equal(htmlFiles.length, 29, 'Expected all 29 portfolio and utility pages')
-const pages = new Map(await Promise.all(htmlFiles.map(async file => [file, await readFile(file, 'utf8')])))
+// KeepTogether.astro wraps "hands-on" and "AI-assisted"; read the text without the wrapper.
+const pages = new Map(await Promise.all(htmlFiles.map(async file => [file, (await readFile(file, 'utf8')).replace(/<span class="keep">(.*?)<\/span>/g, '$1')])))
 // Astro preview doesn't apply Vercel rules. Protect the intended config locally;
 // actual edge status, path and query preservation must be rechecked after release.
 const { redirects } = JSON.parse(await readFile(path.join(root, 'vercel.json'), 'utf8'))
@@ -55,8 +56,9 @@ const ALBUM_COUNT = 9
 // Nothing from the agency set may survive in any rendered page.
 const retired = /work-(?:campaign-creative|product-cgi|packaging-materials|character-design)|gallery-\d{2}\b|selected-motion|home-proof-product-cutaway|two-flavors-two-moods|the-product-lineup|inside-and-out|same-characters-different-worlds/
 // Gerald's studio created these brands: say so, so employers never read them as client work.
-const DISCLOSURE = 'These are self-initiated studies from my studio.'
-// Gerald's decision, 2026-12-18: no AI wording about the work itself on Home, Work, projects or Gallery.
+const DISCLOSURE = 'Self-initiated case studies from my studio, combining hands-on 3D and creative direction with AI-assisted production.'
+// Gerald, 2026-12-31: AI-assisted production is said openly, next to the hands-on craft. These
+// phrases stay out: they would describe a piece as machine-made instead of directed by him.
 const aiWording = /AI[- ]assisted imagery|AI[- ]generated|computer[- ]generated|image generation/i
 let checks = 0
 function check(condition, label) { assert.ok(condition, label); checks++ }
@@ -139,10 +141,13 @@ check(ALL_FILMS.every(film => describedBy(work, film)) && (work.match(/<video\b/
 for (const html of [home, page('about')]) check(/<img\b(?=[^>]*gerald-jove-closeup)(?=[^>]*alt="Gerald Jove")[^>]*>/.test(html), 'Both About sections use the supplied close-up')
 check(!home.includes('class="cover-index"'), 'Home: no page index')
 for (const id of [...BRANDS, 'motion', 'golden-coop-site', 'wingtill-site', 'palmlull-site']) check(work.includes(`id="${id}"`), `Work: deep link ${id}`)
-check(work.includes(DISCLOSURE), 'Work: self-initiated, not client work')
+check(work.includes(DISCLOSURE), 'Work: self-initiated, hands-on and AI-assisted')
+check(page('creative-work/gallery').includes(DISCLOSURE), 'Gallery: same line as Work')
+check(/AI-assisted production/.test(home), 'Home: hands-on 3D with AI-assisted production')
+check([...pages.values()].every(html => !html.includes('none of them is a client')), 'Old client line is gone')
 for (const [file, html] of pages) {
   const relative = path.relative(dist, file)
-  if (relative === 'index.html' || relative.startsWith('creative-work')) check(!aiWording.test(html), `${relative}: no AI wording about the work`)
+  if (relative === 'index.html' || relative.startsWith('creative-work')) check(!aiWording.test(html), `${relative}: no wording that calls the work machine-made`)
 }
 const enlargedOnWork = enlargementNames(work)
 check(enlargedOnWork.length === 6, 'Three sites (desktop and phone) open from Work')
@@ -153,6 +158,7 @@ for (const slug of BRANDS) {
   // Role lists bind each "·" to the word before it with a no-break space.
   const detail = page(url.slice(1)).replaceAll(' ', ' ')
   check(detail.includes('Creative Direction') && detail.includes('Made with'), `Project: role and tools for ${slug}`)
+  check(detail.includes('AI-Assisted Production'), `Project: AI-assisted credit for ${slug}`)
   // Gerald modelled the packs of the four 3D brands himself (2026-12-31); the older brands keep one role.
   check(detail.includes('3D Pack Modeling') === NEW_BRANDS.includes(slug), `Project: modeling credit only where confirmed for ${slug}`)
   // Gerald's decision, 2026-12-18: project pages have no My contribution section.

@@ -1,0 +1,6 @@
+---
+/** Keeps "hands-on" and "AI-assisted" on one line; browsers break after their hyphen. */
+interface Props { text: string }
+const parts = Astro.props.text.split(/(hands-on|AI-assisted)/i)
+---
+{parts.map((part, index) => index % 2 ? <span class="keep">{part}</span> : part)}

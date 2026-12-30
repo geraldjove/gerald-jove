@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro'
 import PortfolioArtStudies from '@/components/PortfolioArtStudies.astro'
+import KeepTogether from '@/components/KeepTogether.astro'
 import PortfolioReel from '@/components/PortfolioReel.astro'
 import { projects } from '@/content/selected-projects'
 import { galleryAlbums } from '@/content/gallery'
@@ -27,7 +28,7 @@ const keepSeparators = (text: string) => text.replaceAll(' · ', ' · ')
       <h1 class="pf-title">{lead.title}</h1>
       <p class="pf-lede">{lead.caption}</p>
       <dl class="role-strip">
-        <div><dt>{WORK_PAGE.roleLabel}</dt><dd>{keepSeparators(project.roles)}</dd></div>
+        <div><dt>{WORK_PAGE.roleLabel}</dt><dd><KeepTogether text={keepSeparators(project.roles)} /></dd></div>
         <div><dt>{WORK_PAGE.toolsLabel}</dt><dd>{keepSeparators(project.tools)}</dd></div>
       </dl>
       <div class="pf-actions project-links">

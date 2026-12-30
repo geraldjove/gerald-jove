@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro'
+import KeepTogether from '@/components/KeepTogether.astro'
 import WorkRows from '@/components/WorkRows.astro'
 import WorkViews from '@/components/WorkViews.astro'
 import PortfolioReel from '@/components/PortfolioReel.astro'
@@ -10,8 +11,8 @@ const motion = Object.values(films)
 ---
 <BaseLayout title={copy.metaTitle} description={copy.description}>
   <div class="pf-shell">
-    <header class="gallery-intro"><WorkViews current="case-studies" /><h1 class="pf-title">{copy.title}</h1><p class="pf-lede">{copy.intro}</p>
-      <p class="asset-credit">{copy.assetCredit}</p></header>
+    <header class="gallery-intro"><WorkViews current="case-studies" /><h1 class="pf-title">{copy.title}</h1><p class="pf-lede"><KeepTogether text={copy.assetCredit} /></p>
+      <p class="asset-credit">{copy.intro}</p></header>
     <section aria-labelledby="case-studies-title">
       <header class="pf-section-heading"><h2 id="case-studies-title" class="pf-heading">{copy.caseStudiesTitle}</h2></header>
       <WorkRows rows={workCaseStudyRows} eager />

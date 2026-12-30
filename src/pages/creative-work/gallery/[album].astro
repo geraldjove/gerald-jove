@@ -1,6 +1,7 @@
 ---
 /** One Work → Gallery album: its square grid, the viewer, then the other albums. */
 import BaseLayout from '@/layouts/BaseLayout.astro'
+import KeepTogether from '@/components/KeepTogether.astro'
 import WorkViews from '@/components/WorkViews.astro'
 import GalleryGrid from '@/components/GalleryGrid.astro'
 import GalleryAlbums from '@/components/GalleryAlbums.astro'
@@ -20,7 +21,7 @@ const fill = (template: string) => template.replace('{album}', album.title).repl
       <a class="pf-link" href="/creative-work/gallery">{copy.backLabel}</a>
       <h1 class="pf-title">{album.title}</h1>
       <p class="album-meta">{fill(copy.albumCount)}</p>
-      <p class="asset-credit">{copy.assetCredit}</p></header>
+      <p class="asset-credit"><KeepTogether text={copy.assetCredit} /></p></header>
     <GalleryGrid images={album.images} />
     <section class="pf-section" aria-labelledby="more-albums-title">
       <header class="pf-section-heading"><h2 id="more-albums-title" class="pf-heading">{copy.moreAlbums}</h2></header>

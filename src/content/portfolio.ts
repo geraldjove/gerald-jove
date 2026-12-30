@@ -9,6 +9,9 @@
  * 2026-12-18: Work, Gallery and the films now show Vicion Multimedia Production
  * studies (Gerald's studio), not agency work. Copy credits his recorded role,
  * creative direction; never claim hands-on production he did not do.
+ *
+ * 2026-12-31: Gerald wants the work shown as hands-on craft combined with AI-assisted
+ * tools. AI-assisted production is now said openly on Home, Work, projects and Gallery.
  */
 export const PROFILE = {
   name: 'Gerald Jove',
@@ -28,7 +31,7 @@ export const PORTFOLIO_LINKS = {
 
 /* Employer-facing edit. Keep the availability sentence and credits intact. */
 export const HOME_PAGE = {
-  lede: 'I help teams choose which product details to show. I brief artists, review drafts and build 3D scenes alongside them.',
+  lede: 'I help teams choose which product details to show. I brief artists, review drafts and build 3D scenes alongside them, combining hands-on 3D with AI-assisted production.',
   allProjects: 'All projects',
   workJump: 'Selected work',
   reelJump: 'Brand film',
@@ -42,7 +45,7 @@ export const HOME_PAGE = {
   approachLink: 'How I work with artists',
   availability: 'Open to remote full-time roles from January 2027.',
   metaTitle: 'Gerald Jove — 3D Artist & Creative Technologist',
-  description: 'Gerald Jove is a 3D artist and creative technologist in Metro Manila. See brand studies, ads and films from his studio, and the tools he builds for creative teams.',
+  description: 'Gerald Jove is a 3D artist and creative technologist in Metro Manila who combines hands-on 3D and creative direction with AI-assisted production.',
   workTitle: 'Selected work',
   workLink: 'All case studies',
   reelTitle: 'In motion',
@@ -58,13 +61,14 @@ export const HOME_PAGE = {
 
 export const WORK_PAGE = {
   metaTitle: 'Brand, Ad & Motion Portfolio — Gerald Jove',
-  description: 'Brand identities, feed ads, product renders, websites and films from Vicion Multimedia Production, the studio Gerald Jove runs.',
+  description: 'Self-initiated case studies from Gerald Jove’s studio: brand identities, ads, 3D renders and films, combining hands-on 3D with AI-assisted production.',
   /* No eyebrow since 2026-12-10: the Case studies | Gallery switch (WORK_VIEWS) sits there. */
   title: 'Selected work',
   intro: 'Nine brands from my studio, Vicion Multimedia Production. Open a project to see the finished work and the calls I made along the way.',
-  /* 2026-12-18: the agency credit line went with the agency work. These lines
-     keep employers from reading the studio's own brands as client work. */
-  assetCredit: 'These are self-initiated studies from my studio. The studio created every brand shown here; none of them is a client.',
+  /* Gerald, 2026-12-31: professional and positive, hands-on creative work plus AI-assisted
+     tools. Same sentence as his portfolio PDF. "Self-initiated" stays, so employers do not
+     read the studio's own brands as client work. */
+  assetCredit: 'Self-initiated case studies from my studio, combining hands-on 3D and creative direction with AI-assisted production.',
   caseStudiesTitle: 'Case studies',
   moreTitle: 'Websites',
   enlargeLabel: 'View larger image',
@@ -260,7 +264,7 @@ export const CAPABILITIES = [
   },
   {
     "title": "AI-Assisted Production",
-    "description": "I use AI to preview ideas, then check the labels, shapes and colors against the product myself."
+    "description": "I use AI tools to explore ideas and produce scenes and layouts, then check the labels, shapes and colors against the product myself."
   }
 ] as const
 
