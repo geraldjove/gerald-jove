@@ -13,6 +13,7 @@ import { artwork, films, type ReelAsset, type WorkImage } from './work-artwork'
 const AI_ROLE = 'AI-Assisted Production'
 const ROLE = `Creative Direction · ${AI_ROLE}`
 // Gerald, 2026-12-31: "yes I modelled them myself", about the can, sachet, box and bottle.
+// Same day, about the Fizzwren can: "Yes i modelled it."
 // "Pack" keeps the credit to those models; noodles, ice and sets are not his models.
 const PACK_ROLE = `Creative Direction · 3D Pack Modeling · ${AI_ROLE}`
 
@@ -128,6 +129,7 @@ const featured: Record<string, Featured> = {
       frames: frames('fizzwren'),
     },
     tools: 'Blender · Illustrator · Photoshop',
+    roles: PACK_ROLE,
   },
 }
 

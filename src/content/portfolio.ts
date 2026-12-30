@@ -65,7 +65,7 @@ export const WORK_PAGE = {
   description: 'Self-initiated case studies from Gerald Jove’s studio: brand identities, ads, 3D renders and films, combining hands-on 3D with AI-assisted production.',
   /* No eyebrow since 2026-12-10: the Case studies | Gallery switch (WORK_VIEWS) sits there. */
   title: 'Selected work',
-  intro: 'I directed all nine projects at Vicion Multimedia Production. I modeled the packaging in 3D for Singalong Cola, High Kick, Loop Pop and Satin Swan.',
+  intro: 'I directed all nine projects at Vicion Multimedia Production. I modeled the packaging in 3D for Singalong Cola, High Kick, Loop Pop, Satin Swan and Fizzwren.',
   /* Gerald, 2026-12-31: professional and positive, hands-on creative work plus AI-assisted
      tools. Same sentence as his portfolio PDF. "Self-initiated" stays, so employers do not
      read the studio's own brands as client work. */
@@ -158,7 +158,7 @@ export const ABOUT_PAGE = {
   teamIntro: 'A note like “make it pop” leaves the artist guessing. I’d rather point to the reflection hiding the label, then work with the artist to find a better angle for the light.',
   experienceEyebrow: '01 / Experience',
   experienceTitle: 'Where I’ve worked',
-  experienceIntro: 'My background spans character animation, product visualization and advertising. My current agency contract is part of my freelance practice.',
+  experienceIntro: 'My background spans character animation, product visualization and advertising. My agency work is part of my freelance practice.',
   capabilitiesEyebrow: '02 / Expertise',
   capabilitiesTitle: 'What I bring to the team',
   technicalEyebrow: 'Beyond the visuals',

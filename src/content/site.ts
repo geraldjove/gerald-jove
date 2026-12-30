@@ -78,7 +78,7 @@ export const SERVICES_TRANSITION = {
   "offerings": [
     {
       "name": "3D Product Visualization",
-      "description": "I directed the Fizzwren study. Compare the can’s wireframe with the finished render.",
+      "description": "I modeled the Fizzwren can. Compare its wireframe with the finished render.",
       "label": "View 3D Work",
       "category": "fizzwren",
       "href": "/creative-work/projects/fizzwren",

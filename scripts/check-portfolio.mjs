@@ -163,7 +163,7 @@ for (const slug of BRANDS) {
   check(detail.includes('Creative Direction') && detail.includes('Made with'), `Project: role and tools for ${slug}`)
   check(detail.includes('AI-Assisted Production'), `Project: AI-assisted credit for ${slug}`)
   // Gerald modelled the packs of the four 3D brands himself (2026-12-31); the older brands keep one role.
-  check(detail.includes('3D Pack Modeling') === NEW_BRANDS.includes(slug), `Project: modeling credit only where confirmed for ${slug}`)
+  check(detail.includes('3D Pack Modeling') === [...NEW_BRANDS, 'fizzwren'].includes(slug), `Project: modeling credit only where confirmed for ${slug}`)
   // Gerald's decision, 2026-12-18: project pages have no My contribution section.
   check(!/My contribution|class="contribution"/.test(detail), `Project: no contribution section for ${slug}`)
   check(!/I (?:modeled|modelled|rigged|rendered|textured|designed|drew|built|animated|made)\b|by myself|on my own/.test(detail), `Project: no hands-on production claim for ${slug}`)

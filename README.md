@@ -69,7 +69,7 @@ the studio Gerald directs. None of the brands is a client. `src/content/work-art
 images in `src/assets/work`, `src/assets/gallery` and `src/assets/film` are web-size copies
 made by a local importer that stays out of Git. Only these derivatives belong in the
 repository, never full-size masters or stock source files. Copy states Gerald's role as
-creative direction and AI-assisted production, plus 3D pack modeling on the four brands whose
+creative direction and AI-assisted production, plus 3D pack modeling on the five brands whose
 packs he modeled. Do not claim other hands-on production he did not do.
 
 ## Deployment
