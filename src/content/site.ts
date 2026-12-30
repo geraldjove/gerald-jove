@@ -73,12 +73,12 @@ export const NEWSLETTER_VISIBLE = false
 
 export const SERVICES_TRANSITION = {
   "eyebrow": "Capabilities",
-  "title": "See what I can create.",
-  "intro": "From product renders to animation, I create visuals from the ground up for brands and creative teams.",
+  "title": "I model products and direct ads.",
+  "intro": "I work alongside artists on lighting and motion. I also direct AI-assisted production and build tools for the team.",
   "offerings": [
     {
       "name": "3D Product Visualization",
-      "description": "Realistic product renders, from the first model to the final image.",
+      "description": "Compare the wireframe with the finished render of the Fizzwren can.",
       "label": "View 3D Work",
       "category": "fizzwren",
       "href": "/creative-work/projects/fizzwren",
@@ -86,15 +86,15 @@ export const SERVICES_TRANSITION = {
     },
     {
       "name": "Advertising Creative",
-      "description": "Product-focused visuals built for campaigns and digital ads.",
+      "description": "Golden Coop’s rooster greets you at the counter and in the ads.",
       "label": "View Ads",
       "category": "golden-coop",
       "href": "/creative-work/gallery/golden-coop",
       "id": "managed-ad-creative"
     },
     {
-      "name": "Animation & Character Design",
-      "description": "Character performance, product reveals and camera movement for stories that need more than a still image.",
+      "name": "Motion Design",
+      "description": "In Golden Coop’s film, labels appear one by one around the meal before Kiko invites you to lunch.",
       "label": "Watch the Films",
       "category": "motion",
       "href": "/creative-work#motion",
@@ -102,8 +102,8 @@ export const SERVICES_TRANSITION = {
     },
     {
       "name": "Creative Technology & Automation",
-      "description": "Tools for repetitive production tasks, from arranging layers to revising an animation without rebuilding it.",
-      "label": "Explore the After Effects case study",
+      "description": "I built Radial Carousel with AI-assisted development. Editors can adjust spacing and motion in one panel.",
+      "label": "How it works",
       "category": "creative-technology",
       "href": "/about#creative-technology",
       "id": "creative-automation-systems"
@@ -112,24 +112,24 @@ export const SERVICES_TRANSITION = {
   "processHeading": "How we’ll work together",
   "steps": [
     {
-      "title": "Understand the idea",
-      "body": "We start with your product, audience and what you want the visuals to achieve."
+      "title": "Read the brief",
+      "body": "We agree on who will see the work and what they should notice about the product."
     },
     {
-      "title": "Find the direction",
-      "body": "I explore visual ideas that fit your brand and the needs of the project."
+      "title": "Plan the shots",
+      "body": "I explore scenes with AI tools and brief the artists on framing and lighting."
     },
     {
-      "title": "Bring it to life",
-      "body": "I create the visuals, refine the details and use your feedback to guide the work."
+      "title": "Review the drafts",
+      "body": "I check the packaging and colors against your references. I turn feedback into edits for the team."
     },
     {
       "title": "Prepare for delivery",
-      "body": "The final assets are prepared for the agreed formats and platforms."
+      "body": "I adapt the same scene for still ads, short videos and social posts."
     }
   ],
-  "contactTitle": "Let’s make something worth looking at.",
-  "contactBody": "Have a project in mind? Tell me what you’re working on."
+  "contactTitle": "Hiring for a creative role?",
+  "contactBody": "Tell me about your team and what I’d work on first."
 } as const
 
 export const META = {
@@ -139,7 +139,7 @@ export const META = {
   },
   services: {
     title: '3D Product Rendering, Advertising & Animation — Gerald Jove',
-    description: '3D product rendering, digital advertising, product animation and creative production support for brands and agencies.',
+    description: 'Gerald Jove models products in 3D and directs AI-assisted ads and films. He builds tools for artists in Maya and After Effects.',
   },
   about: {
     title: ABOUT_PAGE.metaTitle,
@@ -148,15 +148,15 @@ export const META = {
   contact: {
     // Employer redesign 2026-12-10: reuses the nav label and the approved Contact head and lede.
     title: 'Contact — Gerald Jove',
-    description: 'Contact Gerald Jove about a role on your creative team, a 3D product campaign or help with a production workflow.',
+    description: 'Contact Gerald Jove about a remote 3D artist role, a product campaign or tools for your creative team. Based in the Philippines (UTC+8).',
   },
   thankYou: {
     title: 'Thanks for Reaching Out — Gerald Jove',
-    description: 'Your message has been sent. I’ll read through your details and get back to you by email. In the meantime, feel free to explore more of my creative work.',
+    description: 'Your message has been sent. I’ll reply by email.',
   },
   notFound: {
     title: 'Page Not Found — Gerald Jove',
-    description: 'Find your way back to Gerald Jove’s portfolio or contact him about your next project.',
+    description: 'Return to Gerald Jove’s homepage or browse his 3D product work and films.',
   },
 } as const
 
@@ -165,6 +165,6 @@ export const OG_DEFAULTS = META.home
 export const NOT_FOUND = {
   eyebrow: '404 — Page not found',
   heading: 'Well, that’s out of frame.',
-  body: 'The page you’re looking for may have moved or no longer exists. You can still explore my portfolio or get in touch about your next project.',
+  body: 'This link may be out of date. Go back to the homepage or browse my current work.',
   homeLabel: 'Back to Home',
 } as const

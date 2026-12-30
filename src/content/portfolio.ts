@@ -21,7 +21,7 @@ export const PROFILE = {
 
 export const PORTFOLIO_LINKS = {
   work: { label: 'View My Work', href: '/creative-work' },
-  about: { label: 'Get to Know Me', href: '/about' },
+  about: { label: 'About me', href: '/about' },
   contact: { label: 'Contact', href: '/contact' },
   /* Gerald's decision, 2026-12-10: a public CV built from the master résumé with
      phone and email removed (docs/2026-12-10-employer-redesign/build-public-cv.mjs,
@@ -32,16 +32,16 @@ export const PORTFOLIO_LINKS = {
 /* Employer-facing edit. Keep the availability sentence and credits intact. */
 export const HOME_PAGE = {
   lede: 'I help teams choose which product details to show. I brief artists, review drafts and build 3D scenes alongside them, combining hands-on 3D with AI-assisted production.',
-  allProjects: 'All projects',
+  allProjects: 'All case studies',
   workJump: 'Selected work',
   reelJump: 'Brand film',
-  moreWork: 'More work',
+  moreWork: 'Websites',
   projectLink: 'View project',
   next: 'Next project',
   previous: 'Previous project',
   approach: 'How I work',
   approachTitle: 'Before I build the scene, I ask what the viewer needs to see.',
-  approachText: 'If the finish matters, I’ll suggest a close-up. If the point is how the lid opens, I’ll show it in motion. That gives the team a reason for each shot and a clear way to review it.',
+  approachText: 'For Satin Swan, the light had to show what each package was made of. A narrow highlight follows the curve of the gold cap. Soft light falls across the paper soap box.',
   approachLink: 'How I work with artists',
   availability: 'Open to remote full-time roles from January 2027.',
   metaTitle: 'Gerald Jove — 3D Artist & Creative Technologist',
@@ -49,22 +49,22 @@ export const HOME_PAGE = {
   workTitle: 'Selected work',
   workLink: 'All case studies',
   reelTitle: 'In motion',
-  selectedReelIntro: 'Golden Coop’s Sulit Meal in 30 seconds: the crunch, the price, the mascot and one clear next step.',
+  selectedReelIntro: 'Golden Coop’s 30-second film opens on crispy chicken and rice. Kiko the rooster invites you to lunch.',
   reelSummaryLabel: 'Read a scene guide',
   reelFallback: 'Open the video file',
   toolsTitle: 'Tools I build',
-  toolsIntro: 'When an edit takes longer to set up than to make, I look for a way to give that time back to the artist.',
-  toolsCaseStudyLabel: 'Read my process',
+  toolsIntro: 'I use AI-assisted development to build tools for artists in Maya and After Effects.',
+  toolsCaseStudyLabel: 'How it works',
   closingTitle: 'What is your team working on?',
   aboutIntro: 'Tell me about the role, who I’d work with and the first project we’d tackle together.',
 } as const
 
 export const WORK_PAGE = {
-  metaTitle: 'Brand, Ad & Motion Portfolio — Gerald Jove',
+  metaTitle: '3D Product Ads, Brand Identities & Films — Gerald Jove',
   description: 'Self-initiated case studies from Gerald Jove’s studio: brand identities, ads, 3D renders and films, combining hands-on 3D with AI-assisted production.',
   /* No eyebrow since 2026-12-10: the Case studies | Gallery switch (WORK_VIEWS) sits there. */
   title: 'Selected work',
-  intro: 'Nine brands from my studio, Vicion Multimedia Production. Open a project to see the finished work and the calls I made along the way.',
+  intro: 'I directed all nine projects at Vicion Multimedia Production. I modeled the packaging in 3D for Singalong Cola, High Kick, Loop Pop and Satin Swan.',
   /* Gerald, 2026-12-31: professional and positive, hands-on creative work plus AI-assisted
      tools. Same sentence as his portfolio PDF. "Self-initiated" stays, so employers do not
      read the studio's own brands as client work. */
@@ -74,9 +74,9 @@ export const WORK_PAGE = {
   enlargeLabel: 'View larger image',
   motionEyebrow: 'Motion Design',
   motionTitle: 'In motion',
-  motionIntro: 'Two 30-second brand films with voice-over and captions, and two silent 11-second product films made in 3D. Each one follows a single idea from the brand’s ads.',
+  motionIntro: 'Golden Coop and Wingtill each have a 30-second film with voice-over and captions. The 11-second films for Singalong Cola and High Kick are silent.',
   contactTitle: HOME_PAGE.closingTitle,
-  roleLabel: 'Role',
+  roleLabel: 'My role in this self-initiated study',
   toolsLabel: 'Made with',
   filmTitle: 'The film',
   siteLabel: 'Visit the live site',
@@ -89,7 +89,7 @@ export const WORK_PAGE = {
    approved Work copy. */
 export const GALLERY_PAGE = {
   metaTitle: 'Ad Gallery — Gerald Jove',
-  description: 'Feed ads for nine brands from Vicion Multimedia Production, Gerald Jove’s studio.',
+  description: 'Browse social ads for nine original brands from Gerald Jove’s studio, combining creative direction with AI-assisted production.',
   title: 'Gallery',
   assetCredit: WORK_PAGE.assetCredit,
   enlargeLabel: WORK_PAGE.enlargeLabel,
@@ -100,8 +100,8 @@ export const GALLERY_PAGE = {
   backLabel: '← Back to Gallery',
   albumCount: '{count} ads',
   moreAlbums: 'More albums',
-  albumMetaTitle: '{album} — Gallery | Gerald Jove',
-  albumDescription: '{album}: feed ads from Vicion Multimedia Production, Gerald Jove’s studio.',
+  albumMetaTitle: '{album} — Ad Gallery | Gerald Jove',
+  albumDescription: 'See {count} ads for {album}, an original brand from Gerald Jove’s studio. Creative direction with AI-assisted production.',
 } as const
 
 /** The switch at the top of both Work views. Replaces the "Work" eyebrow there. */
@@ -147,10 +147,10 @@ export const MEDIA_COPY = {
 
 export const ABOUT_PAGE = {
   metaTitle: 'About Gerald Jove — 3D Artist & Creative Technologist',
-  description: 'Meet Gerald Jove, a 3D artist with over eight years of experience in creative production, product visuals and creative technology.',
+  description: 'Gerald Jove has over eight years in 3D and multimedia production. He directs AI-assisted ads and builds tools for Maya and After Effects.',
   eyebrow: 'Gerald Jove / 3D Artist & Creative Technologist',
   title: 'I turn a brief into shots we can build.',
-  lede: 'I’m Gerald, a 3D artist with over eight years in animation and multimedia production. Since February 2025, I’ve worked remotely with a US creative agency. When I brief another artist, I start with what the viewer needs to see. For a hinged gum tin, I used a top view to show the printed lid and an open view to show the depth of the tray.',
+  lede: 'I’m Gerald, a 3D artist with over eight years in animation and multimedia production. Since February 2025, I’ve worked remotely with a US creative agency. When I brief another artist, I start with what the viewer needs to see. For Singalong Cola, one of my studio’s own brands, the drink had to look cold. So one shot moves in close on the water beading on the can I modeled.',
   teamIntro: 'A note like “make it pop” leaves the artist guessing. I’d rather point to the reflection hiding the label, then work with the artist to find a better angle for the light.',
   experienceEyebrow: '01 / Experience',
   experienceTitle: 'Where I’ve worked',
@@ -160,7 +160,7 @@ export const ABOUT_PAGE = {
   technicalEyebrow: 'Beyond the visuals',
   technicalTitle: 'I build tools, too.',
   technicalIntro: 'In After Effects, I wanted editors to be able to change a whole carousel without moving each layer by hand.',
-  technicalExamples: 'I use AI-assisted development to build and test tools in Python, JavaScript and TypeScript. I start with a task I can watch an artist do, like setting up a Maya scene or adjusting the spacing in an After Effects layout.',
+  technicalExamples: 'I use AI-assisted development to build and test tools in Python, JavaScript and TypeScript. In Maya, my tools help artists duplicate a lighting rig or frame a product shot.',
   toolsEyebrow: '03 / My toolkit',
   toolsTitle: 'The tools behind my work',
   toolsIntro: 'I use these for production, review and AI-assisted development.',
@@ -168,7 +168,7 @@ export const ABOUT_PAGE = {
   educationTitle: 'Education and training',
   // Employer redesign 2026-12-10: the shared closing line replaces a generic slogan (audit F6).
   contactTitle: HOME_PAGE.closingTitle,
-  contactBody: 'Tell me what you need from the person joining your team. I can walk you through a relevant piece of work.',
+  contactBody: 'Send me the job description. I can walk you through a project that fits the role.',
 } as const
 
 // Public tool documentation; no client screenshots or source files are needed.
@@ -252,7 +252,7 @@ export const EXPERIENCE = [
 export const CAPABILITIES = [
   {
     "title": "3D Product Visualization",
-    "description": "I check the model against the product, then use lighting to separate metal, paper and plastic."
+    "description": "I check the model against the product. Then I adjust the lighting so metal, paper and plastic look distinct."
   },
   {
     "title": "Motion Design",

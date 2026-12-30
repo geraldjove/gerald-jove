@@ -83,7 +83,7 @@ const featured: Record<string, Featured> = {
     slug: 'golden-coop',
     lead: {
       title: 'Golden Coop — Identity, Ads, Film & Ordering Site',
-      caption: 'A fried-chicken counter for students after class and families at Sunday lunch. Kiko, a rooster with a chef’s hat for a comb, greets you at the door.',
+      caption: 'Kiko, the Golden Coop rooster, wears a chef’s hat for a comb. Look for him on the takeout bag, above the counter and in the film.',
       frames: frames('golden-coop'),
     },
     tools: 'Illustrator · Photoshop · After Effects · Next.js · Licensed stock photography',
@@ -94,7 +94,7 @@ const featured: Record<string, Featured> = {
     slug: 'wingtill',
     lead: {
       title: 'Wingtill — Identity, Ads, Film & Landing Page',
-      caption: 'A digital wallet for families sending money home and shops taking QR payments. Every screen shows who you are paying and how much before you tap Send.',
+      caption: 'A digital wallet for families sending money home. Before a transfer goes through, the app shows who you are paying and how much.',
       frames: frames('wingtill'),
     },
     tools: 'Illustrator · Photoshop · After Effects · Next.js · Licensed stock photography',
@@ -105,7 +105,7 @@ const featured: Record<string, Featured> = {
     slug: 'cozy-bowl',
     lead: {
       title: 'Cozy Bowl — Identity, Packaging & Ads',
-      caption: 'Instant mami and pancit for late study nights and for family abroad. One curl above the bowl reads as a noodle and as a trail of steam.',
+      caption: 'In the Cozy Bowl logo, one curl doubles as a noodle and a trail of steam. It appears on the mami and pancit packs and on the shipping carton.',
       frames: frames('cozy-bowl'),
     },
     tools: 'Illustrator · Photoshop · Licensed stock photography',
@@ -114,7 +114,7 @@ const featured: Record<string, Featured> = {
     slug: 'palmlull',
     lead: {
       title: 'Palmlull — Identity, Ads & Storefront',
-      caption: 'Black basics for people who move between the street and the mall. A Manila street awning became the orange cut in the hem.',
+      caption: 'A Manila street awning inspired the orange print on Palmlull’s black tees. The same shape appears on the hang tag.',
       frames: frames('palmlull'),
     },
     tools: 'Illustrator · Photoshop · Next.js · Licensed stock photography',
@@ -124,7 +124,7 @@ const featured: Record<string, Featured> = {
     slug: 'fizzwren',
     lead: {
       title: 'Fizzwren — Identity, Blender Renders & Ads',
-      caption: 'Sparkling water in calamansi, mango and pomelo, sold in a tall, slim can. A small, loud wren gives the brand its name and its mark.',
+      caption: 'Sparkling water in calamansi, mango and pomelo, named after a small, loud wren. One picture sets the can’s wireframe beside the finished render.',
       frames: frames('fizzwren'),
     },
     tools: 'Blender · Illustrator · Photoshop',

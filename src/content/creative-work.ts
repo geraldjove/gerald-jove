@@ -78,5 +78,5 @@ export const WITHDRAWN_ALBUMS = [
 export const WITHDRAWN_WORK = {
   eyebrow: 'Portfolio Archive',
   description: 'This project is no longer part of my public portfolio.',
-  note: 'Explore my latest selection of 3D product visuals, advertising creative and motion design.',
+  note: 'See 3D product ads and films for my studio’s own brands.',
 } as const

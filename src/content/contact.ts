@@ -60,7 +60,7 @@ export const FIELDS: Field[] = [
     node: '33:519',
     type: 'email',
     required: true,
-    placeholder: 'you@company.com',
+    placeholder: 'Where should I reply?',
     autocomplete: 'email',
   },
   {
@@ -69,7 +69,7 @@ export const FIELDS: Field[] = [
     node: '33:521',
     type: 'text',
     required: false,
-    placeholder: 'Your company name',
+    placeholder: 'Company or team name',
     autocomplete: 'organization',
   },
   {
@@ -93,7 +93,7 @@ export const FIELDS: Field[] = [
     node: '33:525',
     type: 'textarea',
     required: true,
-    placeholder: 'What would you like us to work on together?',
+    placeholder: 'What would you like me to take on first?',
   },
 ]
 
@@ -102,7 +102,7 @@ export const CONTACT = {
   /* Audit §5 contact head, 2026-12-10. The audit's "Email me at … or use the
      form." opening is left out: Gerald chose to show no email address. */
   h1: 'Tell me about the role.',
-  lede: 'What would you want me to take on first? Share the job description or a few lines about your team. For a project, a rough brief is enough.',
+  lede: 'Open to remote full-time roles from January 2027. Send the job description or a few lines about your team.',
   /* The client sales questions were removed 2026-12-10 (audit F3); nothing replaces them. */
   body: [] as string[],
   locationLabel: 'Based in:',
@@ -114,16 +114,16 @@ export const CONTACT = {
   // The job question leads: most visitors are now hiring, not commissioning.
   questions: [
     {
-      question: 'Can I contact you about a job or creative role?',
-      answer: 'Absolutely. Tell me about your team, the role and what you’re looking for.',
+      question: 'What kind of role are you looking for?',
+      answer: 'A remote full-time role in 3D, motion or creative production, where hands-on craft and AI-assisted tools work together.',
     },
     {
       question: 'What should I include in my message?',
-      answer: 'For a role, the team, responsibilities and working hours are helpful. For a project, tell me what you want to show and where the work will appear.',
+      answer: 'For a role, include the main responsibilities, working hours and time zone. For a project, tell me where the work will appear.',
     },
     {
       question: 'What if I only have a rough idea?',
-      answer: 'That’s fine. We can start with your idea and work out the creative direction from there.',
+      answer: 'A rough brief is enough. Start with the product and what you want people to notice.',
     },
     {
       question: 'Do you use AI in your work?',
@@ -131,14 +131,14 @@ export const CONTACT = {
     },
   ],
   success: {
-    heading: 'Your message is on its way.',
-    body: 'Thanks for reaching out. I’ll read your message and get back to you by email.',
+    heading: 'Your message has been sent.',
+    body: 'Thanks for reaching out. I’ll reply by email.',
     link: WORK_CTA,
   },
   error: {
     heading: 'Your message couldn’t be sent.',
     fallbackBlank: 'contactErrorFallback',
-    neutralBody: 'Your details are still here. Please try sending your message again.',
+    neutralBody: 'Your message is still in the form. Please try again.',
     returnLabel: 'Return to Form',
   },
 } as const
@@ -161,6 +161,6 @@ export const DIALOGS = {
 
 export const THANK_YOU = {
   h1: 'Thanks for reaching out.',
-  body: 'Your message has been sent. I’ll read through your details and get back to you by email. In the meantime, feel free to explore more of my creative work.',
+  body: 'Your message has been sent. I’ll reply by email.',
   link: WORK_CTA,
 } as const

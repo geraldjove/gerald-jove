@@ -88,7 +88,7 @@ const albumEntries: readonly AlbumEntry[] = [
     images: [
       { file: 'wingtill-ad-01', label: 'Send in 3 taps', focus: 30, alt: 'Wingtill ad: a phone confirms PHP 350.00 sent to Mama, beside the headline Send in 3 taps and the steps Select, Review, Send.' },
       { file: 'wingtill-ad-02', label: 'Pay bills early.', focus: 30, alt: 'Wingtill ad: a phone shows a PHP 480 water bill paid on the 12th, due the 15th, beside the headline Pay bills early.' },
-      { file: 'wingtill-ad-03', label: 'For Nanay', focus: 35, alt: 'Wingtill ad: two women hug beside a card reading To Nanay, PHP 3,000, under the headline For Nanay.' },
+      { file: 'wingtill-ad-03', label: 'For Nanay', focus: 35, alt: 'Wingtill ad: two women hug under the headline For Nanay. A card below them reads To Nanay, PHP 3,000.' },
       { file: 'wingtill-ad-04', label: 'At the palengke', focus: 35, alt: 'Wingtill ad: a market vendor smiles beside a Wingtill QR stand, under the headline At the palengke.' },
       { file: 'wingtill-ad-05', label: 'Save for a camera', focus: 30, alt: 'Wingtill ad: a vintage camera above a savings bar at PHP 3,000 of PHP 5,000, under the headline Save for a camera.' },
       { file: 'wingtill-ad-06', label: 'Sure it’s them?', focus: 30, alt: 'Wingtill ad: a phone shows a Check first screen for a transfer to Nico, beside the headline Sure it’s them? and a scam check tip.' },
@@ -116,13 +116,13 @@ const albumEntries: readonly AlbumEntry[] = [
   {
     slug: 'palmlull', title: 'Palmlull', cover: 'palmlull-ad-01',
     images: [
-      { file: 'palmlull-ad-01', label: 'City Shade', focus: 25, alt: 'Palmlull ad: a man in a black tee leans on a concrete wall, above the words Lookbook 01, City Shade, Sa lilim ng Maynila.' },
+      { file: 'palmlull-ad-01', label: 'City Shade', focus: 25, alt: 'Palmlull ad: a man in a black tee stands by a concrete wall. Below him are the words Lookbook 01, City Shade, Sa lilim ng Maynila.' },
       { file: 'palmlull-ad-02', label: '3 tees for ₱999', focus: 35, alt: 'Palmlull ad: three black tees with orange cut-hem prints, under the headline 3 tees for ₱999.' },
       { file: 'palmlull-ad-03', label: 'Mira', focus: 30, alt: 'Palmlull ad: a smiling woman in a black crew tee beside the words City Basics, Mira, in the black crew tee.' },
       { file: 'palmlull-ad-04', label: 'Manila afternoons', focus: 35, alt: 'Palmlull ad: a man in an oversized black tee beside the tee’s back print, under the headline Manila afternoons.' },
       { file: 'palmlull-ad-05', label: 'Rain shell', focus: 25, alt: 'Palmlull ad: a woman in a black hooded rain shell by a concrete wall, above the words Outerwear, Rain shell.' },
       { file: 'palmlull-ad-06', label: 'First day fit', focus: 40, alt: 'Palmlull ad: a washed black tee laid flat with a backpack and a notebook, under the headline First day fit.' },
-      { file: 'palmlull-ad-07', label: 'Pasko na.', focus: 40, alt: 'Palmlull ad: a gift box and a kraft Palmlull bag beside the headline Pasko na. and the line Tees, boxed and ready to give.' },
+      { file: 'palmlull-ad-07', label: 'Pasko na.', focus: 40, alt: 'Palmlull ad: a gift box and a kraft Palmlull bag beside “Pasko na.” The line below reads “Tees, boxed and ready to give.”' },
       { file: 'palmlull-ad-08', label: 'Shaped by Manila', focus: 40, alt: 'Palmlull ad: close-ups of black fabric with an orange cut-hem print, under the headline Shaped by Manila.' },
       { file: 'palmlull-ad-09', label: 'Drops online in 24 hours', focus: 30, alt: 'Palmlull ad: a woman in a black tee beside a Palmlull hang tag, above the line Drops online in 24 hours.' },
       { file: 'palmlull-ad-10', label: 'Now open', focus: 40, alt: 'Palmlull ad: a lit Palmlull sign over a store entrance, under the headline Now open and the line City Shade is here.' },
@@ -131,7 +131,7 @@ const albumEntries: readonly AlbumEntry[] = [
   {
     slug: 'fizzwren', title: 'Fizzwren', cover: 'fizzwren-ad-02',
     images: [
-      { file: 'fizzwren-ad-01', label: 'A little bird told me.', focus: 35, alt: 'Fizzwren ad: a lime-green calamansi can beaded with condensation, under the headline A little bird told me. and a Serve cold sticker.' },
+      { file: 'fizzwren-ad-01', label: 'A little bird told me.', focus: 35, alt: 'Fizzwren ad: a lime-green calamansi can beaded with condensation under the headline “A little bird told me.” A sticker reads “Serve cold.”' },
       { file: 'fizzwren-ad-02', label: 'Calamansi, mango or pomelo?', focus: 45, alt: 'Fizzwren ad: calamansi, mango and pomelo cans side by side under the headline Calamansi, mango or pomelo?' },
       { file: 'fizzwren-ad-03', label: 'Hear that?', focus: 50, alt: 'Fizzwren ad: a close-up of an opened can, its pull tab raised and bubbles rising, under the headline Hear that?' },
       { file: 'fizzwren-ad-04', label: 'Calamansi on ice.', focus: 45, alt: 'Fizzwren ad: a calamansi can falling between clear ice cubes on violet, under the headline Calamansi on ice.' },
