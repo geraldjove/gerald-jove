@@ -15,14 +15,17 @@ export interface WorkImage {
   alt: string
 }
 export type StudyArtwork = Readonly<Record<string, readonly (readonly WorkImage[])[]>>
-/** A self-hosted film: user-started, captioned, described for screen readers. */
+/** A self-hosted film: user-started, captioned when it has sound, described for screen readers. */
 export interface ReelAsset {
   id: string
   label: string
   src: string
   poster: string
   posterAlt: string
-  captions: string
+  /** Only films with sound have a captions file. */
+  captions?: string
+  /** A 9:16 film. */
+  portrait?: boolean
   summary: string
 }
 
@@ -42,6 +45,10 @@ import goldenCoopCaptions from '@/assets/film/golden-coop-film.en.vtt?url'
 import wingtillFilm from '@/assets/film/wingtill-film.mp4?url'
 import wingtillPoster from '@/assets/film/wingtill-film-poster.webp?url'
 import wingtillCaptions from '@/assets/film/wingtill-film.en.vtt?url'
+import singalongFilm from '@/assets/film/singalong-film.mp4?url'
+import singalongPoster from '@/assets/film/singalong-film-poster.webp?url'
+import highKickFilm from '@/assets/film/high-kick-film.mp4?url'
+import highKickPoster from '@/assets/film/high-kick-film-poster.webp?url'
 
 export const films = {
   'golden-coop': {
@@ -62,11 +69,49 @@ export const films = {
     captions: wingtillCaptions,
     summary: 'A 30-second film with voice-over on a deep violet background. The words Send in 3 taps appear beside a phone. The three steps follow on screen: select Nanay, review the name and amount, PHP 3,000, then send. Two women hug under the line For Nanay. A water bill is paid on the 12th, three days before it is due. Five features appear as icons: send money, pay bills, pay by QR, split the bill and save for a goal. The film ends on Get Wingtill and the line Check the name before you send.',
   },
+  singalong: {
+    id: 'singalong-film',
+    label: 'Singalong Cola: 3D product film',
+    src: singalongFilm,
+    poster: singalongPoster,
+    posterAlt: 'Singalong film: a red cola can lying on ice cubes.',
+    portrait: true,
+    summary: 'An 11-second silent film. A red Singalong Cola can lies on ice cubes. A close-up follows the water beading on its label, then cola and ice fill a glass. The can and the glass end side by side on red, with the Vicion name.',
+  },
+  'high-kick': {
+    id: 'high-kick-film',
+    label: 'High Kick: 3D product film',
+    src: highKickFilm,
+    poster: highKickPoster,
+    posterAlt: 'High Kick film: a red Spiced Vinegar snack noodle pack among red chilies.',
+    portrait: true,
+    summary: 'An 11-second silent film. Chopsticks hold a lift of glossy noodles above a full plate. A red Spiced Vinegar pack appears among chilies, then a green Soy-Calamansi pack among calamansi. Both packs end side by side on purple, with the Vicion name.',
+  },
 } as const satisfies Record<string, ReelAsset>
 
-/** Home and the top of Work show one film; Work's motion section shows both. */
+/** Home and the top of Work show one film; Work's motion section shows them all. */
 export const reel: ReelAsset = films['golden-coop']
 
+import singalongWide from '@/assets/work/singalong-wide.jpg'
+import singalongAd1 from '@/assets/gallery/singalong-ad-01.jpg'
+import singalongAd2 from '@/assets/gallery/singalong-ad-02.jpg'
+import singalongAd3 from '@/assets/gallery/singalong-ad-03.jpg'
+import singalongAd4 from '@/assets/gallery/singalong-ad-04.jpg'
+import highKickWide from '@/assets/work/high-kick-wide.jpg'
+import highKickAd1 from '@/assets/gallery/high-kick-ad-01.jpg'
+import highKickAd2 from '@/assets/gallery/high-kick-ad-02.jpg'
+import highKickAd5 from '@/assets/gallery/high-kick-ad-05.jpg'
+import highKickAd9 from '@/assets/gallery/high-kick-ad-09.jpg'
+import loopPopWide from '@/assets/work/loop-pop-wide.jpg'
+import loopPopAd1 from '@/assets/gallery/loop-pop-ad-01.jpg'
+import loopPopAd2 from '@/assets/gallery/loop-pop-ad-02.jpg'
+import loopPopAd3 from '@/assets/gallery/loop-pop-ad-03.jpg'
+import loopPopAd4 from '@/assets/gallery/loop-pop-ad-04.jpg'
+import satinSwanWide from '@/assets/work/satin-swan-wide.jpg'
+import satinSwanAd1 from '@/assets/gallery/satin-swan-ad-01.jpg'
+import satinSwanAd2 from '@/assets/gallery/satin-swan-ad-02.jpg'
+import satinSwanAd3 from '@/assets/gallery/satin-swan-ad-03.jpg'
+import satinSwanAd4 from '@/assets/gallery/satin-swan-ad-04.jpg'
 import goldenCoopMockup1 from '@/assets/work/golden-coop-mockup-1.jpg'
 import goldenCoopMockup2 from '@/assets/work/golden-coop-mockup-2.jpg'
 import goldenCoopMockup3 from '@/assets/work/golden-coop-mockup-3.jpg'
@@ -109,6 +154,26 @@ import fizzwrenAd6 from '@/assets/gallery/fizzwren-ad-06.jpg'
  * screen of each approved home-page design, desktop then phone.
  */
 export const artwork: StudyArtwork = {
+  singalong: [
+    [{ source: singalongWide, alt: 'A red Singalong Cola can beaded with water, tilted between flying ice cubes on red and orange.' }],
+    [{ source: singalongAd1, alt: 'Singalong ad: a tilted red cola can among flying ice cubes, under the headline How cold can 3D get?' }, { source: singalongAd2, alt: 'Singalong ad: the flat red label beside a bare silver can, under the headline It starts as a label.' }],
+    [{ source: singalongAd3, alt: 'Singalong ad: rows of red cola cans under the headline One model. Enough to fill a shelf.' }, { source: singalongAd4, alt: 'Singalong ad: a close-up of water beads on the red label, under the headline Every drop is 3D.' }],
+  ],
+  'high-kick': [
+    [{ source: highKickWide, alt: 'A sealed red High Kick Spiced Vinegar snack noodle pack beside flying chilies and chopsticks lifting noodles from a bowl.' }],
+    [{ source: highKickAd1, alt: 'High Kick ad: a red snack noodle pack beside noodles lifted by chopsticks, under the headline Hungry yet?' }, { source: highKickAd2, alt: 'High Kick ad: the same noodles half as plain gray strands and half coated in sauce, under the headline Even the noodles are 3D.' }],
+    [{ source: highKickAd5, alt: 'High Kick ad: a red Spiced Vinegar pack on a heap of noodles, under the headline Vinegar belongs on noodles.' }, { source: highKickAd9, alt: 'High Kick ad: a pack standing in a boxing ring under spotlights, with the words Weighing in at 12 g.' }],
+  ],
+  'loop-pop': [
+    [{ source: loopPopWide, alt: 'Two Loop Pop fruit soda cans, pink Pineapple and Pink Guava and yellow Pineapple and Tamarind, between looping pinball tracks on turquoise.' }],
+    [{ source: loopPopAd1, alt: 'Loop Pop ad: a pink and a yellow soda can between looping pinball tracks, under the headline Two flavors. One 3D arcade.' }, { source: loopPopAd2, alt: 'Loop Pop ad: two round pinball tracks behind a pink can repeat the double O in its name, under the headline See the double O?' }],
+    [{ source: loopPopAd3, alt: 'Loop Pop ad: a pink Pineapple and Pink Guava can on turquoise, with a yellow rail and half a silver ball at the right edge.' }, { source: loopPopAd4, alt: 'Loop Pop ad: a yellow Pineapple and Tamarind can on purple, where the same rail and the other half of the silver ball continue.' }],
+  ],
+  'satin-swan': [
+    [{ source: satinSwanWide, alt: 'A dark Satin Swan Jasmine shampoo bottle with a gold cap among white jasmine flowers and flowing pink satin.' }],
+    [{ source: satinSwanAd1, alt: 'Satin Swan ad: a dark shampoo bottle with a gold cap among white jasmine flowers and red satin, under the headline Three ways to catch the light.' }, { source: satinSwanAd2, alt: 'Satin Swan ad: a close-up of the brushed gold cap, under the headline A ribbon of gold.' }],
+    [{ source: satinSwanAd3, alt: 'Satin Swan ad: a dark shampoo sachet with jasmine flowers, under the headline A glint on the folds.' }, { source: satinSwanAd4, alt: 'Satin Swan ad: a cream and plum soap box on a round stand, under the headline A soft wash of light.' }],
+  ],
   'golden-coop': [
     [{ source: goldenCoopMockup4, alt: 'A Golden Coop pickup counter in teal and timber, with a round Kiko sign above the menu boards.' }],
     [{ source: goldenCoopAd1, alt: 'Golden Coop ad: a piece of crispy chicken and a mound of rice under the headline Hear that crunch?' }, { source: goldenCoopAd5, alt: 'Golden Coop ad: Kiko the rooster chef says I saved you a seat! under the headline Meet Kiko!' }],

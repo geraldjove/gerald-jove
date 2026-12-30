@@ -6,11 +6,11 @@ const { asset, showGuide = true } = Astro.props
 // Unique per film, so a page can hold more than one player.
 const descriptionId = `${asset.id}-description`
 ---
-<div class="reel-player">
+<div class:list={['reel-player', { portrait: asset.portrait }]}>
   {/* Load the cover first. Let the visitor decide when to download the video. */}
-  <video controls playsinline preload="none" width="1920" height="1080" poster={asset.poster} aria-label={asset.label} aria-describedby={showGuide ? undefined : descriptionId}>
+  <video controls playsinline preload="none" width={asset.portrait ? 1080 : 1920} height={asset.portrait ? 1920 : 1080} poster={asset.poster} aria-label={asset.label} aria-describedby={showGuide ? undefined : descriptionId}>
     <source src={asset.src} type="video/mp4" />
-    <track kind="captions" src={asset.captions} srclang="en" label="English" />
+    {asset.captions && <track kind="captions" src={asset.captions} srclang="en" label="English" />}
     <a href={asset.src}>{copy.reelFallback}</a>
   </video>
   {showGuide ? <details>
@@ -21,6 +21,8 @@ const descriptionId = `${asset.id}-description`
 <style>
   .reel-player { margin-block: var(--spacing-gutter); }
   video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: var(--color-ink); }
+  .portrait { max-width: 26rem; margin-inline: auto; }
+  .portrait video { aspect-ratio: 9 / 16; }
   details { margin-top: calc(var(--spacing) * 3); color: var(--color-fg-muted); }
   summary { cursor: pointer; width: fit-content; }
   p { max-width: 60ch; margin-top: calc(var(--spacing) * 2); }

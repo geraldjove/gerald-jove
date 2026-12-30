@@ -30,4 +30,10 @@ const motion = Object.values(films)
 <style>
   .film-stack { display: grid; gap: var(--work-gap); }
   .film-stack :global(.reel-player) { margin-block: 0; }
+  /* The 9:16 films stand side by side under the wide ones; one per row on phones. */
+  @media (min-width: 40rem) {
+    .film-stack { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .film-stack :global(.reel-player:not(.portrait)) { grid-column: 1 / -1; }
+    .film-stack :global(.portrait) { width: 100%; }
+  }
 </style>

@@ -1,7 +1,8 @@
 /**
  * Work → Gallery: the approved feed ads from Vicion Multimedia Production at their
  * 1080 × 1350 delivery size: ten per brand, and the seven Fizzwren ads published
- * on vicion.io (numbers 1, 2, 3, 4, 6, 8 and 10 of its set).
+ * on vicion.io (numbers 1, 2, 3, 4, 6, 8 and 10 of its set). Added 2026-12-31: four
+ * 3D slides each for Singalong, High Kick, Loop Pop and Satin Swan, and six High Kick ads.
  *
  * Replaced the agency gallery on 2026-12-18 at Gerald's request. These brands were
  * created by the studio, so albums are named by brand. That differs from the old
@@ -25,6 +26,48 @@ export interface GalleryAlbum { slug: string; title: string; href: string; cover
 const sources = import.meta.glob<ImageMetadata>('/src/assets/gallery/*.jpg', { eager: true, import: 'default' })
 
 const albumEntries: readonly AlbumEntry[] = [
+  {
+    slug: 'singalong', title: 'Singalong Cola', cover: 'singalong-ad-01',
+    images: [
+      { file: 'singalong-ad-01', label: 'How cold can 3D get?', focus: 0, alt: 'Singalong ad: a tilted red cola can among flying ice cubes, under the headline How cold can 3D get?' },
+      { file: 'singalong-ad-02', label: 'It starts as a label.', focus: 0, alt: 'Singalong ad: the flat red label beside a bare silver can, under the headline It starts as a label.' },
+      { file: 'singalong-ad-03', label: 'One model.', focus: 0, alt: 'Singalong ad: rows of red cola cans under the headline One model. Enough to fill a shelf.' },
+      { file: 'singalong-ad-04', label: 'Every drop is 3D.', focus: 0, alt: 'Singalong ad: a close-up of water beads on the red label, under the headline Every drop is 3D.' },
+    ],
+  },
+  {
+    slug: 'high-kick', title: 'High Kick', cover: 'high-kick-ad-01',
+    images: [
+      { file: 'high-kick-ad-01', label: 'Hungry yet?', focus: 0, alt: 'High Kick ad: a red snack noodle pack beside noodles lifted by chopsticks, under the headline Hungry yet?' },
+      { file: 'high-kick-ad-02', label: 'Even the noodles are 3D.', focus: 0, alt: 'High Kick ad: the same noodles half as plain gray strands and half coated in sauce, under the headline Even the noodles are 3D.' },
+      { file: 'high-kick-ad-03', label: 'Chili Red', focus: 0, alt: 'High Kick ad: a red Spiced Vinegar pack among red chilies, under the headline Chili Red.' },
+      { file: 'high-kick-ad-04', label: 'Citrus Green', focus: 0, alt: 'High Kick ad: a green Soy-Calamansi pack among calamansi and leaves, under the headline Citrus Green.' },
+      { file: 'high-kick-ad-05', label: 'Vinegar belongs on noodles.', focus: 0, alt: 'High Kick ad: a red Spiced Vinegar pack on a heap of noodles, under the headline Vinegar belongs on noodles.' },
+      { file: 'high-kick-ad-06', label: '3 PM. Bring a fork.', focus: 0, alt: 'High Kick ad: a green Soy-Calamansi pack beside calamansi on pale green, with the words 3 PM. Bring a fork.' },
+      { file: 'high-kick-ad-07', label: 'Spiced Vinegar or Soy-Calamansi?', focus: 0, alt: 'High Kick ad: a red and a green pack on a split background, with the words Spiced Vinegar or Soy-Calamansi? You’re the tiebreaker.' },
+      { file: 'high-kick-ad-08', label: '“One bite lang.”', focus: 0, alt: 'High Kick ad: two red packs beside a dark pack outline reading Grab an extra pack, under the quote One bite lang.' },
+      { file: 'high-kick-ad-09', label: 'Weighing in at 12 g…', focus: 0, alt: 'High Kick ad: a pack standing in a boxing ring under spotlights, with the words Weighing in at 12 g and High Kick!' },
+      { file: 'high-kick-ad-10', label: '2 packs for ₱10', focus: 45, alt: 'High Kick ad: a red and a green pack on yellow above the offer 2 packs for ₱10, Friday, Jan 15, 2027 only.' },
+    ],
+  },
+  {
+    slug: 'loop-pop', title: 'Loop Pop', cover: 'loop-pop-ad-01',
+    images: [
+      { file: 'loop-pop-ad-01', label: 'Two flavors. One 3D arcade.', focus: 0, alt: 'Loop Pop ad: a pink and a yellow soda can between looping pinball tracks, under the headline Two flavors. One 3D arcade.' },
+      { file: 'loop-pop-ad-02', label: 'See the double O?', focus: 0, alt: 'Loop Pop ad: two round pinball tracks behind a pink can repeat the double O in its name, under the headline See the double O?' },
+      { file: 'loop-pop-ad-03', label: 'Pineapple + Pink Guava', focus: 0, alt: 'Loop Pop ad: a pink Pineapple and Pink Guava can on turquoise, with a yellow rail and half a silver ball at the right edge.' },
+      { file: 'loop-pop-ad-04', label: 'Pineapple + Tamarind', focus: 0, alt: 'Loop Pop ad: a yellow Pineapple and Tamarind can on purple, where the same rail and the other half of the silver ball continue.' },
+    ],
+  },
+  {
+    slug: 'satin-swan', title: 'Satin Swan', cover: 'satin-swan-ad-01',
+    images: [
+      { file: 'satin-swan-ad-01', label: 'Three ways to catch the light.', focus: 0, alt: 'Satin Swan ad: a dark shampoo bottle with a gold cap among white jasmine flowers and red satin, under the headline Three ways to catch the light.' },
+      { file: 'satin-swan-ad-02', label: 'A ribbon of gold.', focus: 0, alt: 'Satin Swan ad: a close-up of the brushed gold cap, under the headline A ribbon of gold.' },
+      { file: 'satin-swan-ad-03', label: 'A glint on the folds.', focus: 0, alt: 'Satin Swan ad: a dark shampoo sachet with jasmine flowers, under the headline A glint on the folds.' },
+      { file: 'satin-swan-ad-04', label: 'A soft wash of light.', focus: 0, alt: 'Satin Swan ad: a cream and plum soap box on a round stand, under the headline A soft wash of light.' },
+    ],
+  },
   {
     slug: 'golden-coop', title: 'Golden Coop', cover: 'golden-coop-ad-09',
     images: [

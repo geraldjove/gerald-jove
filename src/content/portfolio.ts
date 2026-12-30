@@ -61,7 +61,7 @@ export const WORK_PAGE = {
   description: 'Brand identities, feed ads, product renders, websites and films from Vicion Multimedia Production, the studio Gerald Jove runs.',
   /* No eyebrow since 2026-12-10: the Case studies | Gallery switch (WORK_VIEWS) sits there. */
   title: 'Selected work',
-  intro: 'Five brands from my studio, Vicion Multimedia Production. Open a project to see the finished work and the calls I made along the way.',
+  intro: 'Nine brands from my studio, Vicion Multimedia Production. Open a project to see the finished work and the calls I made along the way.',
   /* 2026-12-18: the agency credit line went with the agency work. These lines
      keep employers from reading the studio's own brands as client work. */
   assetCredit: 'These are self-initiated studies from my studio. The studio created every brand shown here; none of them is a client.',
@@ -70,7 +70,7 @@ export const WORK_PAGE = {
   enlargeLabel: 'View larger image',
   motionEyebrow: 'Motion Design',
   motionTitle: 'In motion',
-  motionIntro: 'Two 30-second films with voice-over and captions. Each takes one idea from the brand’s ads and gives it a beginning, a middle and an end.',
+  motionIntro: 'Two 30-second brand films with voice-over and captions, and two silent 11-second product films made in 3D. Each one follows a single idea from the brand’s ads.',
   contactTitle: HOME_PAGE.closingTitle,
   roleLabel: 'Role',
   toolsLabel: 'Made with',
@@ -85,7 +85,7 @@ export const WORK_PAGE = {
    approved Work copy. */
 export const GALLERY_PAGE = {
   metaTitle: 'Ad Gallery — Gerald Jove',
-  description: 'Feed ads for five brands from Vicion Multimedia Production, Gerald Jove’s studio.',
+  description: 'Feed ads for nine brands from Vicion Multimedia Production, Gerald Jove’s studio.',
   title: 'Gallery',
   assetCredit: WORK_PAGE.assetCredit,
   enlargeLabel: WORK_PAGE.enlargeLabel,
@@ -119,10 +119,14 @@ export interface PortfolioWorkCategory {
 
 /**
  * Editorial order only: these numbers are not project counts or results.
- * Image entries are the four Vicion Multimedia Production brand studies; each id
+ * Image entries are the Vicion Multimedia Production brand studies, newest first; each id
  * is also the project slug, the Work anchor and the gallery album slug.
  */
 export const WORK_CATEGORIES: readonly PortfolioWorkCategory[] = [
+  { id: 'singalong', title: 'Cola', kind: 'image' },
+  { id: 'high-kick', title: 'Snack noodles', kind: 'image' },
+  { id: 'loop-pop', title: 'Fruit soda', kind: 'image' },
+  { id: 'satin-swan', title: 'Shampoo & soap', kind: 'image' },
   { id: 'golden-coop', title: 'Fried chicken & rice', kind: 'image' },
   { id: 'wingtill', title: 'Digital wallet', kind: 'image' },
   { id: 'cozy-bowl', title: 'Instant noodles', kind: 'image' },

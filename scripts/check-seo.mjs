@@ -42,7 +42,7 @@ for (const file of files) {
   assert.equal(meta('og:image:alt'), meta('twitter:image:alt'), file)
   const project = route.startsWith('/creative-work/projects/')
   // A project's landscape lead frame, or the Golden Coop counter everywhere else (2026-12-18).
-  assert.match(image.pathname, project ? /^\/_astro\/(?:(?:golden-coop|wingtill|cozy-bowl|palmlull)-mockup-[1-4]|fizzwren-render)\.[\w-]+\.webp$/ : /^\/_astro\/golden-coop-mockup-4\.[\w-]+\.webp$/, file)
+  assert.match(image.pathname, project ? /^\/_astro\/(?:(?:golden-coop|wingtill|cozy-bowl|palmlull)-mockup-[1-4]|fizzwren-render|(?:singalong|high-kick|loop-pop|satin-swan)-wide)\.[\w-]+\.webp$/ : /^\/_astro\/golden-coop-mockup-4\.[\w-]+\.webp$/, file)
   const displayedOn = route === '/' || project ? html : read('index.html')
   assert.match(displayedOn.split('</head>')[1], new RegExp(image.pathname.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ' \\d+w'), `${route}: preview must be a displayed gallery rendition`)
   assert.equal(readFileSync(path.join(dist, image.pathname)).toString('ascii', 8, 12), 'WEBP', file)

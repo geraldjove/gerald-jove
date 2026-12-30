@@ -5,10 +5,14 @@ import { artwork, films, type ReelAsset, type WorkImage } from './work-artwork'
  * Case studies: Vicion Multimedia Production, December 2026 (replaced the agency
  * work on 2026-12-18). Gerald's recorded role is creative direction: he set each
  * brief, chose the name and the finish to aim for, reviewed every round and
- * approved the finals. Write only claims the project records support; never say
+ * approved the finals. The four 3D brands of January 2027 were added on 2026-12-31.
+ * Write only claims the project records support; never say
  * he modelled, drew, rendered or built a piece himself.
  */
 const ROLE = 'Creative Direction'
+// Gerald, 2026-12-31: "yes I modelled them myself", about the can, sachet, box and bottle.
+// "Pack" keeps the credit to those models; noodles, ice and sets are not his models.
+const PACK_ROLE = `${ROLE} · 3D Pack Modeling`
 
 interface Study {
   title: string
@@ -19,6 +23,8 @@ interface Featured {
   slug: string
   lead: Study
   tools: string
+  /** Defaults to ROLE. */
+  roles?: string
   /** The brand's live site, where one was built. */
   site?: string
   film?: ReelAsset
@@ -29,6 +35,48 @@ const frames = (id: string) => rows(id).flat()
 
 // Slugs double as Work anchors and gallery album slugs.
 const featured: Record<string, Featured> = {
+  singalong: {
+    slug: 'singalong',
+    lead: {
+      title: 'Singalong Cola — Can Design, 3D Ads & Film',
+      caption: 'A cola with its name in big cream script on a red can. One 3D can fills a shelf, floats in ice and holds up in a close-up of every drop.',
+      frames: frames('singalong'),
+    },
+    tools: 'Blender · Illustrator · Photoshop · After Effects',
+    roles: PACK_ROLE,
+    film: films.singalong,
+  },
+  'high-kick': {
+    slug: 'high-kick',
+    lead: {
+      title: 'High Kick — Packaging, 3D Ads & Film',
+      caption: 'Snack noodles in Spiced Vinegar and Soy-Calamansi. The packs are 3D, and so is every noodle on the plate.',
+      frames: frames('high-kick'),
+    },
+    tools: 'Blender · Photoshop',
+    roles: PACK_ROLE,
+    film: films['high-kick'],
+  },
+  'loop-pop': {
+    slug: 'loop-pop',
+    lead: {
+      title: 'Loop Pop — Can Design & 3D Ads',
+      caption: 'Fruit soda in two flavors. The double O in the name became a pinball track, and one silver ball rolls from one ad into the next.',
+      frames: frames('loop-pop'),
+    },
+    tools: 'Blender · Photoshop',
+    roles: PACK_ROLE,
+  },
+  'satin-swan': {
+    slug: 'satin-swan',
+    lead: {
+      title: 'Satin Swan — Packaging & 3D Ads',
+      caption: 'Jasmine shampoo and Coconut Milk bath soap. The metal cap, the foil sachet and the paper box each get their own light.',
+      frames: frames('satin-swan'),
+    },
+    tools: 'Blender · Photoshop',
+    roles: PACK_ROLE,
+  },
   'golden-coop': {
     slug: 'golden-coop',
     lead: {
@@ -87,7 +135,7 @@ export const projects = WORK_CATEGORIES.filter(category => category.kind === 'im
   return {
     ...project,
     category,
-    roles: ROLE,
+    roles: project.roles ?? ROLE,
     href: `/creative-work/projects/${project.slug}`,
     album: `/creative-work/gallery/${project.slug}`,
   }
@@ -154,7 +202,7 @@ const sites: readonly SiteStudy[] = [
 ]
 const SITE_EYEBROW = 'Website'
 
-/** The first feature is also the default social card. */
+/** The default social card. */
 export const heroProject = project('golden-coop')
 export const homeFeatures = projects
 
@@ -165,8 +213,9 @@ export const homeMore: readonly WorkCard[] = sites.map(site => ({
 }))
 
 export const workCaseStudyRows: readonly WorkRow[] = [
-  [projectCard('golden-coop'), projectCard('wingtill'), projectCard('cozy-bowl')],
-  [projectCard('palmlull'), projectCard('fizzwren')],
+  [projectCard('singalong'), projectCard('high-kick'), projectCard('loop-pop')],
+  [projectCard('satin-swan'), projectCard('golden-coop'), projectCard('wingtill')],
+  [projectCard('cozy-bowl'), projectCard('palmlull'), projectCard('fizzwren')],
 ]
 
 /** A desktop and phone pair is too wide to share a row, so each site gets its own. */
