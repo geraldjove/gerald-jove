@@ -22,6 +22,8 @@ export const SOCIAL_LINKS = {
   linkedin: { label: 'LinkedIn', href: 'https://www.linkedin.com/in/geraldjove' },
   // Gerald's decision, 2026-12-10: keep the link; he is posting work there.
   artstation: { label: 'ArtStation', href: 'https://www.artstation.com/geraldjove' },
+  // Gerald, 2026-12-31: "add the behance.net and artstation links in my portfolio and website".
+  behance: { label: 'Behance', href: 'https://www.behance.net/gkbjove' },
 } as const
 
 /* Employer-first navigation (audit §6.1, 2026-12-10). The wordmark links Home;
@@ -50,6 +52,7 @@ export const FOOTER = {
       { label: 'Contact', href: '/contact' },
       SOCIAL_LINKS.linkedin,
       SOCIAL_LINKS.artstation,
+      SOCIAL_LINKS.behance,
     ] },
   ],
   legal: '© 2026 Gerald Jove. All rights reserved.',
