@@ -35,25 +35,26 @@ export const HOME_PAGE = {
   allProjects: 'All case studies',
   workJump: 'Selected work',
   reelJump: 'Brand film',
-  moreWork: 'Websites',
+  moreWork: 'Websites for my studio’s brands',
   projectLink: 'View project',
   next: 'Next project',
   previous: 'Previous project',
   approach: 'How I work',
-  approachTitle: 'Before I build the scene, I ask what the viewer needs to see.',
+  approachTitle: 'Before anyone builds the scene, I ask what the viewer needs to see.',
   approachText: 'For Satin Swan, the light had to show what each package was made of. A narrow highlight follows the curve of the gold cap. Soft light falls across the paper soap box.',
   approachLink: 'How I work with artists',
   availability: 'Open to remote full-time roles from January 2027.',
   metaTitle: 'Gerald Jove — 3D Artist & Creative Technologist',
   description: 'Gerald Jove is a 3D artist and creative technologist in Metro Manila who combines hands-on 3D and creative direction with AI-assisted production.',
-  workTitle: 'Selected work',
+  /* Says on Home itself that these brands are not clients. */
+  workTitle: 'Self-initiated case studies',
   workLink: 'All case studies',
   reelTitle: 'In motion',
   selectedReelIntro: 'Golden Coop’s 30-second film opens on crispy chicken and rice. Kiko the rooster invites you to lunch.',
   reelSummaryLabel: 'Read a scene guide',
   reelFallback: 'Open the video file',
   toolsTitle: 'Tools I build',
-  toolsIntro: 'I use AI-assisted development to build tools for artists in Maya and After Effects.',
+  toolsIntro: 'I use AI-assisted development to help artists with repetitive work in Maya and After Effects.',
   toolsCaseStudyLabel: 'How it works',
   closingTitle: 'What is your team working on?',
   aboutIntro: 'Tell me about the role, who I’d work with and the first project we’d tackle together.',
@@ -89,7 +90,7 @@ export const WORK_PAGE = {
    approved Work copy. */
 export const GALLERY_PAGE = {
   metaTitle: 'Ad Gallery — Gerald Jove',
-  description: 'Browse social ads for nine original brands from Gerald Jove’s studio, combining creative direction with AI-assisted production.',
+  description: 'Social ads for nine original brands from Gerald Jove’s studio, including Blender product renders and AI-assisted production.',
   title: 'Gallery',
   assetCredit: WORK_PAGE.assetCredit,
   enlargeLabel: WORK_PAGE.enlargeLabel,
@@ -102,6 +103,9 @@ export const GALLERY_PAGE = {
   moreAlbums: 'More albums',
   albumMetaTitle: '{album} — Ad Gallery | Gerald Jove',
   albumDescription: 'See {count} ads for {album}, an original brand from Gerald Jove’s studio. Creative direction with AI-assisted production.',
+  /* The five brands whose products are Blender renders, so nobody reads them as AI-generated pictures. */
+  renderedAlbums: ['singalong', 'high-kick', 'loop-pop', 'satin-swan', 'fizzwren'] as readonly string[],
+  renderedDescription: 'See {count} ads for {album}, an original brand from Gerald Jove’s studio. Blender product renders with AI-assisted production.',
 } as const
 
 /** The switch at the top of both Work views. Replaces the "Work" eyebrow there. */
@@ -150,7 +154,7 @@ export const ABOUT_PAGE = {
   description: 'Gerald Jove has over eight years in 3D and multimedia production. He directs AI-assisted ads and builds tools for Maya and After Effects.',
   eyebrow: 'Gerald Jove / 3D Artist & Creative Technologist',
   title: 'I turn a brief into shots we can build.',
-  lede: 'I’m Gerald, a 3D artist with over eight years in animation and multimedia production. Since February 2025, I’ve worked remotely with a US creative agency. When I brief another artist, I start with what the viewer needs to see. For Singalong Cola, one of my studio’s own brands, the drink had to look cold. So one shot moves in close on the water beading on the can I modeled.',
+  lede: 'I’m Gerald, a 3D artist with over eight years in animation and multimedia production. Since February 2025, I’ve worked remotely with a US creative agency. When I brief another artist, I start with what the viewer needs to see. For Singalong Cola, one of my studio’s own brands, the drink had to look cold. So a close-up follows a drop of water down the can I modeled.',
   teamIntro: 'A note like “make it pop” leaves the artist guessing. I’d rather point to the reflection hiding the label, then work with the artist to find a better angle for the light.',
   experienceEyebrow: '01 / Experience',
   experienceTitle: 'Where I’ve worked',

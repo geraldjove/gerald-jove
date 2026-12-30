@@ -132,7 +132,10 @@ const tallFrames = Array.from(home.matchAll(/<div class="scene-tall"[^>]*>\s*<im
 check(tallFrames.length === BRANDS.length && tallFrames.every(ratio => ratio === 1.25), 'Home: one 4:5 phone picture per brand')
 check(home.includes('data-feature="golden-coop"') && /<img\b(?=[^>]*golden-coop-mockup-4)[^>]*>/.test(home), 'Golden Coop counter on its project stage')
 for (const step of ['-1', '1']) check(home.includes(`data-step="${step}"`), `Manual project step ${step}`)
-for (const href of [...BRANDS.map(id => `/creative-work/projects/${id}`), '/creative-work#golden-coop-site', '/creative-work#wingtill-site', '/creative-work#palmlull-site']) check(home.includes(`href="${href}"`), `Home features ${href}`)
+// Home's website cards open the project page, which links to the live demo (2026-12-31).
+check(!/creative-work#[a-z-]+-site/.test(home), 'Home: website cards open the project page')
+check(home.includes('Self-initiated case studies'), 'Home: says the brands are the studio’s own')
+for (const href of BRANDS.map(id => `/creative-work/projects/${id}`)) check(home.includes(`href="${href}"`), `Home features ${href}`)
 check((home.match(/golden-coop-film-poster/g) ?? []).length === 1 && describedBy(home, 'golden-coop'), 'Home shows the Golden Coop film once, described for screen readers')
 check([home, work, ...Array.from(pages.entries()).filter(([file]) => file.includes(`${path.sep}projects${path.sep}`)).map(([, html]) => html)]
   .every(html => !/class="(?:project-mount|project-card)"/.test(html)), 'No fixed 16:9 work mounts (they letterboxed every image)')

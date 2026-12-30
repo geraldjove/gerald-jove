@@ -124,7 +124,7 @@ const featured: Record<string, Featured> = {
     slug: 'fizzwren',
     lead: {
       title: 'Fizzwren — Identity, Blender Renders & Ads',
-      caption: 'Sparkling water in calamansi, mango and pomelo, named after a small, loud wren. One picture sets the can’s wireframe beside the finished render.',
+      caption: 'Sparkling water in calamansi, mango and pomelo, with a small wren as its mark. Compare the calamansi can’s wireframe with the finished render.',
       frames: frames('fizzwren'),
     },
     tools: 'Blender · Illustrator · Photoshop',
@@ -211,7 +211,8 @@ export const homeFeatures = projects
 /** Home's More work: one even row of the three sites, each linking to its frames on Work. */
 export const homeMore: readonly WorkCard[] = sites.map(site => ({
   eyebrow: SITE_EYEBROW, title: site.title, line: site.line,
-  href: `/creative-work#${site.id}`, frames: site.frames.slice(0, 1),
+  // The project page also links to the live demo; the Work section only shows two pictures of it.
+  href: `/creative-work/projects/${site.id.replace(/-site$/, '')}`, frames: site.frames.slice(0, 1),
 }))
 
 export const workCaseStudyRows: readonly WorkRow[] = [

@@ -76,7 +76,7 @@ export const films = {
     poster: singalongPoster,
     posterAlt: 'Singalong film: a red cola can lying on ice cubes.',
     portrait: true,
-    summary: 'An 11-second silent film. A red Singalong Cola can lies on ice cubes. A close-up follows the water beading on its label, then cola and ice fill a glass. The can and the glass end side by side on red, with the Vicion name.',
+    summary: 'An 11-second silent film. A red Singalong Cola can lies on ice cubes. A close-up follows a drop of water down its label, then the film cuts to the ice in a glass of cola. The can and the glass end side by side on red, with the Vicion name.',
   },
   'high-kick': {
     id: 'high-kick-film',
@@ -171,12 +171,12 @@ export const artwork: StudyArtwork = {
   ],
   'satin-swan': [
     [{ source: satinSwanWide, alt: 'A dark Satin Swan Jasmine shampoo bottle with a gold cap among white jasmine flowers and flowing pink satin.' }],
-    [{ source: satinSwanAd1, alt: 'Satin Swan ad: a dark shampoo bottle with a gold cap among white jasmine flowers and red satin, under the headline Three ways to catch the light.' }, { source: satinSwanAd2, alt: 'Satin Swan ad: a close-up of the brushed gold cap, under the headline A ribbon of gold.' }],
+    [{ source: satinSwanAd1, alt: 'Satin Swan ad: a dark shampoo bottle with a gold cap among white jasmine flowers and red satin, under the headline Three ways to catch the light.' }, { source: satinSwanAd2, alt: 'Satin Swan ad: a close-up of the gold cap, under the headline A ribbon of gold.' }],
     [{ source: satinSwanAd3, alt: 'Satin Swan ad: a dark shampoo sachet with jasmine flowers, under the headline A glint on the folds.' }, { source: satinSwanAd4, alt: 'Satin Swan ad: a cream and plum soap box on a round stand, under the headline A soft wash of light.' }],
   ],
   'golden-coop': [
     [{ source: goldenCoopMockup4, alt: 'A Golden Coop pickup counter in teal and timber, with a round Kiko sign above the menu boards.' }],
-    [{ source: goldenCoopAd1, alt: 'Golden Coop ad: a piece of crispy chicken and a mound of rice under the headline Hear that crunch?' }, { source: goldenCoopAd5, alt: 'Golden Coop ad: Kiko the rooster chef says I saved you a seat! under the headline Meet Kiko!' }],
+    [{ source: goldenCoopAd1, alt: 'Golden Coop ad: a piece of crispy chicken and a mound of rice under the headline Hear that crunch?' }, { source: goldenCoopAd5, alt: 'Golden Coop ad: Kiko the rooster chef says “I saved you a seat!” under the headline “Meet Kiko!”' }],
     [{ source: goldenCoopMockup2, alt: 'Golden Coop takeaway set in teal and orange: a paper bag, a meal box, a cup and a carton of fries.' }, { source: goldenCoopMockup3, alt: 'A teal Golden Coop polo and cap with orange trim on a mannequin at the pickup counter.' }],
     [{ source: goldenCoopMockup1, alt: 'A dark Golden Coop sign with the Kiko mark, mounted on timber above a shop awning.' }],
     [{ source: goldenCoopDesktop, alt: 'Golden Coop ordering site on desktop: Noche Buena, bucket ready, an eight-piece bucket for ₱599 and a delivery address bar.' }, { source: goldenCoopMobile, alt: 'The same Golden Coop home page on a phone, with the holiday bucket above the delivery and pick-up switch.' }],

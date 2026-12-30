@@ -15,7 +15,7 @@ const { album } = Astro.props
 const others = galleryAlbums.filter(other => other.slug !== album.slug)
 const fill = (template: string) => template.replace('{album}', album.title).replace('{count}', String(album.images.length))
 ---
-<BaseLayout title={fill(copy.albumMetaTitle)} description={fill(copy.albumDescription)}>
+<BaseLayout title={fill(copy.albumMetaTitle)} description={fill(copy.renderedAlbums.includes(album.slug) ? copy.renderedDescription : copy.albumDescription)}>
   <div class="pf-shell">
     <header class="gallery-intro"><WorkViews current="gallery" inSection />
       <a class="pf-link" href="/creative-work/gallery">{copy.backLabel}</a>

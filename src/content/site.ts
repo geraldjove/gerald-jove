@@ -74,11 +74,11 @@ export const NEWSLETTER_VISIBLE = false
 export const SERVICES_TRANSITION = {
   "eyebrow": "Capabilities",
   "title": "I model products and direct ads.",
-  "intro": "I work alongside artists on lighting and motion. I also direct AI-assisted production and build tools for the team.",
+  "intro": "I work alongside artists on lighting and motion. I also direct AI-assisted production and build tools for the team. The examples here are my studio’s own brands.",
   "offerings": [
     {
       "name": "3D Product Visualization",
-      "description": "Compare the wireframe with the finished render of the Fizzwren can.",
+      "description": "I directed the Fizzwren study. Compare the can’s wireframe with the finished render.",
       "label": "View 3D Work",
       "category": "fizzwren",
       "href": "/creative-work/projects/fizzwren",
